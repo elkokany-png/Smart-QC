@@ -1,0 +1,12 @@
+{
+  "name": "Smart QMS - نظام الجودة للمصنع",
+  "short_name": "Smart QMS",
+  "description": "نظام إدارة الجودة الجماعي للمصنع على الموبايل",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "ar",
+  "dir": "rtl"
+}
