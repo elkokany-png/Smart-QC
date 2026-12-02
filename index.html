@@ -1,1 +1,344 @@
 
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>Smart-QC | مراقبة الجودة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f1f5f9;color:#172b4d}
+header{background:#10243a;color:white;padding:22px 16px}
+header h2{margin:0 0 7px}
+header p{margin:0;color:#cbd5e1}
+.container{padding:16px;max-width:700px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;padding:17px;border-radius:13px;box-shadow:0 2px 8px #0000000c}
+.card small{color:#64748b}
+.number{font-size:26px;font-weight:bold;margin-top:8px}
+.green{color:#16a34a}.red{color:#dc2626}.blue{color:#2563eb}
+button{border:0;padding:13px;border-radius:9px;background:#1769aa;color:white;font-size:15px;cursor:pointer}
+.main-btn{width:100%;margin:10px 0}
+.section{background:white;padding:17px;border-radius:13px;margin-bottom:15px}
+h3{margin-top:0}
+label{display:block;margin:13px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:white}
+.result{background:#eff6ff;padding:12px;border-radius:9px;margin-top:12px}
+.record{border-bottom:1px solid #e2e8f0;padding:12px 0;line-height:1.8}
+.hidden{display:none}
+.secondary{background:#64748b}
+.danger{background:#b91c1c}
+</style>
+</head>
+<body>
+
+<header>
+ <h2>Smart-QC</h2>
+ <p>نظام مراقبة جودة المنتج والإنتاج</p>
+</header>
+
+<div class="container">
+
+<!-- لوحة التحكم -->
+<div id="dashboard">
+ <h3>لوحة مراقبة الجودة</h3>
+
+ <div class="cards">
+  <div class="card"><small>إجمالي المفحوص</small><div class="number blue" id="total">0</div></div>
+  <div class="card"><small>المقبول</small><div class="number green" id="accepted">0</div></div>
+  <div class="card"><small>المرفوض</small><div class="number red" id="rejected">0</div></div>
+  <div class="card"><small>نسبة المطابقة</small><div class="number green" id="rate">0%</div></div>
+ </div>
+
+ <button class="main-btn" onclick="showInspection()">+ تسجيل فحص جديد</button>
+ <button class="main-btn" onclick="showDefect()">+ تسجيل عيب جديد</button>
+
+ <div class="section">
+  <h3>ملخص العيوب</h3>
+  <div>إجمالي القطع المسجلة بالعيوب: <b id="defectTotal">0</b></div>
+  <div style="margin-top:10px">أكثر العيوب تكرارًا: <b id="topDefect">لا توجد بيانات</b></div>
+ </div>
+
+ <div class="section">
+  <h3>سجل الفحوصات</h3>
+  <div id="history">لا توجد فحوصات حتى الآن</div>
+ </div>
+
+ <div class="section">
+  <h3>سجل العيوب</h3>
+  <div id="defectHistory">لا توجد عيوب مسجلة حتى الآن</div>
+ </div>
+</div>
+
+<!-- شاشة الفحص -->
+<div id="inspection" class="hidden">
+ <div class="section">
+  <h3>تسجيل فحص جديد</h3>
+
+  <label>تاريخ الفحص</label>
+  <input type="date" id="date">
+
+  <label>خط الإنتاج</label>
+  <select id="line">
+   <option value="خط 1">خط الإنتاج 1</option>
+   <option value="خط 2">خط الإنتاج 2</option>
+   <option value="خط 3">خط الإنتاج 3</option>
+  </select>
+
+  <label>الوردية</label>
+  <select id="shift">
+   <option>صباحية</option><option>مسائية</option><option>ليلية</option>
+  </select>
+
+  <label>نوع المنتج</label>
+  <input id="product" placeholder="اسم المنتج">
+
+  <label>الكمية المفحوصة</label>
+  <input type="number" id="checked" min="0" value="0">
+
+  <label>الكمية المقبولة</label>
+  <input type="number" id="good" min="0" value="0">
+
+  <label>الكمية المرفوضة</label>
+  <input type="number" id="bad" min="0" value="0">
+
+  <div class="result">
+   <div>نسبة المطابقة: <b id="liveRate">0%</b></div>
+   <div>نسبة الرفض: <b id="liveReject">0%</b></div>
+  </div>
+
+  <button class="main-btn" onclick="saveInspection()">حفظ الفحص</button>
+  <button class="main-btn secondary" onclick="showDashboard()">رجوع</button>
+ </div>
+</div>
+
+<!-- شاشة تسجيل العيوب -->
+<div id="defectScreen" class="hidden">
+ <div class="section">
+  <h3>تسجيل عيب جديد</h3>
+
+  <label>تاريخ تسجيل العيب</label>
+  <input type="date" id="defectDate">
+
+  <label>خط الإنتاج</label>
+  <select id="defectLine">
+   <option value="خط 1">خط الإنتاج 1</option>
+   <option value="خط 2">خط الإنتاج 2</option>
+   <option value="خط 3">خط الإنتاج 3</option>
+  </select>
+
+  <label>الوردية</label>
+  <select id="defectShift">
+   <option>صباحية</option><option>مسائية</option><option>ليلية</option>
+  </select>
+
+  <label>نوع المنتج</label>
+  <input id="defectProduct" placeholder="اسم المنتج">
+
+  <label>نوع العيب</label>
+  <select id="defectType">
+   <option value="كسر">كسر</option>
+   <option value="شرخ">شرخ</option>
+   <option value="اختلاف لون">اختلاف لون</option>
+   <option value="عيب طباعة">عيب طباعة</option>
+   <option value="عيب مقاس">عيب مقاس</option>
+   <option value="عيب سطح">عيب سطح</option>
+   <option value="عيوب أخرى">عيوب أخرى</option>
+  </select>
+
+  <label>عدد القطع المتأثرة</label>
+  <input type="number" id="defectCount" min="1" value="1">
+
+  <label>تصنيف العيب</label>
+  <select id="defectStatus">
+   <option value="هالك نهائي">هالك نهائي</option>
+   <option value="قابل للمعالجة">قابل للمعالجة</option>
+  </select>
+
+  <label>ملاحظات</label>
+  <input id="defectNotes" placeholder="تفاصيل إضافية (اختياري)">
+
+  <button class="main-btn" onclick="saveDefect()">حفظ العيب</button>
+  <button class="main-btn secondary" onclick="showDashboard()">رجوع</button>
+ </div>
+</div>
+
+</div>
+
+<script>
+// الحفاظ على بيانات الفحوصات القديمة
+let records = JSON.parse(localStorage.getItem("smartQC")) || [];
+
+// تخزين العيوب في سجل منفصل
+let defects = JSON.parse(localStorage.getItem("smartQCDefects")) || [];
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[char]));
+}
+
+function today(){
+ return new Date().toISOString().slice(0,10);
+}
+
+function updateCalculations(){
+ let c=Number($("checked").value);
+ let g=Number($("good").value);
+ let b=Number($("bad").value);
+
+ $("liveRate").textContent=c?(g/c*100).toFixed(2)+"%":"0%";
+ $("liveReject").textContent=c?(b/c*100).toFixed(2)+"%":"0%";
+}
+
+["checked","good","bad"].forEach(id=>{
+ $(id).addEventListener("input",updateCalculations);
+});
+
+function hideScreens(){
+ ["dashboard","inspection","defectScreen"].forEach(id=>{
+  $(id).classList.add("hidden");
+ });
+}
+
+function showInspection(){
+ hideScreens();
+ $("inspection").classList.remove("hidden");
+ $("date").value=today();
+}
+
+function showDefect(){
+ hideScreens();
+ $("defectScreen").classList.remove("hidden");
+ $("defectDate").value=today();
+}
+
+function showDashboard(){
+ hideScreens();
+ $("dashboard").classList.remove("hidden");
+ render();
+}
+
+function saveInspection(){
+ let c=Number($("checked").value);
+ let g=Number($("good").value);
+ let b=Number($("bad").value);
+
+ if(!c || c<0 || g<0 || b<0 || g+b!==c){
+  alert("راجع الكميات: المقبول + المرفوض يجب أن يساوي المفحوص");
+  return;
+ }
+
+ if(!$("product").value.trim()){
+  alert("اكتب اسم المنتج");
+  return;
+ }
+
+ records.push({
+  date:$("date").value,
+  line:$("line").value,
+  shift:$("shift").value,
+  product:$("product").value.trim(),
+  checked:c,good:g,bad:b
+ });
+
+ localStorage.setItem("smartQC",JSON.stringify(records));
+ alert("تم حفظ الفحص بنجاح");
+ showDashboard();
+}
+
+function saveDefect(){
+ let count=Number($("defectCount").value);
+ let product=$("defectProduct").value.trim();
+
+ if(!product){
+  alert("اكتب اسم المنتج");
+  return;
+ }
+
+ if(!count || count<1 || !Number.isInteger(count)){
+  alert("اكتب عدد قطع صحيح أكبر من صفر");
+  return;
+ }
+
+ defects.push({
+  date:$("defectDate").value,
+  line:$("defectLine").value,
+  shift:$("defectShift").value,
+  product:product,
+  type:$("defectType").value,
+  count:count,
+  status:$("defectStatus").value,
+  notes:$("defectNotes").value.trim()
+ });
+
+ localStorage.setItem("smartQCDefects",JSON.stringify(defects));
+
+ alert("تم تسجيل العيب بنجاح");
+ $("defectProduct").value="";
+ $("defectCount").value=1;
+ $("defectNotes").value="";
+ showDashboard();
+}
+
+function render(){
+ let c=0,g=0,b=0;
+
+ records.forEach(r=>{
+  c+=Number(r.checked)||0;
+  g+=Number(r.good)||0;
+  b+=Number(r.bad)||0;
+ });
+
+ $("total").textContent=c;
+ $("accepted").textContent=g;
+ $("rejected").textContent=b;
+ $("rate").textContent=c?(g/c*100).toFixed(2)+"%":"0%";
+
+ $("history").innerHTML=records.length
+ ? records.slice().reverse().map(r=>`
+  <div class="record">
+   <b>${escapeHTML(r.product)}</b><br>
+   ${escapeHTML(r.date)} | ${escapeHTML(r.line)} | ${escapeHTML(r.shift)}<br>
+   المفحوص: ${r.checked} | المقبول: ${r.good} | المرفوض: ${r.bad}
+  </div>
+ `).join("")
+ : "لا توجد فحوصات حتى الآن";
+
+ let totalDefects=0;
+ let counts={};
+
+ defects.forEach(d=>{
+  let n=Number(d.count)||0;
+  totalDefects+=n;
+  counts[d.type]=(counts[d.type]||0)+n;
+ });
+
+ $("defectTotal").textContent=totalDefects;
+
+ let top=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+ $("topDefect").textContent=top.length
+ ? top[0][0]+" ("+top[0][1]+" قطعة)"
+ : "لا توجد بيانات";
+
+ $("defectHistory").innerHTML=defects.length
+ ? defects.slice().reverse().map(d=>`
+  <div class="record">
+   <b>${escapeHTML(d.type)}</b> — ${d.count} قطعة<br>
+   المنتج: ${escapeHTML(d.product)}<br>
+   ${escapeHTML(d.date)} | ${escapeHTML(d.line)} | ${escapeHTML(d.shift)}<br>
+   التصنيف: ${escapeHTML(d.status)}
+   ${d.notes ? "<br>ملاحظات: "+escapeHTML(d.notes):""}
+  </div>
+ `).join("")
+ : "لا توجد عيوب مسجلة حتى الآن";
+}
+
+render();
+</script>
+</body>
+</html>
