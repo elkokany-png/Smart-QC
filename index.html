@@ -34,7 +34,7 @@ input[readonly]{background:#eff6ff;font-weight:bold;color:#dc2626}
 h3{margin-top:0}
 .report-title{background:#eaf2fb;padding:12px;border-radius:9px;margin:12px 0;font-weight:bold}
 .report-line{padding:10px 0;border-bottom:1px solid #e2e8f0;line-height:1.8}
-.status-bar{font-size:13px;margin-top:8px;color:#93c5fd}
+.status-bar{font-size:13px;margin-top:8px;color:#86efac}
 </style>
 </head>
 <body>
@@ -56,8 +56,8 @@ h3{margin-top:0}
 <div class="card"><small>نسبة المطابقة</small><div class="number green" id="rate">0%</div></div>
 </div>
 
-<button class="main-btn" id="btnShowInspection">+ تسجيل فحص جديد</button>
-<button class="main-btn secondary" id="btnShowReports">التقارير والتحليل</button>
+<button class="main-btn" onclick="showInspection()">+ تسجيل فحص جديد</button>
+<button class="main-btn secondary" onclick="showReports()">التقارير والتحليل</button>
 
 <div class="section">
 <h3>ملخص العيوب</h3>
@@ -138,11 +138,11 @@ h3{margin-top:0}
 <div style="margin-top:22px">
 <h3>تفاصيل العيوب</h3>
 <div id="defectRows"></div>
-<button type="button" class="main-btn" id="btnAddDefect">+ إضافة نوع عيب</button>
+<button type="button" class="main-btn" onclick="addDefect()">+ إضافة نوع عيب</button>
 </div>
 
-<button class="main-btn" id="btnSaveInspection">حفظ الفحص والعيوب</button>
-<button class="main-btn secondary" id="btnBackFromInspection">رجوع</button>
+<button class="main-btn" id="saveBtn" onclick="saveInspection()">حفظ الفحص والعيوب</button>
+<button class="main-btn secondary" onclick="showDashboard()">رجوع</button>
 </div>
 </div>
 
@@ -154,40 +154,38 @@ h3{margin-top:0}
 <div class="report-title">التقرير اليومي</div>
 <label>اختر اليوم</label>
 <input type="date" id="reportDate">
-<button class="main-btn" id="btnDailyReport">عرض التقرير اليومي</button>
+<button class="main-btn" onclick="dailyReport()">عرض التقرير اليومي</button>
 <div id="dailyResult"></div>
 
 <div class="report-title">التقرير الشهري</div>
 <label>اختر الشهر</label>
 <input type="month" id="reportMonth">
-<button class="main-btn" id="btnMonthlyReport">عرض التقرير الشهري</button>
+<button class="main-btn" onclick="monthlyReport()">عرض التقرير الشهري</button>
 <div id="monthlyResult"></div>
 
-<button class="main-btn secondary" id="btnBackFromReports">رجوع للوحة التحكم</button>
+<button class="main-btn secondary" onclick="showDashboard()">رجوع للوحة التحكم</button>
 </div>
 </div>
 
 </div>
 
-<script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-const SUPABASE_URL = 'https://obqsvapqwgzfbiydomht.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_Ggs0OGfyvL5UfBlFd8AdLA_nG6Eme1l';
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://obqsvapqwgzfbiydomht.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Ggs0OGfyvL5UfBlFd8AdLA_nG6Eme1l";
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
 let records = JSON.parse(localStorage.getItem("smartQC")) || [];
 let oldDefects = JSON.parse(localStorage.getItem("smartQCDefects")) || [];
-let isSaving = false;
+let saving = false;
 
 const $ = id => document.getElementById(id);
 
-function setSyncStatus(text, isError = false) {
+function setStatus(msg, bad = false) {
   const el = $("syncStatus");
   if (!el) return;
-  el.textContent = text;
-  el.style.color = isError ? "#fca5a5" : "#86efac";
+  el.textContent = msg;
+  el.style.color = bad ? "#fca5a5" : "#86efac";
 }
 
 function today() {
@@ -205,7 +203,7 @@ function esc(v) {
   }[c]));
 }
 
-function normalizeRecord(r) {
+function fixRow(r) {
   let defects = r.defects;
   if (typeof defects === "string") {
     try { defects = JSON.parse(defects); } catch { defects = []; }
@@ -219,8 +217,7 @@ function normalizeRecord(r) {
     checked: Number(r.checked) || 0,
     good: Number(r.good) || 0,
     bad: Number(r.bad) || 0,
-    defects: Array.isArray(defects) ? defects : [],
-    created_at: r.created_at || null
+    defects: Array.isArray(defects) ? defects : []
   };
 }
 
@@ -265,19 +262,18 @@ $("checked").addEventListener("input", updateCalculations);
 $("good").addEventListener("input", updateCalculations);
 
 function addDefect() {
-  const defaultType = $("quickDefectType") ? $("quickDefectType").value : "كسر";
   const row = document.createElement("div");
   row.className = "defect-row";
   row.innerHTML = `
     <label>نوع العيب</label>
     <select class="d-type">
-      <option ${defaultType === "كسر" ? "selected" : ""}>كسر</option>
-      <option ${defaultType === "شرخ" ? "selected" : ""}>شرخ</option>
-      <option ${defaultType === "اختلاف لون" ? "selected" : ""}>اختلاف لون</option>
-      <option ${defaultType === "عيب طباعة" ? "selected" : ""}>عيب طباعة</option>
-      <option ${defaultType === "عيب مقاس" ? "selected" : ""}>عيب مقاس</option>
-      <option ${defaultType === "عيب سطح" ? "selected" : ""}>عيب سطح</option>
-      <option ${defaultType === "عيوب أخرى" ? "selected" : ""}>عيوب أخرى</option>
+      <option>كسر</option>
+      <option>شرخ</option>
+      <option>اختلاف لون</option>
+      <option>عيب طباعة</option>
+      <option>عيب مقاس</option>
+      <option>عيب سطح</option>
+      <option>عيوب أخرى</option>
     </select>
     <label>عدد القطع المتأثرة</label>
     <input class="d-count" type="number" min="1" value="1">
@@ -286,34 +282,36 @@ function addDefect() {
       <option>هالك نهائي</option>
       <option>قابل للمعالجة</option>
     </select>
-    <button type="button" class="danger remove-defect-btn">حذف العيب</button>
+    <button type="button" class="danger" onclick="this.parentElement.remove()">حذف العيب</button>
   `;
-  row.querySelector(".remove-defect-btn").addEventListener("click", () => row.remove());
   $("defectRows").appendChild(row);
 }
 
-async function loadFromSupabase() {
-  setSyncStatus("جاري تحميل البيانات من السحابة...");
-  const { data, error } = await supabase
+async function loadCloudData() {
+  if (!db) {
+    setStatus("تعذر تحميل مكتبة الاتصال (يعمل محلياً)", true);
+    render();
+    return;
+  }
+  const { data, error } = await db
     .from("inspections")
     .select("*")
     .order("id", { ascending: true });
 
   if (error) {
-    console.error("Supabase load error:", error);
-    setSyncStatus("تعذر الاتصال بقاعدة البيانات (يعمل محلياً)", true);
+    setStatus("خطأ في الاتصال بـ Supabase: " + error.message, true);
     render();
     return;
   }
 
-  records = (data || []).map(normalizeRecord);
+  records = (data || []).map(fixRow);
   localStorage.setItem("smartQC", JSON.stringify(records));
-  setSyncStatus("متصل ومزامن لحظياً مع Supabase");
+  setStatus("متصل ومزامن لحظياً مع Supabase");
   render();
 }
 
 async function saveInspection() {
-  if (isSaving) return;
+  if (saving) return;
 
   let c = Number($("checked").value);
   let g = Number($("good").value);
@@ -350,7 +348,7 @@ async function saveInspection() {
     return;
   }
 
-  const payload = {
+  const newItem = {
     date: $("date").value || today(),
     department: $("department").value,
     shift: $("shift").value,
@@ -361,33 +359,41 @@ async function saveInspection() {
     defects: defectList
   };
 
-  isSaving = true;
-  const saveBtn = $("btnSaveInspection");
-  saveBtn.disabled = true;
-  saveBtn.textContent = "جاري الحفظ...";
-
-  const { data, error } = await supabase
-    .from("inspections")
-    .insert([payload])
-    .select();
-
-  isSaving = false;
-  saveBtn.disabled = false;
-  saveBtn.textContent = "حفظ الفحص والعيوب";
-
-  if (error) {
-    console.error("Supabase insert error:", error);
-    alert("حدث خطأ أثناء الحفظ على قاعدة البيانات: " + error.message);
+  if (!db) {
+    records.push(fixRow(newItem));
+    localStorage.setItem("smartQC", JSON.stringify(records));
+    alert("تم الحفظ محلياً");
+    $("product").value = "";
+    $("checked").value = 0;
+    $("good").value = 0;
+    showDashboard();
     return;
   }
 
-  const inserted = data && data[0] ? normalizeRecord(data[0]) : normalizeRecord(payload);
-  const exists = inserted.id != null && records.some(r => r.id === inserted.id);
-  if (!exists) {
-    records.push(inserted);
+  saving = true;
+  $("saveBtn").disabled = true;
+  $("saveBtn").textContent = "جاري الحفظ...";
+
+  const { data, error } = await db
+    .from("inspections")
+    .insert([newItem])
+    .select();
+
+  saving = false;
+  $("saveBtn").disabled = false;
+  $("saveBtn").textContent = "حفظ الفحص والعيوب";
+
+  if (error) {
+    alert("فشل الحفظ في قاعدة البيانات: " + error.message);
+    return;
+  }
+
+  const saved = data && data[0] ? fixRow(data[0]) : fixRow(newItem);
+  if (!saved.id || !records.some(r => r.id === saved.id)) {
+    records.push(saved);
   }
   localStorage.setItem("smartQC", JSON.stringify(records));
-  setSyncStatus("تم الحفظ والمزامنة مع الجميع");
+  setStatus("تم الحفظ والمزامنة مع Supabase");
 
   alert("تم حفظ الفحص والعيوب بنجاح");
   $("product").value = "";
@@ -460,11 +466,6 @@ function render() {
         التصنيف: ${esc(d.status)}
       </div>`).join("")
     : "لا توجد عيوب مسجلة حتى الآن";
-
-  if (!$("reports").classList.contains("hidden")) {
-    dailyReport();
-    monthlyReport();
-  }
 }
 
 function makeReport(list, title) {
@@ -540,51 +541,26 @@ function monthlyReport() {
   $("monthlyResult").innerHTML = makeReport(list, "نتيجة شهر " + esc(month || ""));
 }
 
-function startRealtime() {
-  supabase
-    .channel("inspections-channel")
-    .on(
-      "postgres_changes",
-      { event: "*", schema: "public", table: "inspections" },
-      (payload) => {
-        if (payload.eventType === "INSERT") {
-          const item = normalizeRecord(payload.new);
-          const idx = records.findIndex(r => r.id === item.id);
-          if (idx === -1) records.push(item);
-          else records[idx] = item;
-        } else if (payload.eventType === "UPDATE") {
-          const item = normalizeRecord(payload.new);
-          const idx = records.findIndex(r => r.id === item.id);
-          if (idx !== -1) records[idx] = item;
-        } else if (payload.eventType === "DELETE") {
-          const oldId = payload.old?.id;
-          records = records.filter(r => r.id !== oldId);
-        }
-        localStorage.setItem("smartQC", JSON.stringify(records));
-        setSyncStatus("تم تحديث البيانات لحظياً");
-        render();
+if (db) {
+  db.channel("smart-qc-live")
+    .on("postgres_changes", { event: "*", schema: "public", table: "inspections" }, payload => {
+      if (payload.eventType === "INSERT") {
+        const item = fixRow(payload.new);
+        if (!records.some(r => r.id === item.id)) records.push(item);
+      } else if (payload.eventType === "UPDATE") {
+        const item = fixRow(payload.new);
+        records = records.map(r => r.id === item.id ? item : r);
+      } else if (payload.eventType === "DELETE") {
+        records = records.filter(r => r.id !== payload.old?.id);
       }
-    )
-    .subscribe((status) => {
-      if (status === "SUBSCRIBED") {
-        setSyncStatus("متصل ومزامن لحظياً مع Supabase");
-      }
-    });
+      localStorage.setItem("smartQC", JSON.stringify(records));
+      render();
+    })
+    .subscribe();
 }
 
-// ربط الأزرار
-$("btnShowInspection").addEventListener("click", showInspection);
-$("btnShowReports").addEventListener("click", showReports);
-$("btnAddDefect").addEventListener("click", addDefect);
-$("btnSaveInspection").addEventListener("click", saveInspection);
-$("btnBackFromInspection").addEventListener("click", showDashboard);
-$("btnDailyReport").addEventListener("click", dailyReport);
-$("btnMonthlyReport").addEventListener("click", monthlyReport);
-$("btnBackFromReports").addEventListener("click", showDashboard);
-
 render();
-loadFromSupabase();
-startRealtime();
+loadCloudData();
 </script>
 <script>
 if ('serviceWorker' in navigator) {
