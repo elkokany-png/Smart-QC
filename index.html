@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>Smart-QC | مراقبة الجودة</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#f1f5f9;
+ color:#172b4d;
+}
+header{
+ background:#10243a;
+ color:white;
+ padding:22px 16px;
+}
+header h2{margin:0 0 7px}
+header p{margin:0;color:#cbd5e1}
+.container{padding:16px;max-width:700px;margin:auto}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:13px;
+ box-shadow:0 2px 8px #0000000c;
+}
+.card small{color:#64748b}
+.number{font-size:26px;font-weight:bold;margin-top:8px}
+.green{color:#16a34a}
+.red{color:#dc2626}
+.blue{color:#2563eb}
+button{
+ border:0;
+ padding:13px;
+ border-radius:9px;
+ background:#1769aa;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+}
+.main-btn{width:100%;margin:17px 0}
+.section{
+ background:white;
+ padding:17px;
+ border-radius:13px;
+ margin-bottom:15px;
+}
+h3{margin-top:0}
+label{display:block;margin:13px 0 6px}
+input,select{
+ width:100%;
+ padding:12px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ font-size:15px;
+ background:white;
+}
+.result{
+ background:#eff6ff;
+ padding:12px;
+ border-radius:9px;
+ margin-top:12px;
+}
+.record{
+ border-bottom:1px solid #e2e8f0;
+ padding:12px 0;
+}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+ <h2>Smart-QC</h2>
+ <p>نظام مراقبة جودة المنتج والإنتاج</p>
+</header>
+
+<div class="container">
+
+ <div id="dashboard">
+  <h3>لوحة مراقبة الجودة</h3>
+
+  <div class="cards">
+   <div class="card">
+    <small>إجمالي المفحوص</small>
+    <div class="number blue" id="total">0</div>
+   </div>
+   <div class="card">
+    <small>المقبول</small>
+    <div class="number green" id="accepted">0</div>
+   </div>
+   <div class="card">
+    <small>المرفوض</small>
+    <div class="number red" id="rejected">0</div>
+   </div>
+   <div class="card">
+    <small>نسبة المطابقة</small>
+    <div class="number green" id="rate">0%</div>
+   </div>
+  </div>
+
+  <button class="main-btn" onclick="showInspection()">
+   + تسجيل فحص جديد
+  </button>
+
+  <div class="section">
+   <h3>سجل الفحوصات</h3>
+   <div id="history">لا توجد فحوصات حتى الآن</div>
+  </div>
+ </div>
+
+ <div id="inspection" class="hidden">
+  <div class="section">
+   <h3>تسجيل فحص جديد</h3>
+
+   <label>تاريخ الفحص</label>
+   <input type="date" id="date">
+
+   <label>خط الإنتاج</label>
+   <select id="line">
+    <option value="خط 1">خط الإنتاج 1</option>
+    <option value="خط 2">خط الإنتاج 2</option>
+    <option value="خط 3">خط الإنتاج 3</option>
+   </select>
+
+   <label>الوردية</label>
+   <select id="shift">
+    <option>صباحية</option>
+    <option>مسائية</option>
+    <option>ليلية</option>
+   </select>
+
+   <label>نوع المنتج</label>
+   <input id="product" placeholder="اسم المنتج">
+
+   <label>الكمية المفحوصة</label>
+   <input type="number" id="checked" min="0" value="0">
+
+   <label>الكمية المقبولة</label>
+   <input type="number" id="good" min="0" value="0">
+
+   <label>الكمية المرفوضة</label>
+   <input type="number" id="bad" min="0" value="0">
+
+   <div class="result">
+    <div>نسبة المطابقة: <b id="liveRate">0%</b></div>
+    <div>نسبة الرفض: <b id="liveReject">0%</b></div>
+   </div>
+
+   <button class="main-btn" onclick="saveInspection()">
+    حفظ الفحص
+   </button>
+
+   <button style="background:#64748b;width:100%" onclick="showDashboard()">
+    رجوع
+   </button>
+  </div>
+ </div>
+
+</div>
+
+<script>
+let records = JSON.parse(localStorage.getItem("smartQC")) || [];
+
+const $ = id => document.getElementById(id);
+
+function updateCalculations(){
+ let c = Number($("checked").value);
+ let g = Number($("good").value);
+ let b = Number($("bad").value);
+
+ $("liveRate").textContent =
+ c > 0 ? (g/c*100).toFixed(2)+"%" : "0%";
+
+ $("liveReject").textContent =
+ c > 0 ? (b/c*100).toFixed(2)+"%" : "0%";
+}
+
+["checked","good","bad"].forEach(id=>{
+ $(id).addEventListener("input",updateCalculations);
+});
+
+function showInspection(){
+ $("dashboard").classList.add("hidden");
+ $("inspection").classList.remove("hidden");
+ $("date").value = new Date().toISOString().slice(0,10);
+}
+
+function showDashboard(){
+ $("inspection").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+ render();
+}
+
+function saveInspection(){
+ let c = Number($("checked").value);
+ let g = Number($("good").value);
+ let b = Number($("bad").value);
+
+ if(!c || c<0 || g<0 || b<0 || g+b!==c){
+  alert("راجع الكميات: المقبول + المرفوض يجب أن يساوي المفحوص");
+  return;
+ }
+
+ if(!$("product").value.trim()){
+  alert("اكتب اسم المنتج");
+  return;
+ }
+
+ records.push({
+  date:$("date").value,
+  line:$("line").value,
+  shift:$("shift").value,
+  product:$("product").value,
+  checked:c,
+  good:g,
+  bad:b
+ });
+
+ localStorage.setItem("smartQC",JSON.stringify(records));
+
+ alert("تم حفظ الفحص بنجاح");
+ showDashboard();
+}
+
+function render(){
+ let c=0,g=0,b=0;
+
+ records.forEach(r=>{
+  c+=r.checked;
+  g+=r.good;
+  b+=r.bad;
+ });
+
+ $("total").textContent=c;
+ $("accepted").textContent=g;
+ $("rejected").textContent=b;
+ $("rate").textContent=c?(g/c*100).toFixed(2)+"%":"0%";
+
+ $("history").innerHTML=records.length
+ ? records.slice().reverse().map(r=>
+ `<div class="record">
+ <b>${r.product}</b><br>
+ ${r.date} | ${r.line} | ${r.shift}<br>
+ المفحوص: ${r.checked} | المقبول: ${r.good} | المرفوض: ${r.bad}
+ </div>`).join("")
+ : "لا توجد فحوصات حتى الآن";
+}
+
+render();
+</script>
+</body>
+</html>
