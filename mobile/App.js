@@ -55,7 +55,7 @@ export default function App() {
   const [defectClass, setDefectClass] = useState('هالك نهائي');
   const [treatment, setTreatment] = useState('');
   const [checks, setChecks] = useState({});
-  const [ncrWhat, setNcrWhat] = useState(''); const [ncrDept,setNcrDept]=useState(''); const [ncrProduct,setNcrProduct]=useState(''); const [ncrCode,setNcrCode]=useState(''); const [ncrWhere,setNcrWhere]=useState(''); const [ncrQty,setNcrQty]=useState(''); const [ncrContain,setNcrContain]=useState(''); const [ncrOwner,setNcrOwner]=useState(''); const [ncrDue,setNcrDue]=useState('');
+  const [ncrWhat, setNcrWhat] = useState(''); const [ncrDept,setNcrDept]=useState(''); const [ncrProduct,setNcrProduct]=useState(''); const [ncrCode,setNcrCode]=useState(''); const [ncrWhere,setNcrWhere]=useState(''); const [ncrQty,setNcrQty]=useState(''); const [ncrContain,setNcrContain]=useState(''); const [ncrOwner,setNcrOwner]=useState(''); const [ncrWhy,setNcrWhy]=useState(''); const [ncrDue,setNcrDue]=useState('');
   const [ncrRoot, setNcrRoot] = useState('خامة غير مطابقة');
   const [ncrAction, setNcrAction] = useState('إعادة فرز');
   const [ncrPreventive, setNcrPreventive] = useState('');
@@ -123,13 +123,13 @@ export default function App() {
     await AsyncStorage.setItem('smartqc-records', JSON.stringify(next));
     Alert.alert('تم الحفظ', 'تم تسجيل ' + items.length + ' منتج بنجاح.');
     setEntries([{ product:'', code:'', checked:'', accepted:'', defects:[{ defect:'', defectClass:'هالك نهائي', treatment:'', affected:'' }] }]);
-    setTab('home');
+    setSearchDept(department); setTab('history');
   }
 
   async function saveNcr() {
     if (!ncrWhat.trim()) { Alert.alert('اكتب وصف المشكلة'); return; }
     const item = { id: Date.now(), number: 'NCR-' + String(ncrs.length + 1).padStart(3,'0'),
-      date: new Date().toISOString().slice(0,10), dept:ncrDept, product:ncrProduct, code:ncrCode, where:ncrWhere, qty:ncrQty, containment:ncrContain, owner:ncrOwner, due:ncrDue, what: ncrWhat, root: ncrRoot, action: ncrAction, preventive: ncrPreventive, status: 'مفتوح' };
+      date: new Date().toISOString().slice(0,10), dept:ncrDept, product:ncrProduct, code:ncrCode, where:ncrWhere, qty:ncrQty, containment:ncrContain, why5:ncrWhy, owner:ncrOwner, due:ncrDue, what: ncrWhat, root: ncrRoot, action: ncrAction, preventive: ncrPreventive, status: 'مفتوح' };
     const next = [item, ...ncrs];
     setNcrs(next);
     await AsyncStorage.setItem('smartqc-ncr', JSON.stringify(next));
@@ -255,6 +255,7 @@ export default function App() {
           <Label text="ماذا حدث؟ وصف المشكلة" />
           <TextInput style={styles.input} value={ncrWhat} onChangeText={setNcrWhat} placeholder="وصف المشكلة" />
           <Label text="إجراء الاحتواء الفوري" /><TextInput style={styles.input} value={ncrContain} onChangeText={setNcrContain} placeholder="ما تم فور اكتشاف المشكلة" />
+          <Label text="تحليل الأسباب الخمسة (5 Whys)" /><TextInput style={styles.input} value={ncrWhy} onChangeText={setNcrWhy} placeholder="لماذا حدثت المشكلة؟ كرر السؤال خمس مرات" />
           <Label text="السبب الجذري" />
           <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={ncrRoot} onValueChange={setNcrRoot}>
             {['خامة غير مطابقة','ضبط ماكينة غير صحيح','خطأ بشري','صيانة غير كافية','أداة قياس غير معايرة','أخرى'].map(x => <Picker.Item key={x} label={x} value={x} />)}
@@ -349,12 +350,16 @@ export default function App() {
           <Text style={styles.muted}>اسأل المساعد عن العيوب، تحليل البيانات، أو كتابة NCR والإجراءات التصحيحية والوقائية.</Text>
           <View style={styles.record}><Text>أهلًا، أنا مساعدك في Smart QC. اسألني عن أي عيب أو تقرير.</Text></View>
           <TextInput style={styles.input} placeholder="اكتب سؤالك هنا" />
+          <Pressable style={styles.check} onPress={() => Alert.alert('المساعد الذكي','التحدث بالصوت هيشتغل لما نربط التطبيق بالسيرفر وخدمة الذكاء الاصطناعي.')}><Text style={{fontSize:28}}>🎤</Text></Pressable>
           <Pressable style={styles.primaryBtn} onPress={() => Alert.alert('المساعد الذكي','هيشتغل لما نربط التطبيق بالسيرفر وخدمة الذكاء الاصطناعي.')}><Text style={styles.btnText}>إرسال</Text></Pressable>
         </>)}
         {tab === 'history' && (<>
           <Text style={styles.h1}>سجل الفحوصات</Text>
           <Label text="ابحث بالقسم" />
-          <TextInput style={styles.input} value={searchDept} onChangeText={setSearchDept} placeholder="اكتب اسم القسم" />
+          <View style={styles.periodRow}>{[...new Set(records.map(r => r.department).filter(Boolean))].map(d => (
+            <Pressable key={d} style={[styles.periodBtn, searchDept === d && styles.periodActive]} onPress={() => setSearchDept(searchDept === d ? '' : d)}><Text style={searchDept === d ? styles.btnText : styles.bold}>{d}</Text></Pressable>
+          ))}</View>
+          <TextInput style={styles.input} value={searchDept} onChangeText={setSearchDept} placeholder="أو اكتب اسم القسم" />
           <Label text="أو ابحث بالتاريخ" />
           <TextInput style={styles.input} value={searchDate} onChangeText={setSearchDate} placeholder="2026-12-13" />
           {!searchDept && !searchDate && <Text style={styles.muted}>اختار قسم أو تاريخ الأول عشان تظهر الفحوصات.</Text>}
