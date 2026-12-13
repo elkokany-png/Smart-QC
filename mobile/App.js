@@ -17,7 +17,7 @@ const INDUSTRIES = {
   'نسيج وملابس': ['المقاس','اللون','جودة الخياطة','خلوه من البقع','سلامة القماش'],
 };
 const DEFECTS = ['لا يوجد عيب','كسر','شرخ','اختلاف لون','عيب مقاس','عيب سطح','تلوث','وزن غير مطابق','عبوة تالفة','عيوب أخرى'];
-const TABS = [['home','الرئيسية'],['inspect','فحص'],['ncr','NCR'],['history','السجل'],['analysis','التحليل'],['returns','رد وارتجاع'],['complaints','شكاوى'],['audit','تدقيق'],['reports','تقارير'],['assistant','المساعد']];
+const TABS = [['home','🏠 الرئيسية'],['inspect','🔍 فحص'],['ncr','⚠️ NCR'],['history','🗂️ السجل'],['analysis','📊 التحليل'],['returns','↩️ رد وارتجاع'],['complaints','📣 شكاوى'],['audit','✅ تدقيق'],['reports','📄 تقارير'],['assistant','🤖 المساعد']];
 
 export default function App() {
   const [tab, setTab] = useState('home');
@@ -416,9 +416,6 @@ export default function App() {
           {records.length === 0 && <Text style={styles.muted}>سجل فحوصات الأول وهتظهر رسوم كل عيب هنا تلقائيًا.</Text>}
         </>)}
       </ScrollView>
-      <Pressable style={styles.check} onPress={() => setLang(lang === 'ar' ? 'en' : 'ar')}>
-        <Text style={styles.bold}>{lang === 'ar' ? 'English' : 'العربية'}</Text>
-      </Pressable>
       <Pressable style={styles.logout} onPress={() => setUser(null)}><Text>تسجيل خروج ({user.name} - {user.role})</Text></Pressable>
       </>)}
       {user && <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.nav} contentContainerStyle={{ flexDirection: 'row', gap: 4 }}>
