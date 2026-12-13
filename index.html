@@ -59,6 +59,7 @@ h3{margin-top:0}
 <button class="main-btn" onclick="showInspection()">+ تسجيل فحص جديد</button>
 <button class="main-btn secondary" onclick="showReports()">التقارير والتحليل</button>
 <button class="main-btn" onclick="showMetal()">فحص تشكيل المعادن</button>
+<button class="main-btn secondary" onclick="showNCR()">نماذج عدم المطابقة NCR</button>
 
 <div class="section">
 <h3>ملخص العيوب</h3>
@@ -183,6 +184,54 @@ h3{margin-top:0}
 <div class="section"><h3>سجل فحوصات تشكيل المعادن</h3><div id="metalHistory">لا توجد فحوصات تشكيل حتى الآن</div></div>
 </div>
 
+<!-- شاشة نماذج عدم المطابقة NCR -->
+<div id="ncr" class="hidden">
+<div class="section">
+<h3>نموذج عدم مطابقة NCR</h3>
+<div class="cards">
+<div class="card"><small>إجمالي NCR</small><div class="number blue" id="ncrTotal">0</div></div>
+<div class="card"><small>حالات مفتوحة</small><div class="number red" id="ncrOpen">0</div></div>
+</div>
+<label>رقم NCR</label><input id="nNumber" placeholder="يُنشأ تلقائيًا لو تركته فارغًا">
+<div class="row"><div><label>القسم</label><input id="nDepartment"></div>
+<div><label>الوردية</label><select id="nShift"><option>صباحية</option><option>مسائية</option><option>ليلية</option></select></div></div>
+<div class="row"><div><label>نوع الحالة</label><select id="nCaseType"><option>حالية</option><option>متوقعة</option></select></div>
+<div><label>مصدر الحالة</label><select id="nSource"><option>فحص وارد</option><option>شكوى عميل</option><option>مراجعة داخلية</option><option>مراجعة خارجية</option><option>ملاحظة زميل</option><option>أثناء العمل</option><option>تحليل بيانات</option><option>أخرى</option></select></div></div>
+<label>المورد / العميل</label><input id="nSupplier">
+<div class="row"><div><label>اسم الجزء / المنتج</label><input id="nPart"></div>
+<div><label>كود الجزء</label><input id="nPartCode"></div></div>
+<div class="row"><div><label>رقم إذن الاستلام</label><input id="nPermit"></div>
+<div><label>كمية التوريد / الفحص</label><input id="nSupplied" type="number" min="0"></div></div>
+<label>ماذا حدث؟ وصف المشكلة</label><input id="nWhat">
+<div class="row"><div><label>أين اكتُشفت؟</label><input id="nWhere"></div>
+<div><label>متى؟</label><input id="nWhen" type="datetime-local"></div></div>
+<div class="row"><div><label>مَن اكتشفها؟</label><input id="nWho"></div>
+<div><label>كم قطعة معيبة؟</label><input id="nQty" type="number" min="0"></div></div>
+<label>كم مرة تكررت؟</label><input id="nOften">
+<label>الإجراء المؤقت لاحتواء المشكلة</label><input id="nContainment">
+<div class="result"><b>تحليل 5 لماذا</b>
+<label>لماذا 1</label><input class="n-why"><label>لماذا 2</label><input class="n-why">
+<label>لماذا 3</label><input class="n-why"><label>لماذا 4</label><input class="n-why">
+<label>لماذا 5</label><input class="n-why"></div>
+<label>ملخص السبب الجذري</label><input id="nRoot">
+<label>الإجراء التصحيحي الدائم</label><input id="nCorrective">
+<div class="row"><div><label>المسؤول عن الإجراء</label><input id="nOwner"></div>
+<div><label>تاريخ التنفيذ المستهدف</label><input id="nDue" type="date"></div></div>
+<label>الإجراء الوقائي</label><input id="nPreventive">
+<label>الدروس المستفادة</label><input id="nLessons">
+<div class="row"><div><label>حالة التنفيذ</label><select id="nExec"><option>قيد التنفيذ</option><option>فعال</option><option>مؤجل</option><option>غير فعال</option></select></div>
+<div><label>حالة NCR</label><select id="nStatus"><option>مفتوح</option><option>قيد المعالجة</option><option>مغلق</option></select></div></div>
+<div class="row"><div><label>اسم ممثل الجودة</label><input id="nQaName"></div>
+<div><label>تاريخ اعتماد الجودة</label><input id="nQaDate" type="date"></div></div>
+<button class="main-btn" onclick="saveNCR()">حفظ نموذج NCR</button>
+<button class="main-btn secondary" onclick="exportNCRCSV()">تصدير NCR إلى CSV</button>
+<button class="main-btn secondary" onclick="showDashboard()">رجوع</button>
+</div>
+<div class="section"><h3>سجل نماذج NCR</h3>
+<input id="ncrSearch" placeholder="ابحث برقم NCR أو المنتج أو القسم" oninput="renderNCR()">
+<div id="ncrHistory">لا توجد نماذج NCR حتى الآن</div></div>
+</div>
+
 <!-- شاشة التقارير -->
 <div id="reports" class="hidden">
 <div class="section">
@@ -260,7 +309,7 @@ function fixRow(r) {
 }
 
 function hideScreens() {
-  ["dashboard", "inspection", "reports", "metal"].forEach(id => $(id).classList.add("hidden"));
+  ["dashboard", "inspection", "reports", "metal", "ncr"].forEach(id => $(id).classList.add("hidden"));
 }
 
 function showInspection() {
@@ -638,6 +687,51 @@ function exportMetalCSV(){
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
   a.download="Smart-QC-Metal-Forming-"+today()+".csv"; a.click(); URL.revokeObjectURL(a.href);
+}
+
+
+let ncrRecords = JSON.parse(localStorage.getItem("smartQCNCR")) || [];
+function showNCR(){ hideScreens(); $("ncr").classList.remove("hidden"); renderNCR(); }
+function saveNCR(){
+  const what=$("nWhat").value.trim();
+  if(!what){ alert("اكتب وصف المشكلة في خانة ماذا حدث"); return; }
+  const number=$("nNumber").value.trim() || ("NCR-"+today()+"-"+String(ncrRecords.length+1).padStart(3,"0"));
+  const item={number,date:today(),department:$("nDepartment").value.trim(),shift:$("nShift").value,
+    caseType:$("nCaseType").value,source:$("nSource").value,supplier:$("nSupplier").value.trim(),
+    part:$("nPart").value.trim(),partCode:$("nPartCode").value.trim(),permit:$("nPermit").value.trim(),
+    supplied:$("nSupplied").value,what,where:$("nWhere").value.trim(),when:$("nWhen").value,
+    who:$("nWho").value.trim(),qty:$("nQty").value,often:$("nOften").value.trim(),
+    containment:$("nContainment").value.trim(),
+    whys:[...document.querySelectorAll(".n-why")].map(x=>x.value.trim()),
+    root:$("nRoot").value.trim(),corrective:$("nCorrective").value.trim(),owner:$("nOwner").value.trim(),
+    due:$("nDue").value,preventive:$("nPreventive").value.trim(),lessons:$("nLessons").value.trim(),
+    exec:$("nExec").value,status:$("nStatus").value,qaName:$("nQaName").value.trim(),qaDate:$("nQaDate").value};
+  ncrRecords.push(item);
+  localStorage.setItem("smartQCNCR",JSON.stringify(ncrRecords));
+  alert("تم حفظ نموذج NCR رقم "+number);
+  renderNCR();
+}
+function renderNCR(){
+  $("ncrTotal").textContent=ncrRecords.length;
+  $("ncrOpen").textContent=ncrRecords.filter(r=>r.status!=="مغلق").length;
+  const q=($("ncrSearch")?.value||"").trim();
+  const list=q?ncrRecords.filter(r=>[r.number,r.part,r.department,r.what].join(" ").includes(q)):ncrRecords;
+  $("ncrHistory").innerHTML=list.length?list.slice().reverse().map(r=>`
+    <div class="record"><b>${esc(r.number)}</b> | ${esc(r.status)} | ${esc(r.date)}<br>
+    ${esc(r.department)} | ${esc(r.shift)} | ${esc(r.source)}<br>
+    المنتج: ${esc(r.part)} (${esc(r.partCode)}) | المعيب: ${esc(r.qty)}<br>
+    المشكلة: ${esc(r.what)}<br>
+    السبب الجذري: ${esc(r.root||"—")}<br>
+    الإجراء التصحيحي: ${esc(r.corrective||"—")} | المسؤول: ${esc(r.owner||"—")} | الموعد: ${esc(r.due||"—")}</div>`).join("")
+    :(q?"لا توجد نتائج مطابقة للبحث":"لا توجد نماذج NCR حتى الآن");
+}
+function exportNCRCSV(){
+  const rows=[["رقم NCR","التاريخ","القسم","الوردية","نوع الحالة","المصدر","المورد","المنتج","الكود","المشكلة","الكمية المعيبة","الاحتواء","5 لماذا","السبب الجذري","الإجراء التصحيحي","المسؤول","الموعد","الإجراء الوقائي","الحالة"]];
+  ncrRecords.forEach(r=>rows.push([r.number,r.date,r.department,r.shift,r.caseType,r.source,r.supplier,r.part,r.partCode,r.what,r.qty,r.containment,(r.whys||[]).join(" | "),r.root,r.corrective,r.owner,r.due,r.preventive,r.status]));
+  const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="Smart-QC-NCR-"+today()+".csv"; a.click(); URL.revokeObjectURL(a.href);
 }
 
 if (db) {
