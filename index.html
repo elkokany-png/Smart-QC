@@ -106,7 +106,7 @@ h3{margin-top:0}
 </select>
 
 <label>نوع المنتج</label>
-<input id="product" placeholder="اسم المنتج">
+<select id="product"><option>منتج غذائي</option><option>سكر</option><option>بورسلين / سيراميك</option><option>منتج معدني</option><option>منتج بلاستيك</option><option>منتج دوائي</option><option>منتج نسيج</option><option>خامة واردة</option><option>منتج نهائي</option><option>أخرى</option></select>
 
 <label>الكمية المفحوصة</label>
 <input type="number" id="checked" min="0" value="0">
@@ -128,7 +128,7 @@ h3{margin-top:0}
 <option>عيب طباعة</option>
 <option>عيب مقاس</option>
 <option>عيب سطح</option>
-<option>عيوب أخرى</option>
+<option>رايش</option><option>صدأ</option><option>تلوث</option><option>وزن غير مطابق</option><option>تعبئة تالفة</option><option>ملصق غير مطابق</option><option>رائحة غير طبيعية</option><option>طعم غير مطابق</option><option>رطوبة زائدة</option><option>شوائب</option><option>عيوب أخرى</option>
 </select>
 </div>
 </div>
@@ -158,16 +158,16 @@ h3{margin-top:0}
 <div class="card"><small>عيوب مفتوحة</small><div class="number red" id="metalOpen">0</div></div>
 </div>
 <label>كود المنتج / رقم الرسمة</label><input id="mDrawing" placeholder="مثال: DWG-101">
-<label>الخامة / المكونات</label><input id="mMaterial" placeholder="مثال: صاج مجلفن">
+<label>الخامة / المكونات</label><select id="mMaterial"><option>خامة غذائية</option><option>قصب / بنجر سكر</option><option>طينة / خزف</option><option>صاج</option><option>حديد</option><option>ألومنيوم</option><option>بلاستيك</option><option>كرتون تعبئة</option><option>زجاج</option><option>نسيج</option><option>أخرى</option></select>
 <div class="row"><div><label>المقاس / السمك / الوزن</label><input id="mThickness" type="number" step="0.1" min="0"></div>
 <div><label>رقم التشغيلة</label><input id="mBatch" placeholder="Batch"></div></div>
 <label>مجال الشركة</label>
 <select id="mIndustry"><option>صناعات غذائية</option><option>سكر</option><option>بورسلين وسيراميك</option><option>تشكيل معادن</option><option>بلاستيك</option><option>أدوية</option><option>نسيج وملابس</option><option>أخرى</option></select>
-<label>المواصفة / حد القبول</label><input id="mSpec" placeholder="مثال: الوزن 1 كجم ± 10 جم">
+<label>المواصفة / حد القبول</label><select id="mSpec"><option>حسب المواصفة القياسية</option><option>حسب رسمة العميل</option><option>حسب عينة معتمدة</option><option>وزن مطابق</option><option>مقاس مطابق</option><option>لون مطابق للعينة</option><option>خالٍ من الشوائب</option><option>أخرى</option></select>
 <label>العملية / مرحلة الإنتاج</label>
 <select id="mOperation"><option>فحص منتج نهائي</option><option>فحص خامات واردة</option><option>فرز</option><option>تعبئة وتغليف</option><option>ثني</option><option>قص</option><option>تخريم</option><option>سحب</option><option>لف</option><option>لحام</option><option>أخرى</option></select>
-<div class="row"><div><label>الماكينة / القسم</label><input id="mMachine"></div>
-<div><label>المفتش</label><input id="mInspector"></div></div>
+<div class="row"><div><label>الماكينة / القسم</label><select id="mMachine"><option>الجودة</option><option>الإنتاج</option><option>الفرز</option><option>التعبئة والتغليف</option><option>المخازن</option><option>الصيانة</option><option>المشتريات</option><option>المبيعات</option><option>أخرى</option><option>خط إنتاج 1</option><option>خط إنتاج 2</option><option>ماكينة تعبئة</option><option>فرن</option><option>مكبس</option><option>ماكينة ثني</option><option>أخرى</option></select></div>
+<div><label>المفتش</label><select id="mInspector"><option>كريم</option><option>مفتش جودة</option><option>مراقب جودة</option><option>مشرف جودة</option><option>مهندس جودة</option><option>أخرى</option></select></div></div>
 <div class="result"><b>قائمة الفحص العامة</b><br>
 <label><input type="checkbox" class="m-check" value="مراجعة المواصفة / الرسمة" style="width:auto"> مراجعة المواصفة / الرسمة</label>
 <label><input type="checkbox" class="m-check" value="الخامة والسمك" style="width:auto"> التأكد من الخامة والمقاس</label>
@@ -178,8 +178,8 @@ h3{margin-top:0}
 </div>
 <label>نتيجة الفحص</label>
 <select id="mResult"><option>مطابق</option><option>غير مطابق</option><option>مطابق بشروط</option></select>
-<label>العيب المكتشف (إن وجد)</label><input id="mDefect" placeholder="اتركه فارغًا لو القطعة مطابقة">
-<label>الإجراء التصحيحي</label><input id="mAction" placeholder="الإجراء المتخذ ومتابعته">
+<label>العيب المكتشف (إن وجد)</label><select id="mDefect"><option>لا يوجد عيب</option><option>كسر</option><option>شرخ</option><option>اختلاف لون</option><option>عيب طباعة</option><option>عيب مقاس</option><option>عيب سطح</option><option>رايش</option><option>صدأ</option><option>تلوث</option><option>وزن غير مطابق</option><option>تعبئة تالفة</option><option>ملصق غير مطابق</option><option>رائحة غير طبيعية</option><option>طعم غير مطابق</option><option>رطوبة زائدة</option><option>شوائب</option><option>رايش</option><option>صدأ</option><option>تلوث</option><option>وزن غير مطابق</option><option>تعبئة تالفة</option><option>ملصق غير مطابق</option><option>رائحة غير طبيعية</option><option>طعم غير مطابق</option><option>رطوبة زائدة</option><option>شوائب</option><option>عيوب أخرى</option></select>
+<label>الإجراء التصحيحي</label><select id="mAction"><option>لا يوجد إجراء</option><option>إعادة فرز</option><option>إعادة تشغيل / معالجة</option><option>إعدام / هالك</option><option>إرجاع للمورد</option><option>ضبط الماكينة</option><option>تغيير الخامة</option><option>تدريب العاملين</option><option>تحديث تعليمات العمل</option><option>صيانة وقائية</option><option>متابعة في الوردية التالية</option><option>أخرى</option></select>
 <label>حالة العيب</label>
 <select id="mStatus"><option>مفتوح</option><option>قيد المعالجة</option><option>مغلق</option><option>لا يوجد عيب</option></select>
 <button class="main-btn" onclick="saveMetal()">حفظ فحص الجودة</button>
@@ -198,7 +198,7 @@ h3{margin-top:0}
 <div class="card"><small>حالات مفتوحة</small><div class="number red" id="ncrOpen">0</div></div>
 </div>
 <label>رقم NCR</label><input id="nNumber" placeholder="يُنشأ تلقائيًا لو تركته فارغًا">
-<div class="row"><div><label>القسم</label><input id="nDepartment"></div>
+<div class="row"><div><label>القسم</label><select id="nDepartment"><option>الجودة</option><option>الإنتاج</option><option>الفرز</option><option>التعبئة والتغليف</option><option>المخازن</option><option>الصيانة</option><option>المشتريات</option><option>المبيعات</option><option>أخرى</option></select></div>
 <div><label>الوردية</label><select id="nShift"><option>صباحية</option><option>مسائية</option><option>ليلية</option></select></div></div>
 <div class="row"><div><label>نوع الحالة</label><select id="nCaseType"><option>حالية</option><option>متوقعة</option></select></div>
 <div><label>مصدر الحالة</label><select id="nSource"><option>فحص وارد</option><option>شكوى عميل</option><option>مراجعة داخلية</option><option>مراجعة خارجية</option><option>ملاحظة زميل</option><option>أثناء العمل</option><option>تحليل بيانات</option><option>أخرى</option></select></div></div>
@@ -208,25 +208,25 @@ h3{margin-top:0}
 <div class="row"><div><label>رقم إذن الاستلام</label><input id="nPermit"></div>
 <div><label>كمية التوريد / الفحص</label><input id="nSupplied" type="number" min="0"></div></div>
 <label>ماذا حدث؟ وصف المشكلة</label><input id="nWhat">
-<div class="row"><div><label>أين اكتُشفت؟</label><input id="nWhere"></div>
+<div class="row"><div><label>أين اكتُشفت؟</label><select id="nWhere"><option>خط الإنتاج</option><option>الفرز</option><option>التعبئة</option><option>المخزن</option><option>استلام الخامات</option><option>عند العميل</option><option>المعمل</option><option>أخرى</option></select></div>
 <div><label>متى؟</label><input id="nWhen" type="datetime-local"></div></div>
-<div class="row"><div><label>مَن اكتشفها؟</label><input id="nWho"></div>
+<div class="row"><div><label>مَن اكتشفها؟</label><select id="nWho"><option>مفتش جودة</option><option>مراقب جودة</option><option>مشرف جودة</option><option>مشغل ماكينة</option><option>عامل إنتاج</option><option>العميل</option><option>أخرى</option></select></div>
 <div><label>كم قطعة معيبة؟</label><input id="nQty" type="number" min="0"></div></div>
-<label>كم مرة تكررت؟</label><input id="nOften">
-<label>الإجراء المؤقت لاحتواء المشكلة</label><input id="nContainment">
+<label>كم مرة تكررت؟</label><select id="nOften"><option>أول مرة</option><option>تكررت مرتين</option><option>تكررت أكثر من مرتين</option><option>تتكرر كل وردية</option><option>تتكرر يوميًا</option></select>
+<label>الإجراء المؤقت لاحتواء المشكلة</label><select id="nContainment"><option>عزل الكمية المشكوك فيها</option><option>إيقاف خط الإنتاج</option><option>إعادة فرز 100%</option><option>منع الشحن للعميل</option><option>إرجاع الكمية للمخزن</option><option>أخرى</option></select>
 <div class="result"><b>تحليل 5 لماذا</b>
 <label>لماذا 1</label><input class="n-why"><label>لماذا 2</label><input class="n-why">
 <label>لماذا 3</label><input class="n-why"><label>لماذا 4</label><input class="n-why">
 <label>لماذا 5</label><input class="n-why"></div>
-<label>ملخص السبب الجذري</label><input id="nRoot">
-<label>الإجراء التصحيحي الدائم</label><input id="nCorrective">
-<div class="row"><div><label>المسؤول عن الإجراء</label><input id="nOwner"></div>
+<label>ملخص السبب الجذري</label><select id="nRoot"><option>خامة غير مطابقة</option><option>ضبط ماكينة غير صحيح</option><option>خطأ بشري</option><option>تعليمات عمل غير واضحة</option><option>صيانة غير كافية</option><option>ظروف تخزين سيئة</option><option>أداة قياس غير معايرة</option><option>أخرى</option></select>
+<label>الإجراء التصحيحي الدائم</label><select id="nCorrective"><option>لا يوجد إجراء</option><option>إعادة فرز</option><option>إعادة تشغيل / معالجة</option><option>إعدام / هالك</option><option>إرجاع للمورد</option><option>ضبط الماكينة</option><option>تغيير الخامة</option><option>تدريب العاملين</option><option>تحديث تعليمات العمل</option><option>صيانة وقائية</option><option>متابعة في الوردية التالية</option><option>أخرى</option></select>
+<div class="row"><div><label>المسؤول عن الإجراء</label><select id="nOwner"><option>الجودة</option><option>الإنتاج</option><option>الفرز</option><option>التعبئة والتغليف</option><option>المخازن</option><option>الصيانة</option><option>المشتريات</option><option>المبيعات</option><option>أخرى</option></select></div>
 <div><label>تاريخ التنفيذ المستهدف</label><input id="nDue" type="date"></div></div>
-<label>الإجراء الوقائي</label><input id="nPreventive">
-<label>الدروس المستفادة</label><input id="nLessons">
+<label>الإجراء الوقائي</label><select id="nPreventive"><option>تحديث خطة الفحص</option><option>تدريب دوري</option><option>معايرة أدوات القياس</option><option>صيانة وقائية مجدولة</option><option>فحص أول قطعة كل وردية</option><option>مراجعة المورد</option><option>أخرى</option></select>
+<label>الدروس المستفادة</label><select id="nLessons"><option>الفحص المبكر يمنع تكرار العيب</option><option>التدريب المستمر مهم</option><option>متابعة المورد ضرورية</option><option>توثيق كل حالة</option><option>أخرى</option></select>
 <div class="row"><div><label>حالة التنفيذ</label><select id="nExec"><option>قيد التنفيذ</option><option>فعال</option><option>مؤجل</option><option>غير فعال</option></select></div>
 <div><label>حالة NCR</label><select id="nStatus"><option>مفتوح</option><option>قيد المعالجة</option><option>مغلق</option></select></div></div>
-<div class="row"><div><label>اسم ممثل الجودة</label><input id="nQaName"></div>
+<div class="row"><div><label>اسم ممثل الجودة</label><select id="nQaName"><option>كريم</option><option>مشرف الجودة</option><option>مدير الجودة</option><option>أخرى</option></select></div>
 <div><label>تاريخ اعتماد الجودة</label><input id="nQaDate" type="date"></div></div>
 <button class="main-btn" onclick="saveNCR()">حفظ نموذج NCR</button>
 <button class="main-btn secondary" onclick="exportNCRCSV()">تصدير NCR إلى CSV</button>
@@ -365,7 +365,7 @@ function addDefect() {
       <option>عيب طباعة</option>
       <option>عيب مقاس</option>
       <option>عيب سطح</option>
-      <option>عيوب أخرى</option>
+      <option>رايش</option><option>صدأ</option><option>تلوث</option><option>وزن غير مطابق</option><option>تعبئة تالفة</option><option>ملصق غير مطابق</option><option>رائحة غير طبيعية</option><option>طعم غير مطابق</option><option>رطوبة زائدة</option><option>شوائب</option><option>عيوب أخرى</option>
     </select>
     <label>عدد القطع المتأثرة</label>
     <input class="d-count" type="number" min="1" value="1">
