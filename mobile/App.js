@@ -73,6 +73,8 @@ export default function App() {
   const [compSeverity, setCompSeverity] = useState('متوسطة');
   const [reportSel, setReportSel] = useState({});
   const [lang, setLang] = useState('ar');
+  const TR = {'القسم':'Department','الوردية':'Shift','اسم المنتج':'Product name','كود المنتج':'Product code','الكمية المفحوصة':'Inspected quantity','الكمية المقبولة':'Accepted quantity','الكمية المرفوضة':'Rejected quantity','نوع العيب':'Defect type','عدد القطع المتأثرة':'Affected pieces','تصنيف العيب':'Defect classification','طريقة المعالجة المقترحة':'Proposed treatment method','حفظ الفحص':'Save inspection','سجل الفحوصات':'Inspection history','ابحث بالقسم':'Search by department','أو ابحث بالتاريخ':'Or search by date','نموذج عدم مطابقة NCR':'Non-conformance report NCR','ماذا حدث؟ وصف المشكلة':'What happened? Problem description','السبب الجذري':'Root cause','الإجراء التصحيحي':'Corrective action','الإجراء الوقائي لمنع تكرار عدم المطابقة':'Preventive action to prevent recurrence','حفظ نموذج NCR':'Save NCR','تحليل البيانات':'Data analysis','المساعد الذكي':'AI assistant','إرسال':'Send','مراقبة الجودة والإنتاج':'Quality and production control'};
+  const t = (x) => lang === 'en' ? (TR[x] || x) : x;
 
   useEffect(() => { (async () => {
     try {
@@ -142,7 +144,7 @@ export default function App() {
       <StatusBar style="light" />
       <View style={styles.header}>
         <View style={styles.logo}><Text style={styles.logoText}>QC</Text></View>
-        <View><Text style={styles.title}>Smart QC</Text><Text style={styles.sub}>مراقبة الجودة والإنتاج</Text></View>
+        <View><Text style={styles.title}>Smart QC</Text><Text style={styles.sub}>{t("مراقبة الجودة والإنتاج")}</Text></View>
         <Pressable style={styles.check} onPress={() => setLang(lang === 'ar' ? 'en' : 'ar')}><Text style={styles.bold}>{lang === 'ar' ? 'English' : 'العربية'}</Text></Pressable>
       </View>
       {!user ? (
@@ -193,22 +195,22 @@ export default function App() {
           <Pressable style={styles.check} onPress={() => switchDepartment('')}>
             <Text style={styles.bold}>+ فتح نموذج فحص لقسم جديد</Text>
           </Pressable>
-          <Label text="القسم" />
+          <Label text={t("القسم")} />
           <TextInput style={styles.input} value={department} onChangeText={setDepartment} placeholder="اكتب اسم القسم" />
-          <Label text="الوردية" />
+          <Label text={t("الوردية")} />
           <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={shift} onValueChange={setShift}>
             {['صباحية','مسائية','ليلية'].map(x => <Picker.Item key={x} label={x} value={x} />)}
           </Picker>
           {entries.map((e, i) => (
           <View key={i} style={styles.defectCard}>
             <Text style={styles.bold}>منتج {i + 1}</Text>
-            <Label text="اسم المنتج" />
+            <Label text={t("اسم المنتج")} />
             <TextInput style={styles.input} value={e.product} onChangeText={v => updateEntry(i,'product',v)} placeholder="اسم المنتج" />
-            <Label text="كود المنتج" />
+            <Label text={t("كود المنتج")} />
             <TextInput style={styles.input} value={e.code} onChangeText={v => updateEntry(i,'code',v)} placeholder="كود المنتج إن وجد" />
-            <Label text="الكمية المفحوصة" />
+            <Label text={t("الكمية المفحوصة")} />
             <TextInput style={styles.input} value={e.checked} onChangeText={v => updateEntry(i,'checked',v)} keyboardType="numeric" />
-            <Label text="الكمية المقبولة" />
+            <Label text={t("الكمية المقبولة")} />
             <TextInput style={styles.input} value={e.accepted} onChangeText={v => updateEntry(i,'accepted',v)} keyboardType="numeric" />
             <View style={styles.grid}>
               <Card label="الكمية المرفوضة" value={Math.max((parseInt(e.checked,10)||0)-(parseInt(e.accepted,10)||0),0)} color={((parseInt(e.checked,10)||0) && ((parseInt(e.checked,10)-parseInt(e.accepted,10))/parseInt(e.checked,10))*100 > 5) ? "#dc2626" : "#111827"} />
@@ -216,18 +218,18 @@ export default function App() {
             {(e.defects || []).map((d, di) => (
               <View key={di} style={styles.record}>
                 <Text style={styles.bold}>عيب {di + 1}</Text>
-                <Label text="نوع العيب" />
+                <Label text={t("نوع العيب")} />
                 <TextInput style={styles.input} value={d.defect} onChangeText={v => updateDefect(i, di, 'defect', v)} placeholder="اكتب نوع العيب" />
-                <Label text="عدد القطع المتأثرة" />
+                <Label text={t("عدد القطع المتأثرة")} />
                 {e.defects.length === 1
                   ? <TextInput style={styles.input} value={String(Math.max((parseInt(e.checked,10)||0)-(parseInt(e.accepted,10)||0),0))} editable={false} />
                   : <TextInput style={styles.input} value={d.affected} onChangeText={v => updateDefect(i, di, 'affected', v)} keyboardType="numeric" placeholder="عدد القطع المتأثرة بالعيب ده" />}
-                <Label text="تصنيف العيب" />
+                <Label text={t("تصنيف العيب")} />
                 <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={d.defectClass} onValueChange={v => updateDefect(i, di, 'defectClass', v)}>
                   {['هالك نهائي','قابل للمعالجة'].map(x => <Picker.Item key={x} label={x} value={x} />)}
                 </Picker>
                 {d.defectClass === 'قابل للمعالجة' && (<>
-                  <Label text="طريقة المعالجة المقترحة" />
+                  <Label text={t("طريقة المعالجة المقترحة")} />
                   <TextInput style={styles.input} value={d.treatment} onChangeText={v => updateDefect(i, di, 'treatment', v)} placeholder="اكتب طريقة المعالجة المقترحة" />
                 </>)}
                 {e.defects.length > 1 && <Pressable style={styles.check} onPress={() => updateEntry(i, 'defects', e.defects.filter((_, k) => k !== di))}><Text style={{fontSize:22}}>🗑️</Text></Pressable>}
@@ -245,26 +247,26 @@ export default function App() {
           <Pressable style={styles.primaryBtn} onPress={saveInspection}><Text style={styles.btnText}>حفظ الفحص</Text></Pressable>
         </>)}
         {tab === 'ncr' && (<>
-          <Text style={styles.h1}>نموذج عدم مطابقة NCR</Text>
+          <Text style={styles.h1}>{t("نموذج عدم مطابقة NCR")}</Text>
           <Text style={styles.muted}>تاريخ النموذج: {new Date().toISOString().slice(0,10)} (يتسجل تلقائيًا)</Text>
-          <Label text="القسم" /><TextInput style={styles.input} value={ncrDept} onChangeText={setNcrDept} placeholder="اكتب اسم القسم" />
-          <Label text="اسم المنتج" /><TextInput style={styles.input} value={ncrProduct} onChangeText={setNcrProduct} placeholder="اسم المنتج" />
-          <Label text="كود المنتج" /><TextInput style={styles.input} value={ncrCode} onChangeText={setNcrCode} placeholder="كود المنتج إن وجد" />
+          <Label text={t("القسم")} /><TextInput style={styles.input} value={ncrDept} onChangeText={setNcrDept} placeholder="اكتب اسم القسم" />
+          <Label text={t("اسم المنتج")} /><TextInput style={styles.input} value={ncrProduct} onChangeText={setNcrProduct} placeholder="اسم المنتج" />
+          <Label text={t("كود المنتج")} /><TextInput style={styles.input} value={ncrCode} onChangeText={setNcrCode} placeholder="كود المنتج إن وجد" />
           <Label text="أين اكتُشفت المشكلة؟" /><TextInput style={styles.input} value={ncrWhere} onChangeText={setNcrWhere} placeholder="مكان اكتشاف المشكلة" />
           <Label text="الكمية غير المطابقة" /><TextInput style={styles.input} value={ncrQty} onChangeText={setNcrQty} keyboardType="numeric" />
-          <Label text="ماذا حدث؟ وصف المشكلة" />
+          <Label text={t("ماذا حدث؟ وصف المشكلة")} />
           <TextInput style={styles.input} value={ncrWhat} onChangeText={setNcrWhat} placeholder="وصف المشكلة" />
           <Label text="إجراء الاحتواء الفوري" /><TextInput style={styles.input} value={ncrContain} onChangeText={setNcrContain} placeholder="ما تم فور اكتشاف المشكلة" />
           <Label text="تحليل الأسباب الخمسة (5 Whys)" /><TextInput style={styles.input} value={ncrWhy} onChangeText={setNcrWhy} placeholder="لماذا حدثت المشكلة؟ كرر السؤال خمس مرات" />
-          <Label text="السبب الجذري" />
+          <Label text={t("السبب الجذري")} />
           <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={ncrRoot} onValueChange={setNcrRoot}>
             {['خامة غير مطابقة','ضبط ماكينة غير صحيح','خطأ بشري','صيانة غير كافية','أداة قياس غير معايرة','أخرى'].map(x => <Picker.Item key={x} label={x} value={x} />)}
           </Picker>
-          <Label text="الإجراء التصحيحي" />
+          <Label text={t("الإجراء التصحيحي")} />
           <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={ncrAction} onValueChange={setNcrAction}>
             {['إعادة فرز','إعادة معالجة','إعدام / هالك','إرجاع للمورد','ضبط الماكينة','تدريب العاملين'].map(x => <Picker.Item key={x} label={x} value={x} />)}
           </Picker>
-          <Label text="الإجراء الوقائي لمنع تكرار عدم المطابقة" />
+          <Label text={t("الإجراء الوقائي لمنع تكرار عدم المطابقة")} />
           <TextInput style={styles.input} value={ncrPreventive} onChangeText={setNcrPreventive} placeholder="اكتب الإجراء الوقائي لمنع تكرار المشكلة" />
           <Label text="المسؤول عن التنفيذ" /><TextInput style={styles.input} value={ncrOwner} onChangeText={setNcrOwner} placeholder="اسم المسؤول" />
           <Label text="تاريخ الإغلاق المستهدف" /><TextInput style={styles.input} value={ncrDue} onChangeText={setNcrDue} placeholder="مثال: 2026-12-20" />
@@ -278,9 +280,9 @@ export default function App() {
           <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={retType} onValueChange={setRetType}>
             {['تحويل لمخزن الهالك','رد للمورد','مرتجع من العميل','رد داخلي لقسم آخر'].map(x => <Picker.Item key={x} label={x} value={x} />)}
           </Picker>
-          <Label text="اسم المنتج" />
+          <Label text={t("اسم المنتج")} />
           <TextInput style={styles.input} value={retProduct} onChangeText={setRetProduct} placeholder="اسم المنتج" />
-          <Label text="كود المنتج" />
+          <Label text={t("كود المنتج")} />
           <TextInput style={styles.input} value={retCode} onChangeText={setRetCode} placeholder="كود المنتج إن وجد" />
           <Label text="الكمية المرتجعة" />
           <TextInput style={styles.input} value={retQty} onChangeText={setRetQty} keyboardType="numeric" />
@@ -301,7 +303,7 @@ export default function App() {
           <Text style={styles.muted}>كل فريق الجودة يقدر يشوف الشكاوى، ولما تتسجل شكوى جديدة يروح تنبيه لكل المفتشين والمشرف والمدير.</Text>
           <Label text="اسم العميل" />
           <TextInput style={styles.input} value={compCustomer} onChangeText={setCompCustomer} />
-          <Label text="اسم المنتج" />
+          <Label text={t("اسم المنتج")} />
           <TextInput style={styles.input} value={compProduct} onChangeText={setCompProduct} />
           <Label text="وصف الشكوى" />
           <TextInput style={styles.input} value={compDesc} onChangeText={setCompDesc} placeholder="اكتب وصف الشكوى" />
@@ -320,7 +322,7 @@ export default function App() {
         {tab === 'audit' && (<>
           <Text style={styles.h1}>تدقيق داخلي على الأقسام</Text>
           <Text style={styles.muted}>تاريخ التدقيق: {new Date().toISOString().slice(0,10)}</Text>
-          <Label text="القسم" />
+          <Label text={t("القسم")} />
           <TextInput style={styles.input} placeholder="اكتب اسم القسم" />
           {['الالتزام بتعليمات العمل','معايرة أدوات القياس','نظافة وترتيب مكان العمل','السجلات مكتملة','ارتداء مهمات الوقاية'].map(item => (
             <View key={item} style={styles.record}><Text style={styles.bold}>{item}</Text><Text style={styles.muted}>مطابق / غير مطابق</Text></View>
@@ -346,7 +348,7 @@ export default function App() {
           ))}
         </>)}
         {tab === 'assistant' && (<>
-          <Text style={styles.h1}>المساعد الذكي</Text>
+          <Text style={styles.h1}>{t("المساعد الذكي")}</Text>
           <Text style={styles.muted}>اسأل المساعد عن العيوب، تحليل البيانات، أو كتابة NCR والإجراءات التصحيحية والوقائية.</Text>
           <View style={styles.record}><Text>أهلًا، أنا مساعدك في Smart QC. اسألني عن أي عيب أو تقرير.</Text></View>
           <TextInput style={styles.input} placeholder="اكتب سؤالك هنا" />
@@ -354,13 +356,13 @@ export default function App() {
           <Pressable style={styles.primaryBtn} onPress={() => Alert.alert('المساعد الذكي','هيشتغل لما نربط التطبيق بالسيرفر وخدمة الذكاء الاصطناعي.')}><Text style={styles.btnText}>إرسال</Text></Pressable>
         </>)}
         {tab === 'history' && (<>
-          <Text style={styles.h1}>سجل الفحوصات</Text>
-          <Label text="ابحث بالقسم" />
+          <Text style={styles.h1}>{t("سجل الفحوصات")}</Text>
+          <Label text={t("ابحث بالقسم")} />
           <View style={styles.periodRow}>{[...new Set(records.map(r => r.department).filter(Boolean))].map(d => (
             <Pressable key={d} style={[styles.periodBtn, searchDept === d && styles.periodActive]} onPress={() => setSearchDept(searchDept === d ? '' : d)}><Text style={searchDept === d ? styles.btnText : styles.bold}>{d}</Text></Pressable>
           ))}</View>
           <TextInput style={styles.input} value={searchDept} onChangeText={setSearchDept} placeholder="أو اكتب اسم القسم" />
-          <Label text="أو ابحث بالتاريخ" />
+          <Label text={t("أو ابحث بالتاريخ")} />
           <TextInput style={styles.input} value={searchDate} onChangeText={setSearchDate} placeholder="2026-12-13" />
           {!searchDept && !searchDate && <Text style={styles.muted}>اختار قسم أو تاريخ الأول عشان تظهر الفحوصات.</Text>}
           {records.length === 0 && <Text style={styles.muted}>لا توجد فحوصات حتى الآن</Text>}
@@ -384,7 +386,7 @@ export default function App() {
           ))}
         </>)}
         {tab === 'analysis' && (<>
-          <Text style={styles.h1}>تحليل البيانات</Text>
+          <Text style={styles.h1}>{t("تحليل البيانات")}</Text>
           <View style={styles.periodRow}>
             {['أسبوعي','شهري','سنوي'].map(x => (
               <Pressable key={x} style={[styles.periodBtn, period === x && styles.periodActive]} onPress={() => setPeriod(x)}>
