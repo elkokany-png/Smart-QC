@@ -73,7 +73,7 @@ export default function App() {
   const [compSeverity, setCompSeverity] = useState('متوسطة');
   const [reportSel, setReportSel] = useState({});
   const [lang, setLang] = useState('ar');
-  const TR = {'القسم':'Department','الوردية':'Shift','اسم المنتج':'Product name','كود المنتج':'Product code','الكمية المفحوصة':'Inspected quantity','الكمية المقبولة':'Accepted quantity','الكمية المرفوضة':'Rejected quantity','نوع العيب':'Defect type','عدد القطع المتأثرة':'Affected pieces','تصنيف العيب':'Defect classification','طريقة المعالجة المقترحة':'Proposed treatment method','حفظ الفحص':'Save inspection','سجل الفحوصات':'Inspection history','ابحث بالقسم':'Search by department','أو ابحث بالتاريخ':'Or search by date','نموذج عدم مطابقة NCR':'Non-conformance report NCR','ماذا حدث؟ وصف المشكلة':'What happened? Problem description','السبب الجذري':'Root cause','الإجراء التصحيحي':'Corrective action','الإجراء الوقائي لمنع تكرار عدم المطابقة':'Preventive action to prevent recurrence','حفظ نموذج NCR':'Save NCR','تحليل البيانات':'Data analysis','المساعد الذكي':'AI assistant','إرسال':'Send','مراقبة الجودة والإنتاج':'Quality and production control'};
+  const TR = {'أين اكتُشفت المشكلة؟':'Where was the problem found?','الكمية غير المطابقة':'Non-conforming quantity','إجراء الاحتواء الفوري':'Immediate containment action','تحليل الأسباب الخمسة (5 Whys)':'5 Whys analysis','المسؤول عن التنفيذ':'Responsible person','تاريخ الإغلاق المستهدف':'Target closure date','تسجيل فحص جديد':'New inspection','نماذج الأقسام المفتوحة':'Open department forms','منتج':'Product','عيب':'Defect','حفظ الفحص':'Save inspection','إضافة منتج آخر (عدد مفتوح)':'+ Add another product','القسم':'Department','الوردية':'Shift','اسم المنتج':'Product name','كود المنتج':'Product code','الكمية المفحوصة':'Inspected quantity','الكمية المقبولة':'Accepted quantity','الكمية المرفوضة':'Rejected quantity','نوع العيب':'Defect type','عدد القطع المتأثرة':'Affected pieces','تصنيف العيب':'Defect classification','طريقة المعالجة المقترحة':'Proposed treatment method','حفظ الفحص':'Save inspection','سجل الفحوصات':'Inspection history','ابحث بالقسم':'Search by department','أو ابحث بالتاريخ':'Or search by date','نموذج عدم مطابقة NCR':'Non-conformance report NCR','ماذا حدث؟ وصف المشكلة':'What happened? Problem description','السبب الجذري':'Root cause','الإجراء التصحيحي':'Corrective action','الإجراء الوقائي لمنع تكرار عدم المطابقة':'Preventive action to prevent recurrence','حفظ نموذج NCR':'Save NCR','تحليل البيانات':'Data analysis','المساعد الذكي':'AI assistant','إرسال':'Send','مراقبة الجودة والإنتاج':'Quality and production control'};
   const t = (x) => lang === 'en' ? (TR[x] || x) : x;
 
   useEffect(() => { (async () => {
@@ -182,9 +182,9 @@ export default function App() {
           </View>
         </>)}
         {tab === 'inspect' && (<>
-          <Text style={styles.h1}>تسجيل فحص جديد</Text>
+          <Text style={styles.h1}>{t("تسجيل فحص جديد")}</Text>
           <Text style={styles.muted}>تاريخ النموذج: {new Date().toISOString().slice(0,10)} (يتسجل تلقائيًا)</Text>
-          <Label text="نماذج الأقسام المفتوحة" />
+          <Label text={t("نماذج الأقسام المفتوحة")} />
           <View style={styles.periodRow}>
             {Object.keys(drafts).concat(department && !drafts[department] ? [department] : []).map(d => (
               <Pressable key={d} style={[styles.periodBtn, department === d && styles.periodActive]} onPress={() => switchDepartment(d)}>
@@ -252,12 +252,12 @@ export default function App() {
           <Label text={t("القسم")} /><TextInput style={styles.input} value={ncrDept} onChangeText={setNcrDept} placeholder="اكتب اسم القسم" />
           <Label text={t("اسم المنتج")} /><TextInput style={styles.input} value={ncrProduct} onChangeText={setNcrProduct} placeholder="اسم المنتج" />
           <Label text={t("كود المنتج")} /><TextInput style={styles.input} value={ncrCode} onChangeText={setNcrCode} placeholder="كود المنتج إن وجد" />
-          <Label text="أين اكتُشفت المشكلة؟" /><TextInput style={styles.input} value={ncrWhere} onChangeText={setNcrWhere} placeholder="مكان اكتشاف المشكلة" />
-          <Label text="الكمية غير المطابقة" /><TextInput style={styles.input} value={ncrQty} onChangeText={setNcrQty} keyboardType="numeric" />
+          <Label text={t("أين اكتُشفت المشكلة؟")} /><TextInput style={styles.input} value={ncrWhere} onChangeText={setNcrWhere} placeholder="مكان اكتشاف المشكلة" />
+          <Label text={t("الكمية غير المطابقة")} /><TextInput style={styles.input} value={ncrQty} onChangeText={setNcrQty} keyboardType="numeric" />
           <Label text={t("ماذا حدث؟ وصف المشكلة")} />
           <TextInput style={styles.input} value={ncrWhat} onChangeText={setNcrWhat} placeholder="وصف المشكلة" />
-          <Label text="إجراء الاحتواء الفوري" /><TextInput style={styles.input} value={ncrContain} onChangeText={setNcrContain} placeholder="ما تم فور اكتشاف المشكلة" />
-          <Label text="تحليل الأسباب الخمسة (5 Whys)" /><TextInput style={styles.input} value={ncrWhy} onChangeText={setNcrWhy} placeholder="لماذا حدثت المشكلة؟ كرر السؤال خمس مرات" />
+          <Label text={t("إجراء الاحتواء الفوري")} /><TextInput style={styles.input} value={ncrContain} onChangeText={setNcrContain} placeholder="ما تم فور اكتشاف المشكلة" />
+          <Label text={t("تحليل الأسباب الخمسة (5 Whys)")} /><TextInput style={styles.input} value={ncrWhy} onChangeText={setNcrWhy} placeholder="لماذا حدثت المشكلة؟ كرر السؤال خمس مرات" />
           <Label text={t("السبب الجذري")} />
           <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={ncrRoot} onValueChange={setNcrRoot}>
             {['خامة غير مطابقة','ضبط ماكينة غير صحيح','خطأ بشري','صيانة غير كافية','أداة قياس غير معايرة','أخرى'].map(x => <Picker.Item key={x} label={x} value={x} />)}
@@ -268,8 +268,8 @@ export default function App() {
           </Picker>
           <Label text={t("الإجراء الوقائي لمنع تكرار عدم المطابقة")} />
           <TextInput style={styles.input} value={ncrPreventive} onChangeText={setNcrPreventive} placeholder="اكتب الإجراء الوقائي لمنع تكرار المشكلة" />
-          <Label text="المسؤول عن التنفيذ" /><TextInput style={styles.input} value={ncrOwner} onChangeText={setNcrOwner} placeholder="اسم المسؤول" />
-          <Label text="تاريخ الإغلاق المستهدف" /><TextInput style={styles.input} value={ncrDue} onChangeText={setNcrDue} placeholder="مثال: 2026-12-20" />
+          <Label text={t("المسؤول عن التنفيذ")} /><TextInput style={styles.input} value={ncrOwner} onChangeText={setNcrOwner} placeholder="اسم المسؤول" />
+          <Label text={t("تاريخ الإغلاق المستهدف")} /><TextInput style={styles.input} value={ncrDue} onChangeText={setNcrDue} placeholder="مثال: 2026-12-20" />
           <Pressable style={styles.primaryBtn} onPress={saveNcr}><Text style={styles.btnText}>حفظ نموذج NCR</Text></Pressable>
           {ncrs.map(n => <View key={n.id} style={styles.record}><Text style={styles.bold}>{n.number} | {n.status}</Text><Text>{n.what}</Text><Text style={styles.muted}>{n.root} ← {n.action}</Text></View>)}
         </>)}
