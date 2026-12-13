@@ -20,7 +20,14 @@ input,select,textarea{width:100%;background:#fff;color:#10231f;border:1px solid 
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;overflow-x:auto;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #e2e8f0;box-shadow:0 -4px 16px #0f172a10}
 nav button{background:none;border:0;border-radius:14px;padding:8px 12px;white-space:nowrap;color:#64748b;font-size:14px}nav button.active{background:#d9f5ea;color:#047857;font-weight:bold}
 .page{display:none}.page.active{display:block}.record{background:#fff;border-radius:16px;padding:16px;margin-top:10px;box-shadow:0 2px 8px #0f172a0d}.muted{color:#64748b}
-.chat{background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 2px 8px #0f172a0d}</style></head>
+.chat{background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 2px 8px #0f172a0d}.ic{width:19px;height:19px;vertical-align:-4px;margin-inline-end:7px;stroke:#0f766e;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+label .ic,h1 .ic,h2 .ic,.pt .ic{color:#0f766e}nav button .ic{display:block;margin:0 auto 3px;width:21px;height:21px}
+.brand .ic{width:26px;height:26px;stroke:#fff}.bell .ic{width:23px;height:23px;stroke:#fff}
+.kpi .ic{width:22px;height:22px;display:block;margin:0 auto 4px}.record .ic{stroke:#64748b}
+.chip .ic{width:15px;height:15px}.status-chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:bold}
+.status-chip.ok{background:#dcfce7;color:#15803d}.status-chip.bad{background:#fee2e2;color:#dc2626}
+.chat .ic{width:26px;height:26px}button .ic{pointer-events:none}
+</style></head>
 <body><header><div class="topbar"><button id="langBtn" onclick="toggleLang()">🌐 English</button><div class="brand">🛡️ Smart QC<small data-ar="نظام ضبط الجودة" data-en="Quality control system">نظام ضبط الجودة</small></div><span class="bell">🔔</span></div><div class="page-head"><div class="pt" id="pageTitle">فحص 📋</div><div class="ps" id="pageSub">تسجيل فحص الجودة اليومي</div></div></header>
 <div class="container">
 <section id="page-home" class="page active"><h1 data-ar="تحليل البيانات" data-en="Data analysis">تحليل البيانات</h1><div class="card" id="homeStats"></div></section>
@@ -72,10 +79,65 @@ document.getElementById('department').addEventListener('input',renderTabs);
 function renderProducts(){document.getElementById('products').innerHTML=products.map((p,i)=>{const rej=Math.max((+p.checked||0)-(+p.accepted||0),0);return`<div class="card"><h2>${t('منتج','Product')} ${i+1}</h2><label>${t('اسم المنتج','Product name')}</label><input value="${p.product}" oninput="products[${i}].product=this.value"><label>${t('كود المنتج','Product code')}</label><input value="${p.code}" oninput="products[${i}].code=this.value"><label>${t('الكمية المفحوصة','Inspected quantity')}</label><input type="number" value="${p.checked}" oninput="products[${i}].checked=this.value;renderProducts()"><label>${t('الكمية المقبولة','Accepted quantity')}</label><input type="number" value="${p.accepted}" oninput="products[${i}].accepted=this.value;renderProducts()"><div class="kpis"><div class="kpi blue"><span>📋 ${t('مفحوص','Inspected')}</span><b>${p.checked||0}</b></div><div class="kpi green"><span>✔️ ${t('مقبول','Accepted')}</span><b>${p.accepted||0}</b></div><div class="kpi pink"><span>✖️ ${t('مرفوض','Rejected')}</span><b>${rej}</b></div></div>${p.defects.map((d,di)=>`<div class="defect"><div class="defect-head"><strong>${t('عيب','Defect')} ${di+1}</strong><span><button class="icon-btn plusb" onclick="addDefect(${i})">+</button>${p.defects.length>1?`<button class="icon-btn" onclick="removeDefect(${i},${di})">🗑️</button>`:''}</span></div><label>${t('نوع العيب','Defect type')}</label><input value="${d.defect}" oninput="products[${i}].defects[${di}].defect=this.value"><label>${t('عدد القطع المتأثرة','Affected pieces')}</label>${p.defects.length===1?`<input type="number" value="${rej}" readonly>`:`<input type="number" value="${d.affected}" oninput="products[${i}].defects[${di}].affected=this.value">`}<label>${t('تصنيف العيب','Defect classification')}</label><div class="chips"><button class="chip ${d.defectClass==='هالك نهائي'?'on':''}" onclick="products[${i}].defects[${di}].defectClass='هالك نهائي';renderProducts()">${t('هالك نهائي','Final scrap')}</button><button class="chip ${d.defectClass==='قابل للمعالجة'?'on':''}" onclick="products[${i}].defects[${di}].defectClass='قابل للمعالجة';renderProducts()">✔️ ${t('قابل للمعالجة','Reworkable')}</button></div>${d.defectClass==='قابل للمعالجة'?`<label>${t('طريقة المعالجة المقترحة','Proposed treatment method')}</label><input value="${d.treatment}" oninput="products[${i}].defects[${di}].treatment=this.value">`:''}</div>`).join('')}</div>`}).join('')}
 function addProduct(){products.push(blankProduct());renderProducts()}function addDefect(i){products[i].defects.push(blankDefect());renderProducts()}function removeDefect(i,di){products[i].defects.splice(di,1);renderProducts()}
 function saveInspection(){const dept=document.getElementById('department').value.trim(),shift=document.getElementById('shift').value,valid=products.filter(p=>p.product.trim()&&p.checked!==''&&p.accepted!=='');if(!dept||!valid.length){alert(t('اكتب القسم ومنتج واحد على الأقل','Write department and one product'));return}valid.forEach(p=>p.defects.forEach(d=>records.unshift({id:Date.now()+Math.random(),date:todayStr,department:dept,shift,product:p.product,productCode:p.code,checked:+p.checked,accepted:+p.accepted,defect:d.defect,defectClass:d.defectClass,treatment:d.treatment,affected:p.defects.length===1?Math.max(p.checked-p.accepted,0):d.affected})));localStorage.setItem('smartqc-records',JSON.stringify(records));delete drafts[dept];localStorage.setItem('smartqc-drafts',JSON.stringify(drafts));products=[blankProduct()];document.getElementById('department').value='';renderTabs();renderProducts();showPage('history');document.getElementById('searchDept').value=dept;renderHistory()}
-function renderHistory(){const depts=[...new Set(records.map(r=>r.department).filter(Boolean))],sel=document.getElementById('searchDept'),cur=sel.value;sel.innerHTML=`<option value="">${t('اختر القسم','Choose department')} ▼</option>`+depts.map(d=>`<option ${d===cur?'selected':''}>${d}</option>`).join('');const dept=sel.value,date=document.getElementById('searchDate').value,list=records.filter(r=>(!dept||r.department===dept)&&(!date||r.date===date));document.getElementById('historyList').innerHTML=(!dept&&!date)?`<p class="muted">${t('اختار قسم أو تاريخ الأول','Choose department or date first')}</p>`:list.map(r=>`<div class="record" onclick="let d=this.querySelector('.details');d.style.display=d.style.display==='block'?'none':'block'"><strong>${r.product}</strong><div class="details" style="display:none"><p>${r.date} | ${r.shift}</p><p>${t('كود المنتج','Product code')}: ${r.productCode||'-'}</p><p>${r.checked} / ${r.accepted} / ${r.checked-r.accepted}</p><p>${t('نوع العيب','Defect type')}: ${r.defect||'-'}</p><p>${t('تصنيف العيب','Defect classification')}: ${r.defectClass||'-'}</p>${r.treatment?`<p>${t('طريقة المعالجة المقترحة','Proposed treatment method')}: ${r.treatment}</p>`:''}<button class="secondary" onclick="event.stopPropagation();editRecord(${r.id})">✏️ ${t('تعديل','Edit')}</button></div></div>`).join('')}
+function renderHistory(){const depts=[...new Set(records.map(r=>r.department).filter(Boolean))],sel=document.getElementById('searchDept'),cur=sel.value;sel.innerHTML=`<option value="">${t('اختر القسم','Choose department')} ▼</option>`+depts.map(d=>`<option ${d===cur?'selected':''}>${d}</option>`).join('');const dept=sel.value,date=document.getElementById('searchDate').value,list=records.filter(r=>(!dept||r.department===dept)&&(!date||r.date===date));document.getElementById('historyList').innerHTML=(!dept&&!date)?`<p class="muted">${t('اختار قسم أو تاريخ الأول','Choose department or date first')}</p>`:list.map(r=>`<div class="record" onclick="let d=this.querySelector('.details');d.style.display=d.style.display==='block'?'none':'block'"><strong>${r.product}</strong> <span class="status-chip ${r.accepted>=r.checked?'ok':'bad'}">${r.accepted>=r.checked?t('✓ مقبول','✓ Accepted'):t('✕ مرفوض','✕ Rejected')}</span><div class="details" style="display:none"><p>${r.date} | ${r.shift}</p><p>${t('كود المنتج','Product code')}: ${r.productCode||'-'}</p><p>${r.checked} / ${r.accepted} / ${r.checked-r.accepted}</p><p>${t('نوع العيب','Defect type')}: ${r.defect||'-'}</p><p>${t('تصنيف العيب','Defect classification')}: ${r.defectClass||'-'}</p>${r.treatment?`<p>${t('طريقة المعالجة المقترحة','Proposed treatment method')}: ${r.treatment}</p>`:''}<button class="secondary" onclick="event.stopPropagation();editRecord(${r.id})">✏️ ${t('تعديل','Edit')}</button></div></div>`).join('')}
 function editRecord(id){const r=records.find(x=>x.id===id);if(!r)return;document.getElementById('department').value=r.department;document.getElementById('shift').value=r.shift;products=[{product:r.product,code:r.productCode||'',checked:String(r.checked),accepted:String(r.accepted),defects:[{defect:r.defect||'',affected:String(r.affected||''),defectClass:r.defectClass||'هالك نهائي',treatment:r.treatment||''}]}];renderTabs();renderProducts();showPage('inspect')}
 function renderWhys(){document.getElementById('whys').innerHTML=[1,2,3,4,5].map(i=>`<label>${t('لماذا','Why')} ${i}؟</label><input id="why${i}">`).join('')}
 function saveNcr(){ncrs.unshift({id:Date.now(),date:todayStr,what:ncrWhat.value,why5:[1,2,3,4,5].map(i=>document.getElementById('why'+i).value),preventive:ncrPreventive.value});localStorage.setItem('smartqc-ncrs',JSON.stringify(ncrs));alert(t('تم حفظ نموذج NCR','NCR saved'))}
 function renderStats(){const c=records.reduce((s,r)=>s+r.checked,0),a=records.reduce((s,r)=>s+r.accepted,0),h=`<p>${t('إجمالي المفحوص','Total inspected')}: ${c}</p><p>${t('إجمالي المقبول','Total accepted')}: ${a}</p><p>${t('إجمالي المرفوض','Total rejected')}: ${c-a}</p>`;homeStats.innerHTML=h;analysisBox.innerHTML=h}
 showPage('inspect');renderTabs();renderProducts();renderWhys();renderHistory();renderStats();
-</script></body></html>
+</script>
+<script>
+const ICON_PATHS={
+factory:'<path d="M3 21V10l6 4v-4l6 4V5h6v16z"/><path d="M7 17h.01M12 17h.01M17 17h.01"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+history:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/>',
+box:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+warn:'<path d="M12 4L2.5 20h19z"/><path d="M12 10v4M12 17.5h.01"/>',
+tag:'<path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.6"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+robot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13" r=".6" fill="currentColor"/><circle cx="15" cy="13" r=".6" fill="currentColor"/><path d="M9.5 16.5h5M2 13v3M22 13v3"/>',
+shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 13l2 2 4-4"/>',
+doc:'<path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+x:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/>',
+home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v11h14V10M10 21v-6h4v6"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+ret:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+mega:'<path d="M3 11v3l4 1 2 6h2l-1.8-5.6L21 18V5L7 10H3z"/>',
+layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+hash:'<path d="M9 3L7 21M17 3l-2 18M4 9h17M3 15h17"/>',
+wrench:'<path d="M14.5 6.5a4 4 0 0 1 5.6-3.6L17 6l1 3 3-1a4 4 0 0 1-5.4 4.6L7 21l-3-3 8.5-8.5A4 4 0 0 1 14.5 6.5z"/>',
+send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+edit:'<path d="M17 3l4 4L8 20l-5 1 1-5z"/>',
+gauge:'<path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4-4M2 20h20"/>'};
+function svgIcon(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+(ICON_PATHS[n]||ICON_PATHS.doc)+'</svg>'}
+const LABEL_ICONS=[['القسم|Department|نماذج الأقسام','factory'],['الوردية|Shift','clock'],['اسم المنتج|Product name|المنتج','box'],['كود المنتج|Product code','hash'],['الكمية المفحوصة|Inspected quantity','clipboard'],['الكمية المقبولة|Accepted quantity','check'],['الكمية غير المطابقة|Non-conforming','warn'],['نوع العيب|Defect type','warn'],['عدد القطع|Affected','layers'],['تصنيف العيب|Defect classification','tag'],['طريقة المعالجة|treatment','wrench'],['أين اكتُشفت|Where was','search'],['وصف المشكلة|Problem description','doc'],['الاحتواء|containment','shield'],['الأسباب الخمسة|5 Whys','search'],['لماذا|Why','search'],['السبب الجذري|Root cause','search'],['التصحيحي|Corrective','wrench'],['الوقائي|Preventive','shield'],['المسؤول|Responsible','user'],['تاريخ|date|Date','calendar'],['ابحث بالقسم|Search by department','factory'],['نوع الطلب|Request type','ret'],['العميل|Customer','user'],['الشكوى|Complaint','mega'],['عيب|Defect','warn'],['منتج|Product','box']];
+function iconFor(txt){for(const [re,n] of LABEL_ICONS){if(new RegExp(re).test(txt))return n}return 'doc'}
+let decorating=false;
+function decorateIcons(){if(decorating)return;decorating=true;
+ document.querySelectorAll('label,h1,h2').forEach(el=>{if(el.dataset.ic)return;el.dataset.ic=1;el.insertAdjacentHTML('afterbegin',svgIcon(iconFor(el.textContent)))});
+ const brand=document.querySelector('.brand');if(brand&&!brand.dataset.ic){brand.dataset.ic=1;brand.innerHTML=brand.innerHTML.replace('🛡️',svgIcon('shield'))}
+ const bell=document.querySelector('.bell');if(bell&&!bell.dataset.ic){bell.dataset.ic=1;bell.innerHTML=svgIcon('bell')}
+ const lb=document.getElementById('langBtn');if(lb)lb.innerHTML=svgIcon('globe')+(lang==='ar'?'English':'العربية');
+ const pt=document.getElementById('pageTitle');const titles={inspect:'clipboard',ncr:'doc',history:'history',assistant:'robot',home:'chart',analysis:'chart',returns:'ret',complaints:'mega',audit:'check',reports:'doc'};
+ const active=document.querySelector('.page.active');const key=active?active.id.replace('page-',''):'inspect';
+ if(pt){pt.innerHTML=svgIcon(titles[key]||'clipboard')+pt.textContent.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').trim()}
+ const navIcons=['clipboard','doc','history','robot','home','chart','ret','mega','check','doc'];
+ document.querySelectorAll('#nav button').forEach((b,i)=>{b.innerHTML=svgIcon(navIcons[i]||'doc')+b.textContent.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').trim()});
+ document.querySelectorAll('.kpi span').forEach(el=>{const n=/مقبول|Accepted/.test(el.textContent)?'check':/مرفوض|Rejected/.test(el.textContent)?'x':'clipboard';el.innerHTML=svgIcon(n)+el.textContent.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,'').trim()});
+ document.querySelectorAll('.chip').forEach(el=>{if(!el.dataset.ic){el.dataset.ic=1;el.insertAdjacentHTML('afterbegin',svgIcon(/قابل|Reworkable/.test(el.textContent)?'check':'x'))}});
+ document.querySelectorAll('.record>strong').forEach(el=>{if(!el.dataset.ic){el.dataset.ic=1;el.insertAdjacentHTML('afterbegin',svgIcon('box'))}});
+ document.querySelectorAll('.chat p').forEach(el=>{if(!el.dataset.ic){el.dataset.ic=1;el.insertAdjacentHTML('afterbegin',svgIcon('robot'))}});
+ document.querySelectorAll('button').forEach(el=>{if(el.textContent.includes('🎤'))el.innerHTML=svgIcon('mic');if(el.textContent.includes('🗑'))el.innerHTML=svgIcon('trash');if(el.textContent.includes('✏'))el.innerHTML=svgIcon('edit')+el.textContent.replace('✏️','')});
+ decorating=false}
+new MutationObserver(()=>decorateIcons()).observe(document.body,{childList:true,subtree:true});
+decorateIcons();
+</script>
+</body></html>
