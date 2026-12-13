@@ -214,8 +214,14 @@ export default function App() {
               <Card label="الكمية المرفوضة" value={Math.max((parseInt(e.checked,10)||0)-(parseInt(e.accepted,10)||0),0)} color={((parseInt(e.checked,10)||0) && ((parseInt(e.checked,10)-parseInt(e.accepted,10))/parseInt(e.checked,10))*100 > 5) ? "#dc2626" : "#111827"} />
             </View>
             {(e.defects || []).map((d, di) => (
-              <View key={di} style={styles.record}>
-                <Text style={styles.bold}>عيب {di + 1}</Text>
+              <View key={di} style={[styles.record, { borderWidth: 2, borderColor: '#0d9488', borderRadius: 18 }]}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Text style={styles.bold}>عيب {di + 1}</Text>
+                  <View style={{ flexDirection: 'row', gap: 12 }}>
+                    <Pressable onPress={() => updateEntry(i, 'defects', [...(e.defects || []), { defect:'', defectClass:'هالك نهائي', treatment:'', affected:'' }])}><Text style={{fontSize:26,fontWeight:'bold'}}>+</Text></Pressable>
+                    {e.defects.length > 1 && <Pressable onPress={() => updateEntry(i, 'defects', e.defects.filter((_, k) => k !== di))}><Text style={{fontSize:22}}>🗑️</Text></Pressable>}
+                  </View>
+                </View>
                 <Label text={t("نوع العيب")} />
                 <TextInput style={styles.input} value={d.defect} onChangeText={v => updateDefect(i, di, 'defect', v)} placeholder="اكتب نوع العيب" />
                 <Label text={t("عدد القطع المتأثرة")} />
@@ -230,12 +236,8 @@ export default function App() {
                   <Label text={t("طريقة المعالجة المقترحة")} />
                   <TextInput style={styles.input} value={d.treatment} onChangeText={v => updateDefect(i, di, 'treatment', v)} placeholder="اكتب طريقة المعالجة المقترحة" />
                 </>)}
-                {e.defects.length > 1 && <Pressable style={styles.check} onPress={() => updateEntry(i, 'defects', e.defects.filter((_, k) => k !== di))}><Text style={{fontSize:22}}>🗑️</Text></Pressable>}
               </View>
             ))}
-            <Pressable style={styles.check} onPress={() => updateEntry(i, 'defects', [...(e.defects || []), { defect:'', defectClass:'هالك نهائي', treatment:'', affected:'' }])}>
-              <Text style={styles.bold}>+ إضافة عيب آخر لنفس المنتج</Text>
-            </Pressable>
             {entries.length > 1 && <Pressable style={styles.check} onPress={() => setEntries(entries.filter((_, j) => j !== i))}><Text>حذف المنتج ده</Text></Pressable>}
           </View>
           ))}
