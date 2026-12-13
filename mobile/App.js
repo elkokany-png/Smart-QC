@@ -20,6 +20,12 @@ const TABS = [['home','الرئيسية'],['inspect','فحص'],['ncr','NCR'],['h
 
 export default function App() {
   const [tab, setTab] = useState('home');
+  const [user, setUser] = useState(null);
+  const [authMode, setAuthMode] = useState('login');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [role, setRole] = useState('مفتش جودة');
   const [records, setRecords] = useState([]);
   const [ncrs, setNcrs] = useState([]);
   const [industry, setIndustry] = useState('بورسلين وسيراميك');
@@ -47,13 +53,35 @@ export default function App() {
     return { c, a, rejected: c - a, rate: c ? ((a / c) * 100).toFixed(1) : '0' };
   }, [records]);
 
+
+  async function handleAuth() {
+    const users = JSON.parse((await AsyncStorage.getItem('smartqc-users')) || '[]');
+    if (authMode === 'register') {
+      if (!name.trim() || !email.includes('@') || password.length < 6) {
+        Alert.alert('راجع البيانات', 'اكتب الاسم وإيميل صحيح وكلمة سر 6 حروف على الأقل.');
+        return;
+      }
+      if (users.some(u => u.email === email.trim().toLowerCase())) {
+        Alert.alert('الإيميل مسجل قبل كده', 'سجل دخول بدل إنشاء حساب جديد.');
+        return;
+      }
+      const newUser = { name: name.trim(), email: email.trim().toLowerCase(), password, role };
+      await AsyncStorage.setItem('smartqc-users', JSON.stringify([...users, newUser]));
+      setUser(newUser);
+    } else {
+      const found = users.find(u => u.email === email.trim().toLowerCase() && u.password === password);
+      if (!found) { Alert.alert('بيانات غير صحيحة', 'راجع الإيميل وكلمة السر، أو اعمل حساب جديد.'); return; }
+      setUser(found);
+    }
+  }
+
   async function saveInspection() {
     const c = parseInt(checked, 10), a = parseInt(accepted, 10);
     if (!product.trim() || isNaN(c) || isNaN(a) || a > c) {
       Alert.alert('راجع البيانات', 'اكتب اسم المنتج وكميات صحيحة، والمقبول لا يزيد عن المفحوص.');
       return;
     }
-    const item = { id: Date.now(), date: new Date().toISOString().slice(0,10), industry, product, checked: c, accepted: a, defect,
+    const item = { id: Date.now(), inspector: user?.name || '', date: new Date().toISOString().slice(0,10), industry, product, checked: c, accepted: a, defect,
       checks: Object.keys(checks).filter(k => checks[k]) };
     const next = [item, ...records];
     setRecords(next);
@@ -80,6 +108,25 @@ export default function App() {
         <View style={styles.logo}><Text style={styles.logoText}>QC</Text></View>
         <View><Text style={styles.title}>Smart QC</Text><Text style={styles.sub}>مراقبة الجودة والإنتاج</Text></View>
       </View>
+      {!user ? (
+      <ScrollView contentContainerStyle={styles.body}>
+        <Text style={styles.h1}>{authMode === 'login' ? 'تسجيل الدخول' : 'حساب جديد'}</Text>
+        <Text style={styles.muted}>كل مفتش له إيميل وكلمة سر لوحده، والبيانات مشتركة بين الكل.</Text>
+        {authMode === 'register' && (<><Label text="الاسم" /><TextInput style={styles.input} value={name} onChangeText={setName} placeholder="اسم المفتش" /></>)}
+        <Label text="الإيميل" />
+        <TextInput style={styles.input} value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" placeholder="name@email.com" />
+        <Label text="كلمة السر" />
+        <TextInput style={styles.input} value={password} onChangeText={setPassword} secureTextEntry placeholder="••••••••" />
+        {authMode === 'register' && (<><Label text="الصلاحية" />
+        <Picker selectedValue={role} onValueChange={setRole}>
+          {['مفتش جودة','مشرف جودة','مدير جودة'].map(r => <Picker.Item key={r} label={r} value={r} />)}
+        </Picker></>)}
+        <Pressable style={styles.primaryBtn} onPress={handleAuth}><Text style={styles.btnText}>{authMode === 'login' ? 'دخول' : 'إنشاء الحساب'}</Text></Pressable>
+        <Pressable style={styles.check} onPress={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}>
+          <Text>{authMode === 'login' ? 'معندكش حساب؟ اعمل حساب جديد' : 'عندك حساب؟ سجل دخول'}</Text>
+        </Pressable>
+      </ScrollView>
+      ) : (<>
       <ScrollView contentContainerStyle={styles.body}>
         {tab === 'home' && (<>
           <Text style={styles.h1}>لوحة التحكم الرئيسية</Text>
@@ -150,13 +197,15 @@ export default function App() {
           </View>
         </>)}
       </ScrollView>
-      <View style={styles.nav}>
+      <Pressable style={styles.logout} onPress={() => setUser(null)}><Text>تسجيل خروج ({user.name} - {user.role})</Text></Pressable>
+      </>)}
+      {user && <View style={styles.nav}>
         {TABS.map(([key, label]) => (
           <Pressable key={key} style={[styles.navBtn, tab === key && styles.navActive]} onPress={() => setTab(key)}>
             <Text style={[styles.navText, tab === key && styles.navTextActive]}>{label}</Text>
           </Pressable>
         ))}
-      </View>
+      </View>}
     </View>
   );
 }
@@ -192,6 +241,7 @@ const styles = StyleSheet.create({
   primaryBtn: { backgroundColor: '#0d9488', borderRadius: 16, padding: 16, alignItems: 'center', marginTop: 22 },
   btnText: { color: '#fff', fontWeight: 'bold', fontSize: 17 },
   record: { backgroundColor: '#fff', borderRadius: 18, padding: 16, marginTop: 12, gap: 4 },
+  logout: { position: 'absolute', bottom: 96, alignSelf: 'center', backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 18, paddingVertical: 10 },
   nav: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: '#fff', flexDirection: 'row', padding: 8, paddingBottom: 22 },
   navBtn: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: 16 },
   navActive: { backgroundColor: '#f0fdfa' },
