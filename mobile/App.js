@@ -34,7 +34,7 @@ export default function App() {
   const [searchDept, setSearchDept] = useState('');
   const [searchDate, setSearchDate] = useState('');
   async function switchDepartment(nextDept) {
-    const saved = { ...drafts, [department || 'قسم بدون اسم']: entries };
+    const saved = { ...drafts }; if (department) saved[department] = entries;
     setDrafts(saved);
     await AsyncStorage.setItem('smartqc-drafts', JSON.stringify(saved));
     setDepartment(nextDept);
@@ -125,7 +125,7 @@ export default function App() {
     await AsyncStorage.setItem('smartqc-records', JSON.stringify(next));
     Alert.alert('تم الحفظ', 'تم تسجيل ' + items.length + ' منتج بنجاح.');
     setEntries([{ product:'', code:'', checked:'', accepted:'', defects:[{ defect:'', defectClass:'هالك نهائي', treatment:'', affected:'' }] }]);
-    setSearchDept(department); setTab('history');
+    const nd = { ...drafts }; delete nd[department]; setDrafts(nd); await AsyncStorage.setItem('smartqc-drafts', JSON.stringify(nd)); setSearchDept(department); setDepartment(''); setTab('history');
   }
 
   async function saveNcr() {
@@ -379,6 +379,7 @@ export default function App() {
                     <Text>نوع العيب: {r.defect || 'لا يوجد'}</Text>
                     <Text>تصنيف العيب: {r.defectClass || '-'}</Text>
                     {!!r.treatment && <Text>طريقة المعالجة المقترحة: {r.treatment}</Text>}
+                    <Pressable style={styles.check} onPress={() => { setDepartment(r.department || ''); setShift(r.shift || 'صباحية'); setEntries([{ product: r.product || '', code: r.productCode || '', checked: String(r.checked || ''), accepted: String(r.accepted || ''), defects: [{ defect: r.defect || '', defectClass: r.defectClass || 'هالك نهائي', treatment: r.treatment || '', affected: String(r.affected || '') }] }]); setTab('inspect'); }}><Text style={styles.bold}>✏️ تعديل</Text></Pressable>
                   </>)}
                 </Pressable>
               ))}
