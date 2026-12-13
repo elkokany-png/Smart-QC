@@ -27,13 +27,31 @@ export default function App() {
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('مفتش جودة');
   const [period, setPeriod] = useState('شهري');
+  const [entries, setEntries] = useState([{ product:'', code:'', checked:'', accepted:'', defect:'', defectClass:'هالك نهائي', treatment:'' }]);
+  const [drafts, setDrafts] = useState({});
+  const [selected, setSelected] = useState(null);
+  const [searchDept, setSearchDept] = useState('');
+  const [searchDate, setSearchDate] = useState('');
+  async function switchDepartment(nextDept) {
+    const saved = { ...drafts, [department || 'قسم بدون اسم']: entries };
+    setDrafts(saved);
+    await AsyncStorage.setItem('smartqc-drafts', JSON.stringify(saved));
+    setDepartment(nextDept);
+    setEntries(saved[nextDept] || [{ product:'', code:'', checked:'', accepted:'', defect:'', defectClass:'هالك نهائي', treatment:'' }]);
+  }
+  const updateEntry = (i, key, value) => setEntries(entries.map((e, j) => j === i ? { ...e, [key]: value } : e));
   const [records, setRecords] = useState([]);
   const [ncrs, setNcrs] = useState([]);
   const [industry, setIndustry] = useState('بورسلين وسيراميك');
   const [product, setProduct] = useState('');
+  const [department, setDepartment] = useState('');
+  const [productCode, setProductCode] = useState('');
+  const [shift, setShift] = useState('صباحية');
   const [checked, setChecked] = useState('');
   const [accepted, setAccepted] = useState('');
-  const [defect, setDefect] = useState(DEFECTS[0]);
+  const [defect, setDefect] = useState('');
+  const [defectClass, setDefectClass] = useState('هالك نهائي');
+  const [treatment, setTreatment] = useState('');
   const [checks, setChecks] = useState({});
   const [ncrWhat, setNcrWhat] = useState('');
   const [ncrRoot, setNcrRoot] = useState('خامة غير مطابقة');
@@ -77,17 +95,17 @@ export default function App() {
   }
 
   async function saveInspection() {
-    const c = parseInt(checked, 10), a = parseInt(accepted, 10);
-    if (!product.trim() || isNaN(c) || isNaN(a) || a > c) {
-      Alert.alert('راجع البيانات', 'اكتب اسم المنتج وكميات صحيحة، والمقبول لا يزيد عن المفحوص.');
-      return;
-    }
-    const item = { id: Date.now(), inspector: user?.name || '', date: new Date().toISOString().slice(0,10), industry, product, checked: c, accepted: a, defect,
-      checks: Object.keys(checks).filter(k => checks[k]) };
-    const next = [item, ...records];
+    const valid = entries.filter(e => e.product.trim() && !isNaN(parseInt(e.checked,10)) && !isNaN(parseInt(e.accepted,10)));
+    if (!valid.length) { Alert.alert('راجع البيانات', 'اكتب منتج واحد على الأقل بكميات صحيحة.'); return; }
+    const items = valid.map(e => ({ id: Date.now() + Math.random(), inspector: user?.name || '',
+      date: new Date().toISOString().slice(0,10), department, shift, product: e.product, productCode: e.code,
+      checked: parseInt(e.checked,10), accepted: parseInt(e.accepted,10), defect: e.defect,
+      defectClass: e.defectClass, treatment: e.treatment, checks: [] }));
+    const next = [...items, ...records];
     setRecords(next);
     await AsyncStorage.setItem('smartqc-records', JSON.stringify(next));
-    Alert.alert('تم الحفظ', 'تم تسجيل الفحص بنجاح.');
+    Alert.alert('تم الحفظ', 'تم تسجيل ' + items.length + ' منتج بنجاح.');
+    setEntries([{ product:'', code:'', checked:'', accepted:'', defect:'', defectClass:'هالك نهائي', treatment:'' }]);
     setTab('home');
   }
 
@@ -145,27 +163,58 @@ export default function App() {
           </View>
         </>)}
         {tab === 'inspect' && (<>
-          <Text style={styles.h1}>فحص جودة عام</Text>
-          <Label text="مجال الشركة" />
-          <Picker selectedValue={industry} onValueChange={v => { setIndustry(v); setChecks({}); }}>
-            {Object.keys(INDUSTRIES).map(i => <Picker.Item key={i} label={i} value={i} />)}
+          <Text style={styles.h1}>تسجيل فحص جديد</Text>
+          <Text style={styles.muted}>تاريخ النموذج: {new Date().toISOString().slice(0,10)} (يتسجل تلقائيًا)</Text>
+          <Label text="نماذج الأقسام المفتوحة" />
+          <View style={styles.periodRow}>
+            {Object.keys(drafts).concat(department && !drafts[department] ? [department] : []).map(d => (
+              <Pressable key={d} style={[styles.periodBtn, department === d && styles.periodActive]} onPress={() => switchDepartment(d)}>
+                <Text style={[styles.navText, department === d && { color: '#fff', fontWeight: 'bold' }]}>{d}</Text>
+              </Pressable>
+            ))}
+          </View>
+          <Pressable style={styles.check} onPress={() => switchDepartment('')}>
+            <Text style={styles.bold}>+ فتح نموذج فحص لقسم جديد</Text>
+          </Pressable>
+          <Label text="القسم" />
+          <TextInput style={styles.input} value={department} onChangeText={setDepartment} placeholder="اكتب اسم القسم" />
+          <Label text="الوردية" />
+          <Picker selectedValue={shift} onValueChange={setShift}>
+            {['صباحية','مسائية','ليلية'].map(x => <Picker.Item key={x} label={x} value={x} />)}
           </Picker>
-          <Label text="اسم المنتج / الكود" />
-          <TextInput style={styles.input} value={product} onChangeText={setProduct} placeholder="اسم المنتج" />
-          <Label text="الكمية المفحوصة" />
-          <TextInput style={styles.input} value={checked} onChangeText={setChecked} keyboardType="numeric" />
-          <Label text="الكمية المقبولة" />
-          <TextInput style={styles.input} value={accepted} onChangeText={setAccepted} keyboardType="numeric" />
-          <Label text="قائمة فحص المجال" />
-          {INDUSTRIES[industry].map(c => (
-            <Pressable key={c} style={styles.check} onPress={() => setChecks({ ...checks, [c]: !checks[c] })}>
-              <Text>{checks[c] ? '☑' : '☐'}  {c}</Text>
-            </Pressable>
+          {entries.map((e, i) => (
+          <View key={i} style={styles.defectCard}>
+            <Text style={styles.bold}>منتج {i + 1}</Text>
+            <Label text="اسم المنتج" />
+            <TextInput style={styles.input} value={e.product} onChangeText={v => updateEntry(i,'product',v)} placeholder="اسم المنتج" />
+            <Label text="كود المنتج" />
+            <TextInput style={styles.input} value={e.code} onChangeText={v => updateEntry(i,'code',v)} placeholder="كود المنتج إن وجد" />
+            <Label text="الكمية المفحوصة" />
+            <TextInput style={styles.input} value={e.checked} onChangeText={v => updateEntry(i,'checked',v)} keyboardType="numeric" />
+            <Label text="الكمية المقبولة" />
+            <TextInput style={styles.input} value={e.accepted} onChangeText={v => updateEntry(i,'accepted',v)} keyboardType="numeric" />
+            <View style={styles.grid}>
+              <Card label="الكمية المرفوضة" value={Math.max((parseInt(e.checked,10)||0)-(parseInt(e.accepted,10)||0),0)} color="#dc2626" />
+              <Card label="نسبة المطابقة" value={((parseInt(e.checked,10)||0) ? (((parseInt(e.accepted,10)||0)/(parseInt(e.checked,10)||1))*100).toFixed(1) : '0') + '%'} color="#059669" />
+            </View>
+            <Label text="نوع العيب" />
+            <TextInput style={styles.input} value={e.defect} onChangeText={v => updateEntry(i,'defect',v)} placeholder="اكتب نوع العيب" />
+            <Label text="تصنيف العيب" />
+            <Picker selectedValue={e.defectClass} onValueChange={v => updateEntry(i,'defectClass',v)}>
+              {['هالك نهائي','قابل للمعالجة'].map(x => <Picker.Item key={x} label={x} value={x} />)}
+            </Picker>
+            {e.defectClass === 'قابل للمعالجة' && (<>
+              <Label text="طريقة المعالجة المقترحة" />
+              <TextInput style={styles.input} value={e.treatment} onChangeText={v => updateEntry(i,'treatment',v)} placeholder="اكتب طريقة المعالجة المقترحة" />
+            </>)}
+            <Label text="عدد القطع المتأثرة" />
+            <TextInput style={styles.input} value={String(Math.max((parseInt(e.checked,10)||0)-(parseInt(e.accepted,10)||0),0))} editable={false} />
+            {entries.length > 1 && <Pressable style={styles.check} onPress={() => setEntries(entries.filter((_, j) => j !== i))}><Text>حذف المنتج ده</Text></Pressable>}
+          </View>
           ))}
-          <Label text="نوع العيب" />
-          <Picker selectedValue={defect} onValueChange={setDefect}>
-            {DEFECTS.map(d => <Picker.Item key={d} label={d} value={d} />)}
-          </Picker>
+          <Pressable style={styles.check} onPress={() => setEntries([...entries, { product:'', code:'', checked:'', accepted:'', defect:'', defectClass:'هالك نهائي', treatment:'' }])}>
+            <Text style={styles.bold}>+ إضافة منتج آخر (عدد مفتوح)</Text>
+          </Pressable>
           <Pressable style={styles.primaryBtn} onPress={saveInspection}><Text style={styles.btnText}>حفظ الفحص</Text></Pressable>
         </>)}
         {tab === 'ncr' && (<>
@@ -185,8 +234,30 @@ export default function App() {
         </>)}
         {tab === 'history' && (<>
           <Text style={styles.h1}>سجل الفحوصات</Text>
+          <Label text="ابحث بالقسم" />
+          <TextInput style={styles.input} value={searchDept} onChangeText={setSearchDept} placeholder="اكتب اسم القسم" />
+          <Label text="أو ابحث بالتاريخ" />
+          <TextInput style={styles.input} value={searchDate} onChangeText={setSearchDate} placeholder="2026-12-13" />
+          {!searchDept && !searchDate && <Text style={styles.muted}>اختار قسم أو تاريخ الأول عشان تظهر الفحوصات.</Text>}
           {records.length === 0 && <Text style={styles.muted}>لا توجد فحوصات حتى الآن</Text>}
-          {records.map(r => <View key={r.id} style={styles.record}><Text style={styles.bold}>{r.product} | {r.industry}</Text><Text>{r.date} — مفحوص {r.checked}، مقبول {r.accepted}، مرفوض {r.checked - r.accepted}</Text><Text style={styles.muted}>العيب: {r.defect}</Text></View>)}
+          {(searchDept || searchDate) && [...new Set(records.filter(r => (!searchDept || (r.department||'').includes(searchDept)) && (!searchDate || r.date.includes(searchDate))).map(r => r.date))].map(d => (
+            <View key={d}>
+              <Text style={styles.h2}>{d === new Date().toISOString().slice(0,10) ? 'النهاردة - ' + d : d}</Text>
+              {records.filter(r => r.date === d && (!searchDept || (r.department||'').includes(searchDept)) && (!searchDate || r.date.includes(searchDate))).map(r => (
+                <Pressable key={r.id} style={styles.record} onPress={() => setSelected(selected?.id === r.id ? null : r)}>
+                  <Text style={styles.bold}>{r.product}</Text>
+                  {selected?.id === r.id && (<>
+                    <Text style={styles.muted}>التاريخ: {r.date} | الوردية: {r.shift} | المفتش: {r.inspector}</Text>
+                    <Text>كود المنتج: {r.productCode || '-'}</Text>
+                    <Text>مفحوص {r.checked}، مقبول {r.accepted}، مرفوض {r.checked - r.accepted}</Text>
+                    <Text>نوع العيب: {r.defect || 'لا يوجد'}</Text>
+                    <Text>تصنيف العيب: {r.defectClass || '-'}</Text>
+                    {!!r.treatment && <Text>طريقة المعالجة المقترحة: {r.treatment}</Text>}
+                  </>)}
+                </Pressable>
+              ))}
+            </View>
+          ))}
         </>)}
         {tab === 'analysis' && (<>
           <Text style={styles.h1}>تحليل البيانات</Text>
@@ -204,6 +275,7 @@ export default function App() {
             <Card label="بلاغات NCR" value={ncrs.length} color="#d97706" />
           </View>
           <Text style={styles.h2}>تحليل كل عيب لوحده ({period})</Text>
+          <Text style={styles.muted}>{period === 'أسبوعي' ? 'السبت - الأحد - الاثنين - الثلاثاء - الأربعاء - الخميس - الجمعة' : period === 'شهري' ? 'الأسبوع الأول - الثاني - الثالث - الرابع' : 'يناير - فبراير - مارس - أبريل - مايو - يونيو - يوليو - أغسطس - سبتمبر - أكتوبر - نوفمبر - ديسمبر'}</Text>
           {Object.entries(records.reduce((acc, r) => {
             if (r.defect && r.defect !== 'لا يوجد عيب') acc[r.defect] = (acc[r.defect] || 0) + (r.checked - r.accepted);
             return acc;
