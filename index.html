@@ -168,20 +168,13 @@ input[readonly]{background:#eff6ff;font-weight:bold;color:#dc2626}
 <div class="row"><div><label>المقاس / السمك / الوزن</label><input id="mThickness" type="number" step="0.1" min="0"></div>
 <div><label>رقم التشغيلة</label><input id="mBatch" placeholder="Batch"></div></div>
 <label>مجال الشركة</label>
-<select id="mIndustry"><option>صناعات غذائية</option><option>سكر</option><option>بورسلين وسيراميك</option><option>تشكيل معادن</option><option>بلاستيك</option><option>أدوية</option><option>نسيج وملابس</option><option>أخرى</option></select>
+<select id="mIndustry" onchange="renderTemplate()"><option>صناعات غذائية</option><option>سكر</option><option>بورسلين وسيراميك</option><option>تشكيل معادن</option><option>بلاستيك</option><option>أدوية</option><option>نسيج وملابس</option><option>أخرى</option></select>
 <label>المواصفة / حد القبول</label><select id="mSpec"><option>حسب المواصفة القياسية</option><option>حسب رسمة العميل</option><option>حسب عينة معتمدة</option><option>وزن مطابق</option><option>مقاس مطابق</option><option>لون مطابق للعينة</option><option>خالٍ من الشوائب</option><option>أخرى</option></select>
 <label>العملية / مرحلة الإنتاج</label>
 <select id="mOperation"><option>فحص منتج نهائي</option><option>فحص خامات واردة</option><option>فرز</option><option>تعبئة وتغليف</option><option>ثني</option><option>قص</option><option>تخريم</option><option>سحب</option><option>لف</option><option>لحام</option><option>أخرى</option></select>
 <div class="row"><div><label>الماكينة / القسم</label><select id="mMachine"><option>الجودة</option><option>الإنتاج</option><option>الفرز</option><option>التعبئة والتغليف</option><option>المخازن</option><option>الصيانة</option><option>المشتريات</option><option>المبيعات</option><option>أخرى</option><option>خط إنتاج 1</option><option>خط إنتاج 2</option><option>ماكينة تعبئة</option><option>فرن</option><option>مكبس</option><option>ماكينة ثني</option><option>أخرى</option></select></div>
 <div><label>المفتش</label><select id="mInspector"><option>كريم</option><option>مفتش جودة</option><option>مراقب جودة</option><option>مشرف جودة</option><option>مهندس جودة</option><option>أخرى</option></select></div></div>
-<div class="result"><b>قائمة الفحص العامة</b><br>
-<label><input type="checkbox" class="m-check" value="مراجعة المواصفة / الرسمة" style="width:auto"> مراجعة المواصفة / الرسمة</label>
-<label><input type="checkbox" class="m-check" value="الخامة والسمك" style="width:auto"> التأكد من الخامة والمقاس</label>
-<label><input type="checkbox" class="m-check" value="زاوية الثني" style="width:auto"> الأبعاد والمقاسات</label>
-<label><input type="checkbox" class="m-check" value="الشكل والمظهر الخارجي" style="width:auto"> الشكل والمظهر الخارجي</label>
-<label><input type="checkbox" class="m-check" value="حالة السطح والرايش" style="width:auto"> النظافة وحالة السطح</label>
-<label><input type="checkbox" class="m-check" value="لا توجد عيوب ظاهرة" style="width:auto"> لا توجد عيوب ظاهرة</label>
-</div>
+<div class="result"><b>قائمة الفحص العامة</b><br><div id="mChecklist"></div></div>
 <label>نتيجة الفحص</label>
 <select id="mResult"><option>مطابق</option><option>غير مطابق</option><option>مطابق بشروط</option></select>
 <label>العيب المكتشف (إن وجد)</label><select id="mDefect"><option>لا يوجد عيب</option><option>كسر</option><option>شرخ</option><option>اختلاف لون</option><option>عيب طباعة</option><option>عيب مقاس</option><option>عيب سطح</option><option>رايش</option><option>صدأ</option><option>تلوث</option><option>وزن غير مطابق</option><option>تعبئة تالفة</option><option>ملصق غير مطابق</option><option>رائحة غير طبيعية</option><option>طعم غير مطابق</option><option>رطوبة زائدة</option><option>شوائب</option><option>رايش</option><option>صدأ</option><option>تلوث</option><option>وزن غير مطابق</option><option>تعبئة تالفة</option><option>ملصق غير مطابق</option><option>رائحة غير طبيعية</option><option>طعم غير مطابق</option><option>رطوبة زائدة</option><option>شوائب</option><option>عيوب أخرى</option></select>
@@ -664,8 +657,24 @@ function monthlyReport() {
 }
 
 
+
+const industryTemplates={
+"صناعات غذائية":{checks:["تاريخ الإنتاج والانتهاء","الوزن الصافي","سلامة العبوة","الطعم والرائحة","النظافة والتعقيم","بيانات الملصق"],defects:["لا يوجد عيب","وزن غير مطابق","عبوة تالفة","ملصق غير مطابق","طعم غير مطابق","رائحة غير طبيعية","تلوث","انتهاء الصلاحية"]},
+"سكر":{checks:["درجة اللون","نسبة الرطوبة","حجم الحبيبات","خلوه من الشوائب","الوزن الصافي","سلامة الشكارة"],defects:["لا يوجد عيب","لون غير مطابق","رطوبة زائدة","شوائب","تكتل","وزن غير مطابق","شكارة تالفة"]},
+"بورسلين وسيراميك":{checks:["المقاس والتربيع","استواء السطح","اللون والتزجيج","الحواف والزوايا","خلوه من الشروخ","امتصاص الماء"],defects:["لا يوجد عيب","شرخ","كسر","اختلاف لون","عيب تزجيج","عيب مقاس","تقوس","نقط سوداء"]},
+"تشكيل معادن":{checks:["مراجعة الرسمة","الخامة والسمك","زاوية الثني","مواضع الثقوب","إزالة الرايش","خلوه من الشروخ والصدأ"],defects:["لا يوجد عيب","زاوية ثني غير مطابقة","عيب مقاس","رايش","صدأ","شرخ","خدش سطحي"]},
+"بلاستيك":{checks:["المقاس والسمك","اللون","خلوه من الفقاعات","قوة اللحام","سلامة القالب","الوزن"],defects:["لا يوجد عيب","فقاعات هواء","اختلاف لون","ضعف لحام","عيب مقاس","تشوه"]},
+"أدوية":{checks:["رقم التشغيلة","تاريخ الانتهاء","سلامة العبوة","بيانات الملصق","الوزن / العدد","ظروف التخزين"],defects:["لا يوجد عيب","ملصق غير مطابق","عبوة تالفة","عدد غير مطابق","تلوث","انتهاء الصلاحية"]},
+"نسيج وملابس":{checks:["المقاس","اللون","جودة الخياطة","خلوه من البقع","سلامة القماش","بيانات الملصق"],defects:["لا يوجد عيب","بقعة","خياطة ضعيفة","اختلاف لون","عيب مقاس","تمزق"]},
+"أخرى":{checks:["مراجعة المواصفة","الخامة والمقاس","المظهر الخارجي","النظافة","لا توجد عيوب ظاهرة"],defects:["لا يوجد عيب","عيب مقاس","عيب سطح","تلوث","عيوب أخرى"]}
+};
+function renderTemplate(){
+  const t=industryTemplates[$("mIndustry").value]||industryTemplates["أخرى"];
+  $("mChecklist").innerHTML=t.checks.map(c=>`<label><input type="checkbox" class="m-check" value="${esc(c)}" style="width:auto"> ${esc(c)}</label>`).join("");
+  $("mDefect").innerHTML=t.defects.map(d=>`<option>${esc(d)}</option>`).join("");
+}
 let metalRecords = JSON.parse(localStorage.getItem("smartQCMetal")) || [];
-function showMetal(){ hideScreens(); $("metal").classList.remove("hidden"); renderMetal(); }
+function showMetal(){ hideScreens(); $("metal").classList.remove("hidden"); renderTemplate(); renderMetal(); }
 function saveMetal(){
   const drawing=$("mDrawing").value.trim();
   if(!drawing){ alert("اكتب كود المنتج أو رقم الرسمة"); return; }
