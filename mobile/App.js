@@ -358,10 +358,10 @@ export default function App() {
         {tab === 'history' && (<>
           <Text style={styles.h1}>{t("سجل الفحوصات")}</Text>
           <Label text={t("ابحث بالقسم")} />
-          <View style={styles.periodRow}>{[...new Set(records.map(r => r.department).filter(Boolean))].map(d => (
-            <Pressable key={d} style={[styles.periodBtn, searchDept === d && styles.periodActive]} onPress={() => setSearchDept(searchDept === d ? '' : d)}><Text style={searchDept === d ? styles.btnText : styles.bold}>{d}</Text></Pressable>
-          ))}</View>
-          <TextInput style={styles.input} value={searchDept} onChangeText={setSearchDept} placeholder="أو اكتب اسم القسم" />
+          <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={searchDept} onValueChange={setSearchDept}>
+            <Picker.Item label="اختر القسم ▼" value="" />
+            {[...new Set(records.map(r => r.department).filter(Boolean))].map(d => <Picker.Item key={d} label={d} value={d} />)}
+          </Picker>
           <Label text={t("أو ابحث بالتاريخ")} />
           <TextInput style={styles.input} value={searchDate} onChangeText={setSearchDate} placeholder="2026-12-13" />
           {!searchDept && !searchDate && <Text style={styles.muted}>اختار قسم أو تاريخ الأول عشان تظهر الفحوصات.</Text>}
