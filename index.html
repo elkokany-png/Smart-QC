@@ -58,7 +58,7 @@ h3{margin-top:0}
 
 <button class="main-btn" onclick="showInspection()">+ تسجيل فحص جديد</button>
 <button class="main-btn secondary" onclick="showReports()">التقارير والتحليل</button>
-<button class="main-btn" onclick="showMetal()">فحص تشكيل المعادن</button>
+<button class="main-btn" onclick="showMetal()">فحص جودة عام</button>
 <button class="main-btn secondary" onclick="showNCR()">نماذج عدم المطابقة NCR</button>
 
 <div class="section">
@@ -152,36 +152,41 @@ h3{margin-top:0}
 <!-- شاشة فحص تشكيل المعادن (مدمجة من تطبيق فحص الجودة والتقارير) -->
 <div id="metal" class="hidden">
 <div class="section">
-<h3>فحص تشكيل المعادن</h3>
+<h3>فحص جودة عام لأي شركة</h3>
 <div class="cards">
-<div class="card"><small>فحوصات التشكيل</small><div class="number blue" id="metalTotal">0</div></div>
+<div class="card"><small>فحوصات الجودة العامة</small><div class="number blue" id="metalTotal">0</div></div>
 <div class="card"><small>عيوب مفتوحة</small><div class="number red" id="metalOpen">0</div></div>
 </div>
-<label>رقم الرسمة</label><input id="mDrawing" placeholder="مثال: DWG-101">
-<label>الخامة</label><input id="mMaterial" placeholder="مثال: صاج مجلفن">
-<div class="row"><div><label>السمك (مم)</label><input id="mThickness" type="number" step="0.1" min="0"></div>
+<label>كود المنتج / رقم الرسمة</label><input id="mDrawing" placeholder="مثال: DWG-101">
+<label>الخامة / المكونات</label><input id="mMaterial" placeholder="مثال: صاج مجلفن">
+<div class="row"><div><label>المقاس / السمك / الوزن</label><input id="mThickness" type="number" step="0.1" min="0"></div>
 <div><label>رقم التشغيلة</label><input id="mBatch" placeholder="Batch"></div></div>
-<label>عملية التشكيل</label>
-<select id="mOperation"><option>ثني</option><option>قص</option><option>تخريم</option><option>سحب</option><option>لف</option><option>لحام</option><option>أخرى</option></select>
+<label>مجال الشركة</label>
+<select id="mIndustry"><option>صناعات غذائية</option><option>سكر</option><option>بورسلين وسيراميك</option><option>تشكيل معادن</option><option>بلاستيك</option><option>أدوية</option><option>نسيج وملابس</option><option>أخرى</option></select>
+<label>المواصفة / حد القبول</label><input id="mSpec" placeholder="مثال: الوزن 1 كجم ± 10 جم">
+<label>العملية / مرحلة الإنتاج</label>
+<select id="mOperation"><option>فحص منتج نهائي</option><option>فحص خامات واردة</option><option>فرز</option><option>تعبئة وتغليف</option><option>ثني</option><option>قص</option><option>تخريم</option><option>سحب</option><option>لف</option><option>لحام</option><option>أخرى</option></select>
 <div class="row"><div><label>الماكينة / القسم</label><input id="mMachine"></div>
 <div><label>المفتش</label><input id="mInspector"></div></div>
-<div class="result"><b>قائمة فحص أول قطعة</b><br>
-<label><input type="checkbox" class="m-check" value="مراجعة الرسمة" style="width:auto"> مراجعة الرسمة</label>
-<label><input type="checkbox" class="m-check" value="الخامة والسمك" style="width:auto"> التأكد من الخامة والسمك</label>
-<label><input type="checkbox" class="m-check" value="زاوية الثني" style="width:auto"> زاوية الثني والأبعاد</label>
-<label><input type="checkbox" class="m-check" value="مواضع الثقوب" style="width:auto"> مواضع الثقوب</label>
-<label><input type="checkbox" class="m-check" value="حالة السطح والرايش" style="width:auto"> حالة السطح وإزالة الرايش</label>
-<label><input type="checkbox" class="m-check" value="لا توجد شروخ" style="width:auto"> لا توجد شروخ</label>
+<div class="result"><b>قائمة الفحص العامة</b><br>
+<label><input type="checkbox" class="m-check" value="مراجعة المواصفة / الرسمة" style="width:auto"> مراجعة المواصفة / الرسمة</label>
+<label><input type="checkbox" class="m-check" value="الخامة والسمك" style="width:auto"> التأكد من الخامة والمقاس</label>
+<label><input type="checkbox" class="m-check" value="زاوية الثني" style="width:auto"> الأبعاد والمقاسات</label>
+<label><input type="checkbox" class="m-check" value="الشكل والمظهر الخارجي" style="width:auto"> الشكل والمظهر الخارجي</label>
+<label><input type="checkbox" class="m-check" value="حالة السطح والرايش" style="width:auto"> النظافة وحالة السطح</label>
+<label><input type="checkbox" class="m-check" value="لا توجد عيوب ظاهرة" style="width:auto"> لا توجد عيوب ظاهرة</label>
 </div>
+<label>نتيجة الفحص</label>
+<select id="mResult"><option>مطابق</option><option>غير مطابق</option><option>مطابق بشروط</option></select>
 <label>العيب المكتشف (إن وجد)</label><input id="mDefect" placeholder="اتركه فارغًا لو القطعة مطابقة">
 <label>الإجراء التصحيحي</label><input id="mAction" placeholder="الإجراء المتخذ ومتابعته">
 <label>حالة العيب</label>
 <select id="mStatus"><option>مفتوح</option><option>قيد المعالجة</option><option>مغلق</option><option>لا يوجد عيب</option></select>
-<button class="main-btn" onclick="saveMetal()">حفظ فحص التشكيل</button>
-<button class="main-btn secondary" onclick="exportMetalCSV()">تصدير فحوصات التشكيل CSV</button>
+<button class="main-btn" onclick="saveMetal()">حفظ فحص الجودة</button>
+<button class="main-btn secondary" onclick="exportMetalCSV()">تصدير فحوصات الجودة CSV</button>
 <button class="main-btn secondary" onclick="showDashboard()">رجوع</button>
 </div>
-<div class="section"><h3>سجل فحوصات تشكيل المعادن</h3><div id="metalHistory">لا توجد فحوصات تشكيل حتى الآن</div></div>
+<div class="section"><h3>سجل فحوصات الجودة العامة</h3><div id="metalHistory">لا توجد فحوصات جودة حتى الآن</div></div>
 </div>
 
 <!-- شاشة نماذج عدم المطابقة NCR -->
@@ -656,15 +661,15 @@ let metalRecords = JSON.parse(localStorage.getItem("smartQCMetal")) || [];
 function showMetal(){ hideScreens(); $("metal").classList.remove("hidden"); renderMetal(); }
 function saveMetal(){
   const drawing=$("mDrawing").value.trim();
-  if(!drawing){ alert("اكتب رقم الرسمة"); return; }
+  if(!drawing){ alert("اكتب كود المنتج أو رقم الرسمة"); return; }
   const checks=[...document.querySelectorAll(".m-check:checked")].map(x=>x.value);
   const item={date:today(),drawing,material:$("mMaterial").value.trim(),thickness:$("mThickness").value,
-    batch:$("mBatch").value.trim(),operation:$("mOperation").value,machine:$("mMachine").value.trim(),
+    batch:$("mBatch").value.trim(),industry:$("mIndustry").value,spec:$("mSpec").value.trim(),result:$("mResult").value,operation:$("mOperation").value,machine:$("mMachine").value.trim(),
     inspector:$("mInspector").value.trim(),checks,defect:$("mDefect").value.trim(),
     action:$("mAction").value.trim(),status:$("mStatus").value};
   metalRecords.push(item);
   localStorage.setItem("smartQCMetal",JSON.stringify(metalRecords));
-  alert("تم حفظ فحص تشكيل المعادن");
+  alert("تم حفظ فحص الجودة");
   ["mDrawing","mMaterial","mThickness","mBatch","mMachine","mDefect","mAction"].forEach(id=>$(id).value="");
   document.querySelectorAll(".m-check").forEach(x=>x.checked=false);
   renderMetal();
@@ -674,11 +679,11 @@ function renderMetal(){
   $("metalOpen").textContent=metalRecords.filter(r=>r.defect && r.status!=="مغلق").length;
   $("metalHistory").innerHTML=metalRecords.length?metalRecords.slice().reverse().map(r=>`
     <div class="record"><b>${esc(r.drawing)}</b> | ${esc(r.operation)} | ${esc(r.date)}<br>
-    الخامة: ${esc(r.material)} | السمك: ${esc(r.thickness)} مم | التشغيلة: ${esc(r.batch)}<br>
+    المجال: ${esc(r.industry||"عام")} | الخامة: ${esc(r.material)} | المقاس: ${esc(r.thickness)} | التشغيلة: ${esc(r.batch)}<br>المواصفة: ${esc(r.spec||"—")} | النتيجة: ${esc(r.result||"—")}<br>
     الماكينة: ${esc(r.machine)} | المفتش: ${esc(r.inspector)}<br>
     الفحص: ${esc((r.checks||[]).join("، ")||"—")}<br>
     العيب: ${esc(r.defect||"لا يوجد")} | الحالة: ${esc(r.status)}<br>
-    الإجراء التصحيحي: ${esc(r.action||"—")}</div>`).join(""):"لا توجد فحوصات تشكيل حتى الآن";
+    الإجراء التصحيحي: ${esc(r.action||"—")}</div>`).join(""):"لا توجد فحوصات جودة حتى الآن";
 }
 function exportMetalCSV(){
   const rows=[["التاريخ","رقم الرسمة","الخامة","السمك","التشغيلة","العملية","الماكينة","المفتش","بنود الفحص","العيب","الإجراء التصحيحي","الحالة"]];
@@ -686,7 +691,7 @@ function exportMetalCSV(){
   const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-  a.download="Smart-QC-Metal-Forming-"+today()+".csv"; a.click(); URL.revokeObjectURL(a.href);
+  a.download="Smart-QC-General-Inspection-"+today()+".csv"; a.click(); URL.revokeObjectURL(a.href);
 }
 
 
