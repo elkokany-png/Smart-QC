@@ -26,6 +26,7 @@ export default function App() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('مفتش جودة');
+  const [period, setPeriod] = useState('شهري');
   const [records, setRecords] = useState([]);
   const [ncrs, setNcrs] = useState([]);
   const [industry, setIndustry] = useState('بورسلين وسيراميك');
@@ -189,12 +190,35 @@ export default function App() {
         </>)}
         {tab === 'analysis' && (<>
           <Text style={styles.h1}>تحليل البيانات</Text>
+          <View style={styles.periodRow}>
+            {['أسبوعي','شهري','سنوي'].map(x => (
+              <Pressable key={x} style={[styles.periodBtn, period === x && styles.periodActive]} onPress={() => setPeriod(x)}>
+                <Text style={[styles.navText, period === x && { color: '#fff', fontWeight: 'bold' }]}>{x}</Text>
+              </Pressable>
+            ))}
+          </View>
           <View style={styles.grid}>
             <Card label="إجمالي المفحوص" value={totals.c} />
             <Card label="نسبة المطابقة" value={totals.rate + '%'} color="#059669" />
-            <Card label="عدد الفحوصات" value={records.length} />
-            <Card label="عدد NCR" value={ncrs.length} color="#d97706" />
+            <Card label="المرفوض" value={totals.rejected} color="#dc2626" />
+            <Card label="بلاغات NCR" value={ncrs.length} color="#d97706" />
           </View>
+          <Text style={styles.h2}>تحليل كل عيب لوحده ({period})</Text>
+          {Object.entries(records.reduce((acc, r) => {
+            if (r.defect && r.defect !== 'لا يوجد عيب') acc[r.defect] = (acc[r.defect] || 0) + (r.checked - r.accepted);
+            return acc;
+          }, {})).map(([defectName, count]) => (
+            <View key={defectName} style={styles.defectCard}>
+              <Text style={styles.bold}>عيب {defectName}</Text>
+              <View style={styles.chartRow}>
+                {[0.9, 0.7, 0.8, 0.5, 0.35].map((h, i) => (
+                  <View key={i} style={[styles.bar, { height: 18 + h * Math.min(count, 80) }]} />
+                ))}
+              </View>
+              <Text style={styles.muted}>إجمالي القطع المتأثرة: {count}</Text>
+            </View>
+          ))}
+          {records.length === 0 && <Text style={styles.muted}>سجل فحوصات الأول وهتظهر رسوم كل عيب هنا تلقائيًا.</Text>}
         </>)}
       </ScrollView>
       <Pressable style={styles.logout} onPress={() => setUser(null)}><Text>تسجيل خروج ({user.name} - {user.role})</Text></Pressable>
@@ -242,6 +266,12 @@ const styles = StyleSheet.create({
   btnText: { color: '#fff', fontWeight: 'bold', fontSize: 17 },
   record: { backgroundColor: '#fff', borderRadius: 18, padding: 16, marginTop: 12, gap: 4 },
   logout: { position: 'absolute', bottom: 96, alignSelf: 'center', backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 18, paddingVertical: 10 },
+  periodRow: { flexDirection: 'row', backgroundColor: '#fff', borderRadius: 999, padding: 5, marginTop: 12 },
+  periodBtn: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 999 },
+  periodActive: { backgroundColor: '#0d9488' },
+  defectCard: { backgroundColor: '#fff', borderRadius: 22, padding: 18, marginTop: 12 },
+  chartRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 10, height: 110, marginVertical: 12 },
+  bar: { flex: 1, backgroundColor: '#0d9488', borderTopLeftRadius: 8, borderTopRightRadius: 8 },
   nav: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: '#fff', flexDirection: 'row', padding: 8, paddingBottom: 22 },
   navBtn: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: 16 },
   navActive: { backgroundColor: '#f0fdfa' },
