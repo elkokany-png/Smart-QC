@@ -17,7 +17,7 @@ const INDUSTRIES = {
   'نسيج وملابس': ['المقاس','اللون','جودة الخياطة','خلوه من البقع','سلامة القماش'],
 };
 const DEFECTS = ['لا يوجد عيب','كسر','شرخ','اختلاف لون','عيب مقاس','عيب سطح','تلوث','وزن غير مطابق','عبوة تالفة','عيوب أخرى'];
-const TABS = [['home','الرئيسية'],['inspect','فحص'],['ncr','NCR'],['history','السجل'],['analysis','التحليل'],['returns','رد وارتجاع'],['complaints','شكاوى'],['audit','تدقيق'],['reports','تقارير']];
+const TABS = [['home','الرئيسية'],['inspect','فحص'],['ncr','NCR'],['history','السجل'],['analysis','التحليل'],['returns','رد وارتجاع'],['complaints','شكاوى'],['audit','تدقيق'],['reports','تقارير'],['assistant','المساعد']];
 
 export default function App() {
   const [tab, setTab] = useState('home');
@@ -71,6 +71,8 @@ export default function App() {
   const [compProduct, setCompProduct] = useState('');
   const [compDesc, setCompDesc] = useState('');
   const [compSeverity, setCompSeverity] = useState('متوسطة');
+  const [reportSel, setReportSel] = useState({});
+  const [lang, setLang] = useState('ar');
 
   useEffect(() => { (async () => {
     try {
@@ -321,9 +323,23 @@ export default function App() {
         {tab === 'reports' && (<>
           <Text style={styles.h1}>التقارير</Text>
           <Text style={styles.muted}>كل صفحة في التطبيق تقدر تطبعها أو تحولها إكسل أو PDF.</Text>
-          {['تقرير الفحوصات','تقرير العيوب','تقرير NCR','تقرير الرد والارتجاع','تقرير شكاوى العملاء','تقرير التدقيق الداخلي'].map(r => (
-            <View key={r} style={styles.record}><Text style={styles.bold}>{r}</Text><Text style={styles.muted}>طباعة | إكسل | PDF</Text></View>
+          <Text style={styles.h2}>اختار اللي عايز تطبعها من تقرير العيوب</Text>
+          {[...new Set(records.map(r => r.defect).filter(Boolean))].map(d => (
+            <Pressable key={d} style={styles.check} onPress={() => setReportSel({ ...reportSel, [d]: !reportSel[d] })}>
+              <Text>{reportSel[d] ? '☑' : '☐'} عيب {d}</Text>
+            </Pressable>
           ))}
+          {records.length === 0 && <Text style={styles.muted}>سجل فحوصات الأول وهتظهر العيوب هنا للاختيار.</Text>}
+          {['تقرير الفحوصات','تقرير العيوب','تقرير NCR','تقرير الرد والارتجاع','تقرير شكاوى العملاء','تقرير التدقيق الداخلي'].map(r => (
+            <View key={r} style={styles.record}><Text style={styles.bold}>{r}</Text><Text style={styles.muted}>طباعة المختار | إكسل | PDF</Text></View>
+          ))}
+        </>)}
+        {tab === 'assistant' && (<>
+          <Text style={styles.h1}>المساعد الذكي</Text>
+          <Text style={styles.muted}>اسأل المساعد عن العيوب، تحليل البيانات، أو كتابة NCR والإجراءات التصحيحية والوقائية.</Text>
+          <View style={styles.record}><Text>أهلًا، أنا مساعدك في Smart QC. اسألني عن أي عيب أو تقرير.</Text></View>
+          <TextInput style={styles.input} placeholder="اكتب سؤالك هنا" />
+          <Pressable style={styles.primaryBtn} onPress={() => Alert.alert('المساعد الذكي','هيشتغل لما نربط التطبيق بالسيرفر وخدمة الذكاء الاصطناعي.')}><Text style={styles.btnText}>إرسال</Text></Pressable>
         </>)}
         {tab === 'history' && (<>
           <Text style={styles.h1}>سجل الفحوصات</Text>
@@ -385,15 +401,18 @@ export default function App() {
           {records.length === 0 && <Text style={styles.muted}>سجل فحوصات الأول وهتظهر رسوم كل عيب هنا تلقائيًا.</Text>}
         </>)}
       </ScrollView>
+      <Pressable style={styles.check} onPress={() => setLang(lang === 'ar' ? 'en' : 'ar')}>
+        <Text style={styles.bold}>{lang === 'ar' ? 'English' : 'العربية'}</Text>
+      </Pressable>
       <Pressable style={styles.logout} onPress={() => setUser(null)}><Text>تسجيل خروج ({user.name} - {user.role})</Text></Pressable>
       </>)}
-      {user && <View style={styles.nav}>
-        {TABS.map(([key, label]) => (
+      {user && <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.nav} contentContainerStyle={{ flexDirection: 'row', gap: 4 }}>
+        {TABS.map(([key, label]) => { const EN = {home:'Home',inspect:'Inspect',ncr:'NCR',history:'History',analysis:'Analysis',returns:'Returns',complaints:'Complaints',audit:'Audit',reports:'Reports',assistant:'Assistant'}; const shown = lang === 'en' ? (EN[key] || label) : label; return (
           <Pressable key={key} style={[styles.navBtn, tab === key && styles.navActive]} onPress={() => setTab(key)}>
-            <Text style={[styles.navText, tab === key && styles.navTextActive]}>{label}</Text>
+            <Text style={[styles.navText, tab === key && styles.navTextActive]}>{shown}</Text>
           </Pressable>
-        ))}
-      </View>}
+        ); })}
+      </ScrollView>}
     </View>
   );
 }
@@ -437,7 +456,7 @@ const styles = StyleSheet.create({
   chartRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 10, height: 110, marginVertical: 12 },
   bar: { flex: 1, backgroundColor: '#0d9488', borderTopLeftRadius: 8, borderTopRightRadius: 8 },
   nav: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: '#fff', flexDirection: 'row', padding: 8, paddingBottom: 22 },
-  navBtn: { flex: 1, alignItems: 'center', paddingVertical: 12, borderRadius: 16 },
+  navBtn: { minWidth: 76, alignItems: 'center', paddingVertical: 12, borderRadius: 16 },
   navActive: { backgroundColor: '#f0fdfa' },
   navText: { color: '#64748b' },
   navTextActive: { color: '#0d9488', fontWeight: 'bold' },
