@@ -55,7 +55,7 @@ export default function App() {
   const [defectClass, setDefectClass] = useState('هالك نهائي');
   const [treatment, setTreatment] = useState('');
   const [checks, setChecks] = useState({});
-  const [ncrWhat, setNcrWhat] = useState('');
+  const [ncrWhat, setNcrWhat] = useState(''); const [ncrDept,setNcrDept]=useState(''); const [ncrProduct,setNcrProduct]=useState(''); const [ncrCode,setNcrCode]=useState(''); const [ncrWhere,setNcrWhere]=useState(''); const [ncrQty,setNcrQty]=useState(''); const [ncrContain,setNcrContain]=useState(''); const [ncrOwner,setNcrOwner]=useState(''); const [ncrDue,setNcrDue]=useState('');
   const [ncrRoot, setNcrRoot] = useState('خامة غير مطابقة');
   const [ncrAction, setNcrAction] = useState('إعادة فرز');
   const [ncrPreventive, setNcrPreventive] = useState('');
@@ -129,7 +129,7 @@ export default function App() {
   async function saveNcr() {
     if (!ncrWhat.trim()) { Alert.alert('اكتب وصف المشكلة'); return; }
     const item = { id: Date.now(), number: 'NCR-' + String(ncrs.length + 1).padStart(3,'0'),
-      date: new Date().toISOString().slice(0,10), what: ncrWhat, root: ncrRoot, action: ncrAction, preventive: ncrPreventive, status: 'مفتوح' };
+      date: new Date().toISOString().slice(0,10), dept:ncrDept, product:ncrProduct, code:ncrCode, where:ncrWhere, qty:ncrQty, containment:ncrContain, owner:ncrOwner, due:ncrDue, what: ncrWhat, root: ncrRoot, action: ncrAction, preventive: ncrPreventive, status: 'مفتوح' };
     const next = [item, ...ncrs];
     setNcrs(next);
     await AsyncStorage.setItem('smartqc-ncr', JSON.stringify(next));
@@ -143,6 +143,7 @@ export default function App() {
       <View style={styles.header}>
         <View style={styles.logo}><Text style={styles.logoText}>QC</Text></View>
         <View><Text style={styles.title}>Smart QC</Text><Text style={styles.sub}>مراقبة الجودة والإنتاج</Text></View>
+        <Pressable style={styles.check} onPress={() => setLang(lang === 'ar' ? 'en' : 'ar')}><Text style={styles.bold}>{lang === 'ar' ? 'English' : 'العربية'}</Text></Pressable>
       </View>
       {!user ? (
       <ScrollView contentContainerStyle={styles.body}>
@@ -154,7 +155,7 @@ export default function App() {
         <Label text="كلمة السر" />
         <TextInput style={styles.input} value={password} onChangeText={setPassword} secureTextEntry placeholder="••••••••" />
         {authMode === 'register' && (<><Label text="الصلاحية" />
-        <Picker selectedValue={role} onValueChange={setRole}>
+        <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={role} onValueChange={setRole}>
           {['مفتش جودة','مشرف جودة','مدير جودة'].map(r => <Picker.Item key={r} label={r} value={r} />)}
         </Picker></>)}
         <Pressable style={styles.primaryBtn} onPress={handleAuth}><Text style={styles.btnText}>{authMode === 'login' ? 'دخول' : 'إنشاء الحساب'}</Text></Pressable>
@@ -195,7 +196,7 @@ export default function App() {
           <Label text="القسم" />
           <TextInput style={styles.input} value={department} onChangeText={setDepartment} placeholder="اكتب اسم القسم" />
           <Label text="الوردية" />
-          <Picker selectedValue={shift} onValueChange={setShift}>
+          <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={shift} onValueChange={setShift}>
             {['صباحية','مسائية','ليلية'].map(x => <Picker.Item key={x} label={x} value={x} />)}
           </Picker>
           {entries.map((e, i) => (
@@ -222,14 +223,14 @@ export default function App() {
                   ? <TextInput style={styles.input} value={String(Math.max((parseInt(e.checked,10)||0)-(parseInt(e.accepted,10)||0),0))} editable={false} />
                   : <TextInput style={styles.input} value={d.affected} onChangeText={v => updateDefect(i, di, 'affected', v)} keyboardType="numeric" placeholder="عدد القطع المتأثرة بالعيب ده" />}
                 <Label text="تصنيف العيب" />
-                <Picker selectedValue={d.defectClass} onValueChange={v => updateDefect(i, di, 'defectClass', v)}>
+                <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={d.defectClass} onValueChange={v => updateDefect(i, di, 'defectClass', v)}>
                   {['هالك نهائي','قابل للمعالجة'].map(x => <Picker.Item key={x} label={x} value={x} />)}
                 </Picker>
                 {d.defectClass === 'قابل للمعالجة' && (<>
                   <Label text="طريقة المعالجة المقترحة" />
                   <TextInput style={styles.input} value={d.treatment} onChangeText={v => updateDefect(i, di, 'treatment', v)} placeholder="اكتب طريقة المعالجة المقترحة" />
                 </>)}
-                {e.defects.length > 1 && <Pressable style={styles.check} onPress={() => updateEntry(i, 'defects', e.defects.filter((_, k) => k !== di))}><Text>حذف العيب ده</Text></Pressable>}
+                {e.defects.length > 1 && <Pressable style={styles.check} onPress={() => updateEntry(i, 'defects', e.defects.filter((_, k) => k !== di))}><Text style={{fontSize:22}}>🗑️</Text></Pressable>}
               </View>
             ))}
             <Pressable style={styles.check} onPress={() => updateEntry(i, 'defects', [...(e.defects || []), { defect:'', defectClass:'هالك نهائي', treatment:'', affected:'' }])}>
@@ -245,18 +246,27 @@ export default function App() {
         </>)}
         {tab === 'ncr' && (<>
           <Text style={styles.h1}>نموذج عدم مطابقة NCR</Text>
+          <Text style={styles.muted}>تاريخ النموذج: {new Date().toISOString().slice(0,10)} (يتسجل تلقائيًا)</Text>
+          <Label text="القسم" /><TextInput style={styles.input} value={ncrDept} onChangeText={setNcrDept} placeholder="اكتب اسم القسم" />
+          <Label text="اسم المنتج" /><TextInput style={styles.input} value={ncrProduct} onChangeText={setNcrProduct} placeholder="اسم المنتج" />
+          <Label text="كود المنتج" /><TextInput style={styles.input} value={ncrCode} onChangeText={setNcrCode} placeholder="كود المنتج إن وجد" />
+          <Label text="أين اكتُشفت المشكلة؟" /><TextInput style={styles.input} value={ncrWhere} onChangeText={setNcrWhere} placeholder="مكان اكتشاف المشكلة" />
+          <Label text="الكمية غير المطابقة" /><TextInput style={styles.input} value={ncrQty} onChangeText={setNcrQty} keyboardType="numeric" />
           <Label text="ماذا حدث؟ وصف المشكلة" />
           <TextInput style={styles.input} value={ncrWhat} onChangeText={setNcrWhat} placeholder="وصف المشكلة" />
+          <Label text="إجراء الاحتواء الفوري" /><TextInput style={styles.input} value={ncrContain} onChangeText={setNcrContain} placeholder="ما تم فور اكتشاف المشكلة" />
           <Label text="السبب الجذري" />
-          <Picker selectedValue={ncrRoot} onValueChange={setNcrRoot}>
+          <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={ncrRoot} onValueChange={setNcrRoot}>
             {['خامة غير مطابقة','ضبط ماكينة غير صحيح','خطأ بشري','صيانة غير كافية','أداة قياس غير معايرة','أخرى'].map(x => <Picker.Item key={x} label={x} value={x} />)}
           </Picker>
           <Label text="الإجراء التصحيحي" />
-          <Picker selectedValue={ncrAction} onValueChange={setNcrAction}>
+          <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={ncrAction} onValueChange={setNcrAction}>
             {['إعادة فرز','إعادة معالجة','إعدام / هالك','إرجاع للمورد','ضبط الماكينة','تدريب العاملين'].map(x => <Picker.Item key={x} label={x} value={x} />)}
           </Picker>
           <Label text="الإجراء الوقائي لمنع تكرار عدم المطابقة" />
           <TextInput style={styles.input} value={ncrPreventive} onChangeText={setNcrPreventive} placeholder="اكتب الإجراء الوقائي لمنع تكرار المشكلة" />
+          <Label text="المسؤول عن التنفيذ" /><TextInput style={styles.input} value={ncrOwner} onChangeText={setNcrOwner} placeholder="اسم المسؤول" />
+          <Label text="تاريخ الإغلاق المستهدف" /><TextInput style={styles.input} value={ncrDue} onChangeText={setNcrDue} placeholder="مثال: 2026-12-20" />
           <Pressable style={styles.primaryBtn} onPress={saveNcr}><Text style={styles.btnText}>حفظ نموذج NCR</Text></Pressable>
           {ncrs.map(n => <View key={n.id} style={styles.record}><Text style={styles.bold}>{n.number} | {n.status}</Text><Text>{n.what}</Text><Text style={styles.muted}>{n.root} ← {n.action}</Text></View>)}
         </>)}
@@ -264,7 +274,7 @@ export default function App() {
           <Text style={styles.h1}>طلب رد وارتجاع</Text>
           <Text style={styles.muted}>تاريخ الطلب: {new Date().toISOString().slice(0,10)} (يتسجل تلقائيًا)</Text>
           <Label text="نوع الطلب" />
-          <Picker selectedValue={retType} onValueChange={setRetType}>
+          <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={retType} onValueChange={setRetType}>
             {['تحويل لمخزن الهالك','رد للمورد','مرتجع من العميل','رد داخلي لقسم آخر'].map(x => <Picker.Item key={x} label={x} value={x} />)}
           </Picker>
           <Label text="اسم المنتج" />
@@ -295,7 +305,7 @@ export default function App() {
           <Label text="وصف الشكوى" />
           <TextInput style={styles.input} value={compDesc} onChangeText={setCompDesc} placeholder="اكتب وصف الشكوى" />
           <Label text="درجة الخطورة" />
-          <Picker selectedValue={compSeverity} onValueChange={setCompSeverity}>
+          <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={compSeverity} onValueChange={setCompSeverity}>
             {['عالية','متوسطة','منخفضة'].map(x => <Picker.Item key={x} label={x} value={x} />)}
           </Picker>
           <Pressable style={styles.primaryBtn} onPress={async () => {
@@ -443,12 +453,12 @@ const styles = StyleSheet.create({
   quick: { backgroundColor: '#fff', borderRadius: 22, padding: 22, width: '47%', minHeight: 96, justifyContent: 'center' },
   quickPrimary: { backgroundColor: '#0d9488' },
   label: { fontWeight: 'bold', marginTop: 16, marginBottom: 6 },
-  input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#dbe3ed', borderRadius: 14, padding: 14, fontSize: 16 },
+  input: { color: '#111827', backgroundColor: '#fff', borderWidth: 1, borderColor: '#dbe3ed', borderRadius: 14, padding: 14, fontSize: 16 },
   check: { backgroundColor: '#fff', borderRadius: 14, padding: 14, marginTop: 8 },
   primaryBtn: { backgroundColor: '#0d9488', borderRadius: 16, padding: 16, alignItems: 'center', marginTop: 22 },
   btnText: { color: '#fff', fontWeight: 'bold', fontSize: 17 },
   record: { backgroundColor: '#fff', borderRadius: 18, padding: 16, marginTop: 12, gap: 4 },
-  logout: { position: 'absolute', bottom: 96, alignSelf: 'center', backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 18, paddingVertical: 10 },
+  logout: { alignSelf: 'center', backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 18, paddingVertical: 10, marginVertical: 16 },
   periodRow: { flexDirection: 'row', backgroundColor: '#fff', borderRadius: 999, padding: 5, marginTop: 12 },
   periodBtn: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 999 },
   periodActive: { backgroundColor: '#0d9488' },
