@@ -55,7 +55,7 @@ export default function App() {
   const [defectClass, setDefectClass] = useState('هالك نهائي');
   const [treatment, setTreatment] = useState('');
   const [checks, setChecks] = useState({});
-  const [ncrWhat, setNcrWhat] = useState(''); const [ncrDept,setNcrDept]=useState(''); const [ncrProduct,setNcrProduct]=useState(''); const [ncrCode,setNcrCode]=useState(''); const [ncrWhere,setNcrWhere]=useState(''); const [ncrQty,setNcrQty]=useState(''); const [ncrContain,setNcrContain]=useState(''); const [ncrOwner,setNcrOwner]=useState(''); const [ncrWhy,setNcrWhy]=useState(''); const [ncrDue,setNcrDue]=useState('');
+  const [ncrWhat, setNcrWhat] = useState(''); const [ncrDept,setNcrDept]=useState(''); const [ncrProduct,setNcrProduct]=useState(''); const [ncrCode,setNcrCode]=useState(''); const [ncrWhere,setNcrWhere]=useState(''); const [ncrQty,setNcrQty]=useState(''); const [ncrContain,setNcrContain]=useState(''); const [ncrOwner,setNcrOwner]=useState(''); const [ncrWhy,setNcrWhy]=useState(['','','','','']); const [ncrDue,setNcrDue]=useState('');
   const [ncrRoot, setNcrRoot] = useState('خامة غير مطابقة');
   const [ncrAction, setNcrAction] = useState('إعادة فرز');
   const [ncrPreventive, setNcrPreventive] = useState('');
@@ -257,7 +257,8 @@ export default function App() {
           <Label text={t("ماذا حدث؟ وصف المشكلة")} />
           <TextInput style={styles.input} value={ncrWhat} onChangeText={setNcrWhat} placeholder="وصف المشكلة" />
           <Label text={t("إجراء الاحتواء الفوري")} /><TextInput style={styles.input} value={ncrContain} onChangeText={setNcrContain} placeholder="ما تم فور اكتشاف المشكلة" />
-          <Label text={t("تحليل الأسباب الخمسة (5 Whys)")} /><TextInput style={styles.input} value={ncrWhy} onChangeText={setNcrWhy} placeholder="لماذا حدثت المشكلة؟ كرر السؤال خمس مرات" />
+          <Label text={t("تحليل الأسباب الخمسة (5 Whys)")} />
+          {[0,1,2,3,4].map(i => (<View key={i}><Label text={(lang==='en'?'Why ':'لماذا ') + (i+1) + '؟'} /><TextInput style={styles.input} value={ncrWhy[i]} onChangeText={v => { const w=[...ncrWhy]; w[i]=v; setNcrWhy(w); }} placeholder={(lang==='en'?'Why ':'لماذا ') + (i+1)} /></View>))}
           <Label text={t("السبب الجذري")} />
           <Picker style={{ color: "#111827", backgroundColor: "#fff" }} dropdownIconColor="#111827" selectedValue={ncrRoot} onValueChange={setNcrRoot}>
             {['خامة غير مطابقة','ضبط ماكينة غير صحيح','خطأ بشري','صيانة غير كافية','أداة قياس غير معايرة','أخرى'].map(x => <Picker.Item key={x} label={x} value={x} />)}
