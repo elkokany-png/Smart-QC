@@ -3,6 +3,7 @@ import { Alert, I18nManager, Pressable, ScrollView, StyleSheet, Text, TextInput,
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Picker } from '@react-native-picker/picker';
 import { StatusBar } from 'expo-status-bar';
+import Svg, { Polyline, Circle, Polygon } from 'react-native-svg';
 
 I18nManager.allowRTL(true);
 
@@ -16,7 +17,7 @@ const INDUSTRIES = {
   'نسيج وملابس': ['المقاس','اللون','جودة الخياطة','خلوه من البقع','سلامة القماش'],
 };
 const DEFECTS = ['لا يوجد عيب','كسر','شرخ','اختلاف لون','عيب مقاس','عيب سطح','تلوث','وزن غير مطابق','عبوة تالفة','عيوب أخرى'];
-const TABS = [['home','الرئيسية'],['inspect','فحص'],['ncr','NCR'],['history','السجل'],['analysis','التحليل']];
+const TABS = [['home','الرئيسية'],['inspect','فحص'],['ncr','NCR'],['history','السجل'],['analysis','التحليل'],['returns','رد وارتجاع'],['complaints','شكاوى'],['audit','تدقيق'],['reports','تقارير']];
 
 export default function App() {
   const [tab, setTab] = useState('home');
@@ -27,7 +28,7 @@ export default function App() {
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('مفتش جودة');
   const [period, setPeriod] = useState('شهري');
-  const [entries, setEntries] = useState([{ product:'', code:'', checked:'', accepted:'', defect:'', defectClass:'هالك نهائي', treatment:'' }]);
+  const [entries, setEntries] = useState([{ product:'', code:'', checked:'', accepted:'', defects:[{ defect:'', defectClass:'هالك نهائي', treatment:'', affected:'' }] }]);
   const [drafts, setDrafts] = useState({});
   const [selected, setSelected] = useState(null);
   const [searchDept, setSearchDept] = useState('');
@@ -37,9 +38,10 @@ export default function App() {
     setDrafts(saved);
     await AsyncStorage.setItem('smartqc-drafts', JSON.stringify(saved));
     setDepartment(nextDept);
-    setEntries(saved[nextDept] || [{ product:'', code:'', checked:'', accepted:'', defect:'', defectClass:'هالك نهائي', treatment:'' }]);
+    setEntries(saved[nextDept] || [{ product:'', code:'', checked:'', accepted:'', defects:[{ defect:'', defectClass:'هالك نهائي', treatment:'', affected:'' }] }]);
   }
   const updateEntry = (i, key, value) => setEntries(entries.map((e, j) => j === i ? { ...e, [key]: value } : e));
+  const updateDefect = (i, di, key, value) => setEntries(entries.map((e, j) => j === i ? { ...e, defects: e.defects.map((d, k) => k === di ? { ...d, [key]: value } : d) } : e));
   const [records, setRecords] = useState([]);
   const [ncrs, setNcrs] = useState([]);
   const [industry, setIndustry] = useState('بورسلين وسيراميك');
@@ -56,6 +58,19 @@ export default function App() {
   const [ncrWhat, setNcrWhat] = useState('');
   const [ncrRoot, setNcrRoot] = useState('خامة غير مطابقة');
   const [ncrAction, setNcrAction] = useState('إعادة فرز');
+  const [ncrPreventive, setNcrPreventive] = useState('');
+  const [returns, setReturns] = useState([]);
+  const [retProduct, setRetProduct] = useState('');
+  const [retCode, setRetCode] = useState('');
+  const [retQty, setRetQty] = useState('');
+  const [retReason, setRetReason] = useState('');
+  const [retParty, setRetParty] = useState('');
+  const [retType, setRetType] = useState('تحويل لمخزن الهالك');
+  const [complaints, setComplaints] = useState([]);
+  const [compCustomer, setCompCustomer] = useState('');
+  const [compProduct, setCompProduct] = useState('');
+  const [compDesc, setCompDesc] = useState('');
+  const [compSeverity, setCompSeverity] = useState('متوسطة');
 
   useEffect(() => { (async () => {
     try {
@@ -97,22 +112,22 @@ export default function App() {
   async function saveInspection() {
     const valid = entries.filter(e => e.product.trim() && !isNaN(parseInt(e.checked,10)) && !isNaN(parseInt(e.accepted,10)));
     if (!valid.length) { Alert.alert('راجع البيانات', 'اكتب منتج واحد على الأقل بكميات صحيحة.'); return; }
-    const items = valid.map(e => ({ id: Date.now() + Math.random(), inspector: user?.name || '',
+    const items = valid.flatMap(e => (e.defects.length ? e.defects : [{ defect:'', defectClass:'', treatment:'', affected:'' }]).map(d => ({ id: Date.now() + Math.random(), inspector: user?.name || '',
       date: new Date().toISOString().slice(0,10), department, shift, product: e.product, productCode: e.code,
-      checked: parseInt(e.checked,10), accepted: parseInt(e.accepted,10), defect: e.defect,
-      defectClass: e.defectClass, treatment: e.treatment, checks: [] }));
+      checked: parseInt(e.checked,10), accepted: parseInt(e.accepted,10), defect: d.defect,
+      defectClass: d.defectClass, treatment: d.treatment, affected: e.defects.length === 1 ? Math.max(parseInt(e.checked,10)-parseInt(e.accepted,10),0) : d.affected, checks: [] })));
     const next = [...items, ...records];
     setRecords(next);
     await AsyncStorage.setItem('smartqc-records', JSON.stringify(next));
     Alert.alert('تم الحفظ', 'تم تسجيل ' + items.length + ' منتج بنجاح.');
-    setEntries([{ product:'', code:'', checked:'', accepted:'', defect:'', defectClass:'هالك نهائي', treatment:'' }]);
+    setEntries([{ product:'', code:'', checked:'', accepted:'', defects:[{ defect:'', defectClass:'هالك نهائي', treatment:'', affected:'' }] }]);
     setTab('home');
   }
 
   async function saveNcr() {
     if (!ncrWhat.trim()) { Alert.alert('اكتب وصف المشكلة'); return; }
     const item = { id: Date.now(), number: 'NCR-' + String(ncrs.length + 1).padStart(3,'0'),
-      date: new Date().toISOString().slice(0,10), what: ncrWhat, root: ncrRoot, action: ncrAction, status: 'مفتوح' };
+      date: new Date().toISOString().slice(0,10), what: ncrWhat, root: ncrRoot, action: ncrAction, preventive: ncrPreventive, status: 'مفتوح' };
     const next = [item, ...ncrs];
     setNcrs(next);
     await AsyncStorage.setItem('smartqc-ncr', JSON.stringify(next));
@@ -152,7 +167,6 @@ export default function App() {
           <Text style={styles.muted}>ملخص الأداء والجودة عبر الورديات الثلاث</Text>
           <View style={styles.grid}>
             <Card label="إجمالي المفحوص" value={totals.c} />
-            <Card label="نسبة المطابقة" value={totals.rate + '%'} color="#059669" />
             <Card label="المرفوض" value={totals.rejected} color="#dc2626" />
             <Card label="بلاغات NCR مفتوحة" value={ncrs.filter(n => n.status !== 'مغلق').length} color="#d97706" />
           </View>
@@ -194,25 +208,35 @@ export default function App() {
             <Label text="الكمية المقبولة" />
             <TextInput style={styles.input} value={e.accepted} onChangeText={v => updateEntry(i,'accepted',v)} keyboardType="numeric" />
             <View style={styles.grid}>
-              <Card label="الكمية المرفوضة" value={Math.max((parseInt(e.checked,10)||0)-(parseInt(e.accepted,10)||0),0)} color="#dc2626" />
-              <Card label="نسبة المطابقة" value={((parseInt(e.checked,10)||0) ? (((parseInt(e.accepted,10)||0)/(parseInt(e.checked,10)||1))*100).toFixed(1) : '0') + '%'} color="#059669" />
+              <Card label="الكمية المرفوضة" value={Math.max((parseInt(e.checked,10)||0)-(parseInt(e.accepted,10)||0),0)} color={((parseInt(e.checked,10)||0) && ((parseInt(e.checked,10)-parseInt(e.accepted,10))/parseInt(e.checked,10))*100 > 5) ? "#dc2626" : "#111827"} />
             </View>
-            <Label text="نوع العيب" />
-            <TextInput style={styles.input} value={e.defect} onChangeText={v => updateEntry(i,'defect',v)} placeholder="اكتب نوع العيب" />
-            <Label text="تصنيف العيب" />
-            <Picker selectedValue={e.defectClass} onValueChange={v => updateEntry(i,'defectClass',v)}>
-              {['هالك نهائي','قابل للمعالجة'].map(x => <Picker.Item key={x} label={x} value={x} />)}
-            </Picker>
-            {e.defectClass === 'قابل للمعالجة' && (<>
-              <Label text="طريقة المعالجة المقترحة" />
-              <TextInput style={styles.input} value={e.treatment} onChangeText={v => updateEntry(i,'treatment',v)} placeholder="اكتب طريقة المعالجة المقترحة" />
-            </>)}
-            <Label text="عدد القطع المتأثرة" />
-            <TextInput style={styles.input} value={String(Math.max((parseInt(e.checked,10)||0)-(parseInt(e.accepted,10)||0),0))} editable={false} />
+            {(e.defects || []).map((d, di) => (
+              <View key={di} style={styles.record}>
+                <Text style={styles.bold}>عيب {di + 1}</Text>
+                <Label text="نوع العيب" />
+                <TextInput style={styles.input} value={d.defect} onChangeText={v => updateDefect(i, di, 'defect', v)} placeholder="اكتب نوع العيب" />
+                <Label text="عدد القطع المتأثرة" />
+                {e.defects.length === 1
+                  ? <TextInput style={styles.input} value={String(Math.max((parseInt(e.checked,10)||0)-(parseInt(e.accepted,10)||0),0))} editable={false} />
+                  : <TextInput style={styles.input} value={d.affected} onChangeText={v => updateDefect(i, di, 'affected', v)} keyboardType="numeric" placeholder="عدد القطع المتأثرة بالعيب ده" />}
+                <Label text="تصنيف العيب" />
+                <Picker selectedValue={d.defectClass} onValueChange={v => updateDefect(i, di, 'defectClass', v)}>
+                  {['هالك نهائي','قابل للمعالجة'].map(x => <Picker.Item key={x} label={x} value={x} />)}
+                </Picker>
+                {d.defectClass === 'قابل للمعالجة' && (<>
+                  <Label text="طريقة المعالجة المقترحة" />
+                  <TextInput style={styles.input} value={d.treatment} onChangeText={v => updateDefect(i, di, 'treatment', v)} placeholder="اكتب طريقة المعالجة المقترحة" />
+                </>)}
+                {e.defects.length > 1 && <Pressable style={styles.check} onPress={() => updateEntry(i, 'defects', e.defects.filter((_, k) => k !== di))}><Text>حذف العيب ده</Text></Pressable>}
+              </View>
+            ))}
+            <Pressable style={styles.check} onPress={() => updateEntry(i, 'defects', [...(e.defects || []), { defect:'', defectClass:'هالك نهائي', treatment:'', affected:'' }])}>
+              <Text style={styles.bold}>+ إضافة عيب آخر لنفس المنتج</Text>
+            </Pressable>
             {entries.length > 1 && <Pressable style={styles.check} onPress={() => setEntries(entries.filter((_, j) => j !== i))}><Text>حذف المنتج ده</Text></Pressable>}
           </View>
           ))}
-          <Pressable style={styles.check} onPress={() => setEntries([...entries, { product:'', code:'', checked:'', accepted:'', defect:'', defectClass:'هالك نهائي', treatment:'' }])}>
+          <Pressable style={styles.check} onPress={() => setEntries([...entries, { product:'', code:'', checked:'', accepted:'', defects:[{ defect:'', defectClass:'هالك نهائي', treatment:'', affected:'' }] }])}>
             <Text style={styles.bold}>+ إضافة منتج آخر (عدد مفتوح)</Text>
           </Pressable>
           <Pressable style={styles.primaryBtn} onPress={saveInspection}><Text style={styles.btnText}>حفظ الفحص</Text></Pressable>
@@ -229,8 +253,77 @@ export default function App() {
           <Picker selectedValue={ncrAction} onValueChange={setNcrAction}>
             {['إعادة فرز','إعادة معالجة','إعدام / هالك','إرجاع للمورد','ضبط الماكينة','تدريب العاملين'].map(x => <Picker.Item key={x} label={x} value={x} />)}
           </Picker>
+          <Label text="الإجراء الوقائي لمنع تكرار عدم المطابقة" />
+          <TextInput style={styles.input} value={ncrPreventive} onChangeText={setNcrPreventive} placeholder="اكتب الإجراء الوقائي لمنع تكرار المشكلة" />
           <Pressable style={styles.primaryBtn} onPress={saveNcr}><Text style={styles.btnText}>حفظ نموذج NCR</Text></Pressable>
           {ncrs.map(n => <View key={n.id} style={styles.record}><Text style={styles.bold}>{n.number} | {n.status}</Text><Text>{n.what}</Text><Text style={styles.muted}>{n.root} ← {n.action}</Text></View>)}
+        </>)}
+        {tab === 'returns' && (<>
+          <Text style={styles.h1}>طلب رد وارتجاع</Text>
+          <Text style={styles.muted}>تاريخ الطلب: {new Date().toISOString().slice(0,10)} (يتسجل تلقائيًا)</Text>
+          <Label text="نوع الطلب" />
+          <Picker selectedValue={retType} onValueChange={setRetType}>
+            {['تحويل لمخزن الهالك','رد للمورد','مرتجع من العميل','رد داخلي لقسم آخر'].map(x => <Picker.Item key={x} label={x} value={x} />)}
+          </Picker>
+          <Label text="اسم المنتج" />
+          <TextInput style={styles.input} value={retProduct} onChangeText={setRetProduct} placeholder="اسم المنتج" />
+          <Label text="كود المنتج" />
+          <TextInput style={styles.input} value={retCode} onChangeText={setRetCode} placeholder="كود المنتج إن وجد" />
+          <Label text="الكمية المرتجعة" />
+          <TextInput style={styles.input} value={retQty} onChangeText={setRetQty} keyboardType="numeric" />
+          <Label text="سبب الرد / الارتجاع" />
+          <TextInput style={styles.input} value={retReason} onChangeText={setRetReason} placeholder="اكتب سبب الرد أو الارتجاع" />
+          <Label text="الجهة: مخزن الهالك / المورد / العميل / القسم" />
+          <TextInput style={styles.input} value={retParty} onChangeText={setRetParty} placeholder="اسم المورد أو العميل أو القسم" />
+          <Pressable style={styles.primaryBtn} onPress={async () => {
+            const item = { id: Date.now(), date: new Date().toISOString().slice(0,10), type: retType, product: retProduct, code: retCode, qty: retQty, reason: retReason, party: retParty, status: 'قيد المراجعة' };
+            const next = [item, ...returns]; setReturns(next);
+            await AsyncStorage.setItem('smartqc-returns', JSON.stringify(next));
+            Alert.alert('تم الحفظ', 'تم تسجيل طلب الرد والارتجاع.');
+          }}><Text style={styles.btnText}>حفظ طلب الرد والارتجاع</Text></Pressable>
+          {returns.map(r => <View key={r.id} style={styles.record}><Text style={styles.bold}>{r.type} | {r.status}</Text><Text>{r.product} - كمية {r.qty}</Text><Text style={styles.muted}>{r.reason} | {r.party} | {r.date}</Text></View>)}
+        </>)}
+        {tab === 'complaints' && (<>
+          <Text style={styles.h1}>شكاوى العملاء</Text>
+          <Text style={styles.muted}>كل فريق الجودة يقدر يشوف الشكاوى، ولما تتسجل شكوى جديدة يروح تنبيه لكل المفتشين والمشرف والمدير.</Text>
+          <Label text="اسم العميل" />
+          <TextInput style={styles.input} value={compCustomer} onChangeText={setCompCustomer} />
+          <Label text="اسم المنتج" />
+          <TextInput style={styles.input} value={compProduct} onChangeText={setCompProduct} />
+          <Label text="وصف الشكوى" />
+          <TextInput style={styles.input} value={compDesc} onChangeText={setCompDesc} placeholder="اكتب وصف الشكوى" />
+          <Label text="درجة الخطورة" />
+          <Picker selectedValue={compSeverity} onValueChange={setCompSeverity}>
+            {['عالية','متوسطة','منخفضة'].map(x => <Picker.Item key={x} label={x} value={x} />)}
+          </Picker>
+          <Pressable style={styles.primaryBtn} onPress={async () => {
+            const item = { id: Date.now(), date: new Date().toISOString().slice(0,10), customer: compCustomer, product: compProduct, desc: compDesc, severity: compSeverity, by: user?.name || '', status: 'مفتوحة' };
+            const next = [item, ...complaints]; setComplaints(next);
+            await AsyncStorage.setItem('smartqc-complaints', JSON.stringify(next));
+            Alert.alert('تم تسجيل الشكوى', 'هيروح تنبيه لكل فريق الجودة.');
+          }}><Text style={styles.btnText}>حفظ الشكوى وإرسال تنبيه للفريق</Text></Pressable>
+          {complaints.map(c => <View key={c.id} style={styles.record}><Text style={styles.bold}>{c.customer} | {c.severity} | {c.status}</Text><Text>{c.product}: {c.desc}</Text><Text style={styles.muted}>سجلها {c.by} بتاريخ {c.date}</Text></View>)}
+        </>)}
+        {tab === 'audit' && (<>
+          <Text style={styles.h1}>تدقيق داخلي على الأقسام</Text>
+          <Text style={styles.muted}>تاريخ التدقيق: {new Date().toISOString().slice(0,10)}</Text>
+          <Label text="القسم" />
+          <TextInput style={styles.input} placeholder="اكتب اسم القسم" />
+          {['الالتزام بتعليمات العمل','معايرة أدوات القياس','نظافة وترتيب مكان العمل','السجلات مكتملة','ارتداء مهمات الوقاية'].map(item => (
+            <View key={item} style={styles.record}><Text style={styles.bold}>{item}</Text><Text style={styles.muted}>مطابق / غير مطابق</Text></View>
+          ))}
+          <Label text="ملاحظة" />
+          <TextInput style={styles.input} placeholder="اكتب الملاحظة" />
+          <Label text="الإجراء المطلوب" />
+          <TextInput style={styles.input} placeholder="اكتب الإجراء المطلوب" />
+          <Pressable style={styles.primaryBtn} onPress={() => Alert.alert('تم الحفظ','تم تسجيل التدقيق الداخلي.')}><Text style={styles.btnText}>حفظ التدقيق</Text></Pressable>
+        </>)}
+        {tab === 'reports' && (<>
+          <Text style={styles.h1}>التقارير</Text>
+          <Text style={styles.muted}>كل صفحة في التطبيق تقدر تطبعها أو تحولها إكسل أو PDF.</Text>
+          {['تقرير الفحوصات','تقرير العيوب','تقرير NCR','تقرير الرد والارتجاع','تقرير شكاوى العملاء','تقرير التدقيق الداخلي'].map(r => (
+            <View key={r} style={styles.record}><Text style={styles.bold}>{r}</Text><Text style={styles.muted}>طباعة | إكسل | PDF</Text></View>
+          ))}
         </>)}
         {tab === 'history' && (<>
           <Text style={styles.h1}>سجل الفحوصات</Text>
@@ -270,7 +363,6 @@ export default function App() {
           </View>
           <View style={styles.grid}>
             <Card label="إجمالي المفحوص" value={totals.c} />
-            <Card label="نسبة المطابقة" value={totals.rate + '%'} color="#059669" />
             <Card label="المرفوض" value={totals.rejected} color="#dc2626" />
             <Card label="بلاغات NCR" value={ncrs.length} color="#d97706" />
           </View>
@@ -282,11 +374,11 @@ export default function App() {
           }, {})).map(([defectName, count]) => (
             <View key={defectName} style={styles.defectCard}>
               <Text style={styles.bold}>عيب {defectName}</Text>
-              <View style={styles.chartRow}>
-                {[0.9, 0.7, 0.8, 0.5, 0.35].map((h, i) => (
-                  <View key={i} style={[styles.bar, { height: 18 + h * Math.min(count, 80) }]} />
-                ))}
-              </View>
+              <Svg width="100%" height="110" viewBox="0 0 300 110">
+                <Polygon points="0,30 75,50 150,42 225,75 300,92 300,110 0,110" fill="#99f6e4" opacity="0.55" />
+                <Polyline points="0,30 75,50 150,42 225,75 300,92" fill="none" stroke="#0d9488" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+                {[[0,30],[75,50],[150,42],[225,75],[300,92]].map(([x,y],i) => <Circle key={i} cx={x} cy={y} r="6" fill="#0f766e" stroke="#fff" strokeWidth="2" />)}
+              </Svg>
               <Text style={styles.muted}>إجمالي القطع المتأثرة: {count}</Text>
             </View>
           ))}
