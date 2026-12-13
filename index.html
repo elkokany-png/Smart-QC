@@ -58,6 +58,7 @@ h3{margin-top:0}
 
 <button class="main-btn" onclick="showInspection()">+ تسجيل فحص جديد</button>
 <button class="main-btn secondary" onclick="showReports()">التقارير والتحليل</button>
+<button class="main-btn" onclick="showMetal()">فحص تشكيل المعادن</button>
 
 <div class="section">
 <h3>ملخص العيوب</h3>
@@ -67,6 +68,7 @@ h3{margin-top:0}
 
 <div class="section">
 <h3>سجل الفحوصات</h3>
+<input id="historySearch" placeholder="ابحث باسم المنتج أو القسم أو التاريخ" oninput="render()">
 <div id="history">لا توجد فحوصات حتى الآن</div>
 </div>
 
@@ -146,6 +148,41 @@ h3{margin-top:0}
 </div>
 </div>
 
+<!-- شاشة فحص تشكيل المعادن (مدمجة من تطبيق فحص الجودة والتقارير) -->
+<div id="metal" class="hidden">
+<div class="section">
+<h3>فحص تشكيل المعادن</h3>
+<div class="cards">
+<div class="card"><small>فحوصات التشكيل</small><div class="number blue" id="metalTotal">0</div></div>
+<div class="card"><small>عيوب مفتوحة</small><div class="number red" id="metalOpen">0</div></div>
+</div>
+<label>رقم الرسمة</label><input id="mDrawing" placeholder="مثال: DWG-101">
+<label>الخامة</label><input id="mMaterial" placeholder="مثال: صاج مجلفن">
+<div class="row"><div><label>السمك (مم)</label><input id="mThickness" type="number" step="0.1" min="0"></div>
+<div><label>رقم التشغيلة</label><input id="mBatch" placeholder="Batch"></div></div>
+<label>عملية التشكيل</label>
+<select id="mOperation"><option>ثني</option><option>قص</option><option>تخريم</option><option>سحب</option><option>لف</option><option>لحام</option><option>أخرى</option></select>
+<div class="row"><div><label>الماكينة / القسم</label><input id="mMachine"></div>
+<div><label>المفتش</label><input id="mInspector"></div></div>
+<div class="result"><b>قائمة فحص أول قطعة</b><br>
+<label><input type="checkbox" class="m-check" value="مراجعة الرسمة" style="width:auto"> مراجعة الرسمة</label>
+<label><input type="checkbox" class="m-check" value="الخامة والسمك" style="width:auto"> التأكد من الخامة والسمك</label>
+<label><input type="checkbox" class="m-check" value="زاوية الثني" style="width:auto"> زاوية الثني والأبعاد</label>
+<label><input type="checkbox" class="m-check" value="مواضع الثقوب" style="width:auto"> مواضع الثقوب</label>
+<label><input type="checkbox" class="m-check" value="حالة السطح والرايش" style="width:auto"> حالة السطح وإزالة الرايش</label>
+<label><input type="checkbox" class="m-check" value="لا توجد شروخ" style="width:auto"> لا توجد شروخ</label>
+</div>
+<label>العيب المكتشف (إن وجد)</label><input id="mDefect" placeholder="اتركه فارغًا لو القطعة مطابقة">
+<label>الإجراء التصحيحي</label><input id="mAction" placeholder="الإجراء المتخذ ومتابعته">
+<label>حالة العيب</label>
+<select id="mStatus"><option>مفتوح</option><option>قيد المعالجة</option><option>مغلق</option><option>لا يوجد عيب</option></select>
+<button class="main-btn" onclick="saveMetal()">حفظ فحص التشكيل</button>
+<button class="main-btn secondary" onclick="exportMetalCSV()">تصدير فحوصات التشكيل CSV</button>
+<button class="main-btn secondary" onclick="showDashboard()">رجوع</button>
+</div>
+<div class="section"><h3>سجل فحوصات تشكيل المعادن</h3><div id="metalHistory">لا توجد فحوصات تشكيل حتى الآن</div></div>
+</div>
+
 <!-- شاشة التقارير -->
 <div id="reports" class="hidden">
 <div class="section">
@@ -163,6 +200,7 @@ h3{margin-top:0}
 <button class="main-btn" onclick="monthlyReport()">عرض التقرير الشهري</button>
 <div id="monthlyResult"></div>
 
+<button class="main-btn" onclick="exportCSV()">تصدير كل الفحوصات Excel/CSV</button>
 <button class="main-btn secondary" onclick="showDashboard()">رجوع للوحة التحكم</button>
 </div>
 </div>
@@ -222,7 +260,7 @@ function fixRow(r) {
 }
 
 function hideScreens() {
-  ["dashboard", "inspection", "reports"].forEach(id => $(id).classList.add("hidden"));
+  ["dashboard", "inspection", "reports", "metal"].forEach(id => $(id).classList.add("hidden"));
 }
 
 function showInspection() {
@@ -317,8 +355,8 @@ async function saveInspection() {
   let g = Number($("good").value);
   let b = c - g;
 
-  if (!c || c < 0 || g < 0 || g > c) {
-    alert("راجع الكميات: المقبول يجب ألا يزيد عن المفحوص");
+  if (!c || c < 0 || g < 0 || g > c || !Number.isInteger(c) || !Number.isInteger(g)) {
+    alert("راجع الكميات: أدخل أعدادًا صحيحة، والمقبول يجب ألا يزيد عن المفحوص");
     return;
   }
 
@@ -340,6 +378,12 @@ async function saveInspection() {
 
   if (b > 0 && defectList.length === 0) {
     alert("أضف نوع العيب للكمية المرفوضة");
+    return;
+  }
+
+  const defectSum = defectList.reduce((sum, d) => sum + d.count, 0);
+  if (b > 0 && defectSum !== b) {
+    alert("مجموع قطع العيوب (" + defectSum + ") لازم يساوي الكمية المرفوضة (" + b + ")");
     return;
   }
 
@@ -432,14 +476,16 @@ function render() {
   $("rejected").textContent = b;
   $("rate").textContent = c ? (g / c * 100).toFixed(2) + "%" : "0%";
 
-  $("history").innerHTML = records.length
-    ? records.slice().reverse().map(r => `
+  const q = ($("historySearch")?.value || "").trim();
+  const visibleRecords = q ? records.filter(r => [r.product, r.department, r.date, r.shift].join(" ").includes(q)) : records;
+  $("history").innerHTML = visibleRecords.length
+    ? visibleRecords.slice().reverse().map(r => `
       <div class="record">
         <b>${esc(r.product)}</b><br>
         ${esc(r.date)} | ${esc(r.department || r.line || "")} | ${esc(r.shift)}<br>
         المفحوص: ${r.checked} | المقبول: ${r.good} | المرفوض: ${r.bad}
       </div>`).join("")
-    : "لا توجد فحوصات حتى الآن";
+    : (q ? "لا توجد نتائج مطابقة للبحث" : "لا توجد فحوصات حتى الآن");
 
   let allDefects = getAllDefects();
   let totalDefects = 0, counts = {};
@@ -529,6 +575,21 @@ function makeReport(list, title) {
   `;
 }
 
+function exportCSV() {
+  const rows = [["التاريخ","القسم","الوردية","المنتج","المفحوص","المقبول","المرفوض","نسبة المطابقة %","العيوب"]];
+  records.forEach(r => {
+    const defects = (r.defects || []).map(d => d.type + ": " + d.count + " (" + d.status + ")").join(" | ");
+    rows.push([r.date, r.department || "", r.shift, r.product, r.checked, r.good, r.bad,
+      r.checked ? (r.good / r.checked * 100).toFixed(2) : "0", defects]);
+  });
+  const csv = "\uFEFF" + rows.map(row => row.map(v => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "Smart-QC-" + today() + ".csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 function dailyReport() {
   let day = $("reportDate").value;
   let list = records.filter(r => r.date === day);
@@ -539,6 +600,44 @@ function monthlyReport() {
   let month = $("reportMonth").value;
   let list = records.filter(r => (r.date || "").slice(0, 7) === month);
   $("monthlyResult").innerHTML = makeReport(list, "نتيجة شهر " + esc(month || ""));
+}
+
+
+let metalRecords = JSON.parse(localStorage.getItem("smartQCMetal")) || [];
+function showMetal(){ hideScreens(); $("metal").classList.remove("hidden"); renderMetal(); }
+function saveMetal(){
+  const drawing=$("mDrawing").value.trim();
+  if(!drawing){ alert("اكتب رقم الرسمة"); return; }
+  const checks=[...document.querySelectorAll(".m-check:checked")].map(x=>x.value);
+  const item={date:today(),drawing,material:$("mMaterial").value.trim(),thickness:$("mThickness").value,
+    batch:$("mBatch").value.trim(),operation:$("mOperation").value,machine:$("mMachine").value.trim(),
+    inspector:$("mInspector").value.trim(),checks,defect:$("mDefect").value.trim(),
+    action:$("mAction").value.trim(),status:$("mStatus").value};
+  metalRecords.push(item);
+  localStorage.setItem("smartQCMetal",JSON.stringify(metalRecords));
+  alert("تم حفظ فحص تشكيل المعادن");
+  ["mDrawing","mMaterial","mThickness","mBatch","mMachine","mDefect","mAction"].forEach(id=>$(id).value="");
+  document.querySelectorAll(".m-check").forEach(x=>x.checked=false);
+  renderMetal();
+}
+function renderMetal(){
+  $("metalTotal").textContent=metalRecords.length;
+  $("metalOpen").textContent=metalRecords.filter(r=>r.defect && r.status!=="مغلق").length;
+  $("metalHistory").innerHTML=metalRecords.length?metalRecords.slice().reverse().map(r=>`
+    <div class="record"><b>${esc(r.drawing)}</b> | ${esc(r.operation)} | ${esc(r.date)}<br>
+    الخامة: ${esc(r.material)} | السمك: ${esc(r.thickness)} مم | التشغيلة: ${esc(r.batch)}<br>
+    الماكينة: ${esc(r.machine)} | المفتش: ${esc(r.inspector)}<br>
+    الفحص: ${esc((r.checks||[]).join("، ")||"—")}<br>
+    العيب: ${esc(r.defect||"لا يوجد")} | الحالة: ${esc(r.status)}<br>
+    الإجراء التصحيحي: ${esc(r.action||"—")}</div>`).join(""):"لا توجد فحوصات تشكيل حتى الآن";
+}
+function exportMetalCSV(){
+  const rows=[["التاريخ","رقم الرسمة","الخامة","السمك","التشغيلة","العملية","الماكينة","المفتش","بنود الفحص","العيب","الإجراء التصحيحي","الحالة"]];
+  metalRecords.forEach(r=>rows.push([r.date,r.drawing,r.material,r.thickness,r.batch,r.operation,r.machine,r.inspector,(r.checks||[]).join(" | "),r.defect,r.action,r.status]));
+  const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="Smart-QC-Metal-Forming-"+today()+".csv"; a.click(); URL.revokeObjectURL(a.href);
 }
 
 if (db) {
