@@ -191,10 +191,8 @@ export default function App() {
                 <Text style={[styles.navText, department === d && { color: '#fff', fontWeight: 'bold' }]}>{d}</Text>
               </Pressable>
             ))}
+            <Pressable style={styles.periodBtn} onPress={() => switchDepartment('')}><Text style={{fontSize:22,fontWeight:'bold'}}>+</Text></Pressable>
           </View>
-          <Pressable style={styles.check} onPress={() => switchDepartment('')}>
-            <Text style={styles.bold}>+ فتح نموذج فحص لقسم جديد</Text>
-          </Pressable>
           <Label text={t("القسم")} />
           <TextInput style={styles.input} value={department} onChangeText={setDepartment} placeholder="اكتب اسم القسم" />
           <Label text={t("الوردية")} />
