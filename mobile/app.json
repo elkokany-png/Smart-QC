@@ -14,7 +14,7 @@
       "package": "com.elkokany.smartqc",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0d9488"
+        "backgroundColor": "#0b4fd6"
       }
     },
     "extra": {
@@ -28,7 +28,10 @@
     "splash": {
       "image": "./assets/icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0d9488"
-    }
+      "backgroundColor": "#0b4fd6"
+    },
+    "plugins": [
+      "expo-speech-recognition"
+    ]
   }
 }
