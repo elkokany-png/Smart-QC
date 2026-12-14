@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230b4fd6%27/%3E%3Cpath d=%27M50 12 78 28v30L50 74 22 58V28z%27 fill=%27white%27/%3E%3Cpath d=%27m36 43 10 10 20-22%27 fill=%27none%27 stroke=%27%230b4fd6%27 stroke-width=%279%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Ctext x=%2750%27 y=%2794%27 text-anchor=%27middle%27 font-family=%27Arial%27 font-size=%2724%27 font-weight=%27900%27 fill=%27white%27%3EQC%3C/text%3E%3C/svg%3E">
 <title>Smart QC — نظام ضبط الجودة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1365,13 +1365,6 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
 .unit-select-wrap{position:relative}
 .unit-select-wrap select{appearance:none;-webkit-appearance:none;padding-inline-end:34px;cursor:pointer}
 .unit-select-wrap .chev{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--green);pointer-events:none}
-.ncr-new-note{
-  display:flex;align-items:center;gap:9px;background:#eff5fb;
-  border:1.5px solid #cbdef0;color:#3d6c9e;border-radius:15px;
-  padding:10px 13px;margin-bottom:12px;font-size:13px;font-weight:800;line-height:1.65;
-}
-.ncr-new-note[hidden]{display:none}
-.ncr-new-note svg{width:21px;height:21px;flex:none}
 
 /* ===== NCR records filters: the three choices side by side in
    one row — department, date, case creator. Tapping a box opens
@@ -1468,6 +1461,116 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
   .case-desc-row{grid-template-columns:98px 1fr}
   .case-desc-row .cd-label{font-size:14px;padding:8px 10px}
 }
+
+/* ===== Full-app check fixes (2026-12-14) =====
+   Keep the brand / English row clear of the phone status bar and
+   camera cutout in the installed app and in the browser alike. */
+:root{--top-pad:max(env(safe-area-inset-top,0px), var(--top-padding,0px))}
+header{padding-top:calc(10px + var(--top-pad))}
+.brand-logo{width:36px;height:36px;border-radius:10px;flex:none;box-shadow:0 4px 12px rgba(11,79,214,.28)}
+.export-row{display:flex;gap:8px;margin:12px 0}
+.export-row .report-action-btn{box-shadow:var(--shadow)}
+.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.confirm-actions button{min-height:48px;border-radius:13px;font-size:14.5px;font-weight:900}
+.confirm-actions .confirm-yes{background:var(--red);color:#fff}
+.confirm-actions .confirm-no{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.scanner-video{width:100%;aspect-ratio:4/3;object-fit:cover;background:#0e2a3f;border-radius:16px;display:block}
+.scanner-note{font-size:13px;font-weight:800;color:var(--muted);line-height:1.7;text-align:center;margin:10px 2px 0}
+input[type="number"]{font-variant-numeric:tabular-nums}
+@media (max-width:360px){
+  .brand .sub{display:none}
+  .lang-btn{padding:6px 9px}
+  .ncr-save-row{grid-template-columns:1fr 1fr 1fr}
+}
+
+/* ===== تسجيل الدخول: كل مفتش بحسابه (بريده وكلمة سره) ===== */
+.auth-overlay{
+  position:fixed;inset:0;z-index:90;display:none;overflow-y:auto;
+  background:linear-gradient(160deg,#386da6 0%,#4378ae 45%,#f6f7f9 45.2%,#f6f7f9 100%);
+}
+.auth-overlay.show{display:block}
+.auth-wrap{
+  width:min(520px,100%);margin:0 auto;min-height:100dvh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:calc(18px + var(--top-pad)) 16px calc(18px + var(--bottom-pad));
+}
+.auth-brand{display:flex;align-items:center;gap:11px;color:#fff;margin-bottom:16px}
+.auth-brand .brand-logo{width:52px;height:52px;border-radius:15px}
+.auth-brand .ab-name{font-size:24px;font-weight:900;line-height:1.1}
+.auth-brand .ab-sub{font-size:13px;font-weight:700;color:#dbe9f6}
+.auth-brand .auth-lang{
+  margin-inline-start:auto;background:rgba(255,255,255,.16);color:#fff;
+  border:1px solid rgba(255,255,255,.45);font-weight:800;font-size:13px;
+  padding:7px 14px;border-radius:999px;min-height:36px;
+}
+.auth-card{
+  background:#fff;border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 14px 34px rgba(14,42,63,.18);padding:18px 16px 16px;
+}
+.auth-tabs{display:flex;gap:5px;background:#eef3f8;border-radius:16px;padding:5px;margin-bottom:16px}
+.auth-tab{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  border-radius:12px;padding:10px 4px;font-size:14.5px;font-weight:900;
+  color:var(--muted);min-height:46px;
+}
+.auth-tab svg{width:19px;height:19px}
+.auth-tab.sel{background:linear-gradient(135deg,#527fae,#386da6);color:#fff;box-shadow:0 5px 14px rgba(56,109,166,.3)}
+.auth-field{margin-bottom:12px}
+.auth-field label{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:900;margin-bottom:6px}
+.auth-field label svg{width:18px;height:18px;color:var(--green)}
+.auth-input-wrap{position:relative}
+.auth-input-wrap input{
+  width:100%;border:1.5px solid var(--line);background:#fcfdfe;border-radius:13px;
+  font-size:15.5px;font-weight:700;padding:11px 13px;min-height:49px;outline:none;
+}
+.auth-input-wrap input:focus{border-color:var(--green);background:#fff}
+.auth-input-wrap input::placeholder{color:#9aa7b4;font-weight:600}
+.auth-pass-toggle{
+  position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);
+  font-size:12.5px;font-weight:900;color:var(--green-ink);
+  background:#eef3f8;border-radius:9px;padding:7px 11px;min-height:34px;
+}
+.auth-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.auth-role{
+  min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;
+  border:1.5px solid var(--line);background:#fff;border-radius:12px;
+  padding:9px 3px;font-size:12.5px;font-weight:800;min-height:43px;white-space:nowrap;
+}
+html[dir="rtl"] #authPassword{padding-left:78px}
+html[dir="ltr"] #authPassword{padding-right:78px}
+.auth-role svg{width:16px;height:16px;color:var(--green)}
+.auth-role.sel{background:linear-gradient(135deg,#527fae,#386da6);border-color:transparent;color:#fff}
+.auth-role.sel svg{color:#fff}
+.auth-error{
+  display:none;background:var(--red-bg);color:var(--red);border-radius:12px;
+  font-size:13.5px;font-weight:800;line-height:1.6;padding:10px 13px;margin-bottom:12px;
+}
+.auth-error.show{display:block}
+.auth-submit{width:100%;margin-top:2px}
+.auth-note{text-align:center;color:var(--muted);font-size:12px;font-weight:700;line-height:1.7;margin:12px 4px 0}
+/* تسجيل الخروج واسمه في آخر حاجة في الصفحة الرئيسية تحت خالص،
+   بحاجة بسيطة وصغيرة — ومش بيظهر في باقي الصفحات خالص */
+.user-bar{
+  display:none;align-items:center;gap:8px;margin:16px 0 0;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  box-shadow:var(--shadow);padding:5px 6px 5px 12px;
+}
+html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
+.user-bar.show{display:flex}
+.user-bar .ub-avatar{
+  width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,#527fae,#386da6);color:#fff;
+}
+.user-bar .ub-avatar svg{width:16px;height:16px}
+.user-bar .ub-body{flex:1;min-width:0;line-height:1.25}
+.user-bar .ub-name{display:block;font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-bar .ub-role{display:block;font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-bar .ub-logout{
+  display:flex;align-items:center;gap:5px;flex:none;
+  background:#fff1f0;color:var(--red);border:1px solid #f3c2bd;
+  font-size:11.5px;font-weight:900;border-radius:999px;padding:5px 10px;min-height:30px;
+}
+.user-bar .ub-logout svg{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -1532,13 +1635,15 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 9V3M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-3 4 3"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></symbol>
 </svg>
 
 <div class="phone">
   <header>
     <div class="topbar">
       <div class="brand">
-        <svg class="ic shield"><use href="#i-shield"/></svg>
+        <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-label="Smart QC logo"><defs><linearGradient id="logoBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b63e5"/><stop offset="1" stop-color="#073f9e"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#logoBlue)"/><path d="M50 10 79 27v31L50 74 21 58V27z" fill="#fff"/><path d="m35 43 10 10 21-23" fill="none" stroke="#0b4fd6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><text x="50" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#fff">QC</text></svg>
         <div>
           <div class="name">Smart <span class="qc">QC</span></div>
           <div class="sub" data-ar="نظام ضبط الجودة" data-en="Quality Control System">نظام ضبط الجودة</div>
@@ -1593,6 +1698,20 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
 
       <h2 class="section-title"><svg class="ic"><use href="#i-history"/></svg><span data-ar="آخر الفحوصات" data-en="Latest inspections">آخر الفحوصات</span></h2>
       <div id="homeRecent"></div>
+
+      <!-- اللي مسجل دخوله وتسجيل الخروج: آخر حاجة في الصفحة
+           الرئيسية تحت خالص، ومش بيظهروا في أي صفحة تانية -->
+      <div class="user-bar" id="userBar">
+        <span class="ub-avatar"><svg class="ic"><use href="#i-user"/></svg></span>
+        <span class="ub-body">
+          <span class="ub-name" id="userBarName"></span>
+          <span class="ub-role" id="userBarRole"></span>
+        </span>
+        <button type="button" class="ub-logout" id="logoutBtn">
+          <svg class="ic"><use href="#i-logout"/></svg>
+          <span data-ar="تسجيل الخروج" data-en="Log out">تسجيل الخروج</span>
+        </button>
+      </div>
     </section>
 
     <section class="page" id="page-analysis">
@@ -1743,7 +1862,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
         <div class="case-desc-row">
           <label class="cd-label" for="ncrQty"><svg class="ic"><use href="#i-layers"/></svg><span data-ar="كم؟" data-en="How many?">كم؟</span></label>
           <div class="qty-wrap">
-            <input type="number" id="ncrQty" aria-label="وصف الحالة — كم؟ الكمية غير المطابقة" min="0" inputmode="numeric">
+            <input type="number" id="ncrQty" aria-label="وصف الحالة — كم؟ الكمية غير المطابقة" min="0" step="any" inputmode="decimal">
             <select class="unit-select" id="ncrUnit" aria-label="الوحدة — عدد أو وزن"><option value="عدد" data-ar="عدد" data-en="Count">عدد</option><option value="وزن" data-ar="وزن" data-en="Weight">وزن</option></select>
           </div>
         </div>
@@ -1757,13 +1876,9 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
           <label class="small-btn photo-pick"><svg class="ic"><use href="#i-camera"/></svg><span data-ar="إضافة صورة" data-en="Add photo">إضافة صورة</span><input type="file" accept="image/*" class="photo-file" id="ncrPhotoInput" aria-label="إضافة صورة"></label>
         </div>
       </div>
-      <div class="ncr-new-note" id="ncrNewNote" hidden>
-        <svg class="ic"><use href="#i-file-alert"/></svg>
-        <span data-ar="حالة عدم مطابقة جديدة — اكتب البيانات واحفظ، وهيتسجل لها كود NCR بالترتيب وتاريخها، واختار منشئ الحالة من التلاتة واكتب اسمه في الخانة اللي جنبها عشان يظهر في السجل وتقدر تدور بيه." data-en="A new nonconformance case — fill it in and save; it gets the next sequential NCR code with its date, and choose the case creator from the three roles and write their name in the box beside it so it shows in the records and you can search by it.">حالة عدم مطابقة جديدة — اكتب البيانات واحفظ، وهيتسجل لها كود NCR بالترتيب وتاريخها، واختار منشئ الحالة من التلاتة واكتب اسمه في الخانة اللي جنبها عشان يظهر في السجل وتقدر تدور بيه.</span>
-      </div>
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-shield-alert"/></svg><span data-ar="الاحتواء الفوري" data-en="Immediate containment">الاحتواء الفوري</span></div>
-        <textarea id="ncrContain"></textarea>
+        <textarea id="ncrContain" aria-label="الاحتواء الفوري"></textarea>
       </div>
 
       <div class="fishbone-card" aria-hidden="true">
@@ -1813,15 +1928,15 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
 
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-target"/></svg><span data-ar="السبب الجذري" data-en="Root cause">السبب الجذري</span></div>
-        <input type="text" id="ncrRoot">
+        <input type="text" id="ncrRoot" aria-label="السبب الجذري">
       </div>
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-wrench"/></svg><span data-ar="الإجراء التصحيحي" data-en="Corrective action">الإجراء التصحيحي</span></div>
-        <textarea id="ncrCorrective"></textarea>
+        <textarea id="ncrCorrective" aria-label="الإجراء التصحيحي"></textarea>
       </div>
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-shield"/></svg><span data-ar="الإجراء الوقائي" data-en="Preventive action">الإجراء الوقائي</span></div>
-        <textarea id="ncrPreventive"></textarea>
+        <textarea id="ncrPreventive" aria-label="الإجراء الوقائي"></textarea>
       </div>
 
       <div class="ncr-bottom">
@@ -1853,7 +1968,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
         </div>
         <div>
           <div class="nb-label"><svg class="ic"><use href="#i-calendar"/></svg><span data-ar="تاريخ الإغلاق" data-en="Closure date">تاريخ الإغلاق</span></div>
-          <input type="date" id="ncrDate">
+          <input type="date" id="ncrDate" aria-label="تاريخ الإغلاق">
         </div>
       </div>
 
@@ -1936,6 +2051,10 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
         </div>
       </div>
       <div id="recordsList"></div>
+      <div class="export-row">
+        <button type="button" class="report-action-btn primary" data-export-pdf="inspections"><svg class="ic"><use href="#i-printer"/></svg><span data-ar="طباعة / PDF" data-en="Print / PDF">طباعة / PDF</span></button>
+        <button type="button" class="report-action-btn" data-export-excel="inspections"><svg class="ic"><use href="#i-download"/></svg><span>Excel</span></button>
+      </div>
     </section>
 
     <section class="page" id="page-returns">
@@ -1960,11 +2079,11 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       </div>
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-clipboard"/></svg><span data-ar="كمية أمر الشغل" data-en="Work order qty">كمية أمر الشغل</span></div>
-        <input type="number" id="retWorkQty" aria-label="كمية أمر الشغل" min="0" inputmode="numeric">
+        <input type="number" id="retWorkQty" aria-label="كمية أمر الشغل" min="0" step="any" inputmode="decimal">
       </div>
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-return"/></svg><span data-ar="الكمية المرتجعة" data-en="Returned qty">الكمية المرتجعة</span></div>
-        <input type="number" id="retQty" aria-label="الكمية المرتجعة" min="0" inputmode="numeric">
+        <input type="number" id="retQty" aria-label="الكمية المرتجعة" min="0" step="any" inputmode="decimal">
       </div>
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-file-alert"/></svg><span data-ar="أسباب الارتجاع" data-en="Return reasons">أسباب الارتجاع</span></div>
@@ -1990,6 +2109,10 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       <p class="print-pdf-note" data-ar="دوس تحويل إلى PDF، وبعد التحويل اختار طباعة أو إرسال أو تنزيل على الجهاز." data-en="Tap Convert to PDF, and after converting choose print, send, or download to your device.">دوس تحويل إلى PDF، وبعد التحويل اختار طباعة أو إرسال أو تنزيل على الجهاز.</p>
       <h2 class="section-title"><svg class="ic"><use href="#i-list"/></svg><span data-ar="طلبات الارتجاع المسجلة" data-en="Recorded returns">طلبات الارتجاع المسجلة</span></h2>
       <div id="returnsList"></div>
+      <div class="export-row">
+        <button type="button" class="report-action-btn primary" data-export-pdf="returns"><svg class="ic"><use href="#i-printer"/></svg><span data-ar="طباعة / PDF" data-en="Print / PDF">طباعة / PDF</span></button>
+        <button type="button" class="report-action-btn" data-export-excel="returns"><svg class="ic"><use href="#i-download"/></svg><span>Excel</span></button>
+      </div>
     </section>
 
     <section class="page" id="page-complaints">
@@ -1999,28 +2122,28 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       </div>
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-user"/></svg><span data-ar="اسم العميل" data-en="Customer name">اسم العميل</span></div>
-        <input type="text" id="compCustomer">
+        <input type="text" id="compCustomer" aria-label="اسم العميل">
       </div>
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-box"/></svg><span data-ar="المنتج" data-en="Product">المنتج</span></div>
-        <input type="text" id="compProduct">
+        <input type="text" id="compProduct" aria-label="المنتج">
       </div>
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-complaint"/></svg><span data-ar="نوع الشكوى" data-en="Complaint type">نوع الشكوى</span></div>
-        <input type="text" id="compType">
+        <input type="text" id="compType" aria-label="نوع الشكوى">
       </div>
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-file-alert"/></svg><span data-ar="وصف الشكوى" data-en="Complaint details">وصف الشكوى</span></div>
-        <textarea id="compDesc"></textarea>
+        <textarea id="compDesc" aria-label="وصف الشكوى"></textarea>
       </div>
       <div class="ncr-bottom">
         <div>
           <div class="nb-label"><svg class="ic"><use href="#i-flag"/></svg><span data-ar="الأولوية" data-en="Priority">الأولوية</span></div>
-          <input type="text" id="compPriority" readonly>
+          <input type="text" id="compPriority" aria-label="الأولوية" readonly>
         </div>
         <div>
           <div class="nb-label"><svg class="ic"><use href="#i-calendar"/></svg><span data-ar="تاريخ الشكوى" data-en="Complaint date">تاريخ الشكوى</span></div>
-          <input type="date" id="compDate">
+          <input type="date" id="compDate" aria-label="تاريخ الشكوى">
         </div>
       </div>
       <div class="seg" id="prioritySeg">
@@ -2034,21 +2157,25 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       </button>
       <h2 class="section-title"><svg class="ic"><use href="#i-list"/></svg><span data-ar="شكاوى العملاء المسجلة" data-en="Recorded complaints">شكاوى العملاء المسجلة</span></h2>
       <div id="complaintsList"></div>
+      <div class="export-row">
+        <button type="button" class="report-action-btn primary" data-export-pdf="complaints"><svg class="ic"><use href="#i-printer"/></svg><span data-ar="طباعة / PDF" data-en="Print / PDF">طباعة / PDF</span></button>
+        <button type="button" class="report-action-btn" data-export-excel="complaints"><svg class="ic"><use href="#i-download"/></svg><span>Excel</span></button>
+      </div>
     </section>
 
     <section class="page" id="page-audit">
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-factory"/></svg><span data-ar="القسم" data-en="Department">القسم</span></div>
-        <input type="text" id="auditDept">
+        <input type="text" id="auditDept" aria-label="القسم">
       </div>
       <div class="ncr-bottom">
         <div>
           <div class="nb-label"><svg class="ic"><use href="#i-user"/></svg><span data-ar="المدقق" data-en="Auditor">المدقق</span></div>
-          <input type="text" id="auditAuditor">
+          <input type="text" id="auditAuditor" aria-label="المدقق">
         </div>
         <div>
           <div class="nb-label"><svg class="ic"><use href="#i-calendar"/></svg><span data-ar="تاريخ التدقيق" data-en="Audit date">تاريخ التدقيق</span></div>
-          <input type="date" id="auditDate">
+          <input type="date" id="auditDate" aria-label="تاريخ التدقيق">
         </div>
       </div>
       <h2 class="section-title"><svg class="ic"><use href="#i-audit"/></svg><span data-ar="بنود التدقيق الداخلي" data-en="Internal audit items">بنود التدقيق الداخلي</span></h2>
@@ -2070,20 +2197,20 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       <h2 class="section-title"><svg class="ic"><use href="#i-gauge"/></svg><span data-ar="معايرة أدوات القياس" data-en="Measuring-tool calibration">معايرة أدوات القياس</span></h2>
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-wrench"/></svg><span data-ar="أداة القياس" data-en="Measuring tool">أداة القياس</span></div>
-        <input type="text" id="calTool">
+        <input type="text" id="calTool" aria-label="أداة القياس">
       </div>
       <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-tag"/></svg><span data-ar="رقم الأداة" data-en="Tool number">رقم الأداة</span></div>
-        <input type="text" id="calNumber">
+        <input type="text" id="calNumber" aria-label="رقم الأداة">
       </div>
       <div class="ncr-bottom">
         <div>
           <div class="nb-label"><svg class="ic"><use href="#i-calendar-check"/></svg><span data-ar="آخر معايرة" data-en="Last calibration">آخر معايرة</span></div>
-          <input type="date" id="calLast">
+          <input type="date" id="calLast" aria-label="آخر معايرة">
         </div>
         <div>
           <div class="nb-label"><svg class="ic"><use href="#i-calendar"/></svg><span data-ar="المعايرة القادمة" data-en="Next calibration">المعايرة القادمة</span></div>
-          <input type="date" id="calNext">
+          <input type="date" id="calNext" aria-label="المعايرة القادمة">
         </div>
       </div>
       <button class="save-btn" id="saveCalBtn">
@@ -2091,6 +2218,14 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
         <span data-ar="إضافة أداة القياس" data-en="Add measuring tool">إضافة أداة القياس</span>
       </button>
       <div id="calList" style="margin-top:14px"></div>
+      <div class="export-row">
+        <button type="button" class="report-action-btn primary" data-export-pdf="audits"><svg class="ic"><use href="#i-printer"/></svg><span data-ar="تدقيق PDF" data-en="Audit PDF">تدقيق PDF</span></button>
+        <button type="button" class="report-action-btn" data-export-excel="audits"><svg class="ic"><use href="#i-download"/></svg><span data-ar="تدقيق Excel" data-en="Audit Excel">تدقيق Excel</span></button>
+      </div>
+      <div class="export-row">
+        <button type="button" class="report-action-btn primary" data-export-pdf="calibration"><svg class="ic"><use href="#i-printer"/></svg><span data-ar="معايرة PDF" data-en="Calibration PDF">معايرة PDF</span></button>
+        <button type="button" class="report-action-btn" data-export-excel="calibration"><svg class="ic"><use href="#i-download"/></svg><span data-ar="معايرة Excel" data-en="Calibration Excel">معايرة Excel</span></button>
+      </div>
     </section>
 
     <section class="page" id="page-reports">
@@ -2244,15 +2379,15 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       <div id="aiKeyFields" hidden>
         <div class="ai-set-field">
           <label for="llmEndpoint" data-ar="رابط الخدمة (Endpoint)" data-en="Endpoint">رابط الخدمة (Endpoint)</label>
-          <input type="url" id="llmEndpoint" dir="ltr" autocomplete="off" spellcheck="false" placeholder="https://…/v1">
+          <input type="url" id="llmEndpoint" aria-label="رابط الخدمة" dir="ltr" autocomplete="off" spellcheck="false" placeholder="https://…/v1">
         </div>
         <div class="ai-set-field">
           <label for="llmKey" data-ar="المفتاح (API Key)" data-en="API key">المفتاح (API Key)</label>
-          <input type="password" id="llmKey" dir="ltr" autocomplete="off" spellcheck="false" placeholder="sk-…">
+          <input type="password" id="llmKey" aria-label="المفتاح" dir="ltr" autocomplete="off" spellcheck="false" placeholder="sk-…">
         </div>
         <div class="ai-set-field">
           <label for="llmModel" data-ar="الموديل (Model)" data-en="Model">الموديل (Model)</label>
-          <input type="text" id="llmModel" dir="ltr" autocomplete="off" spellcheck="false" placeholder="model-name">
+          <input type="text" id="llmModel" aria-label="الموديل" dir="ltr" autocomplete="off" spellcheck="false" placeholder="model-name">
         </div>
       </div>
       <div class="ai-set-actions">
@@ -2275,7 +2410,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       <p class="mic-status" id="micStatus" role="status" aria-live="polite"></p>
       <div class="chat-input-bar">
         <div class="chat-input-wrap">
-          <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا…">
+          <input type="text" id="chatInput" aria-label="اكتب سؤالك هنا" placeholder="اكتب سؤالك هنا…">
           <button type="button" class="mic-btn" id="micBtn" aria-label="تسجيل صوتي">
             <span class="mic-emoji" aria-hidden="true">🎤</span>
           </button>
@@ -2289,6 +2424,76 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
   </section>
 
   <div class="toast" id="toast" role="status"></div>
+</div>
+
+<!-- سجل الدخول: التطبيق بيفتح على الشاشة دي، وكل مفتش
+     يدخل ببريده وكلمة سره، أو يعمل حساب جديد باسمه وبريده
+     وكلمة سره ودوره. بعد الدخول اسمه بيظهر فوق، وبيتكتب
+     على كل فحص يسجّله. -->
+<div class="auth-overlay show" id="authOverlay" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-label="Smart QC logo"><rect width="100" height="100" rx="22" fill="#0b4fd6"/><path d="M50 10 79 27v31L50 74 21 58V27z" fill="#fff"/><path d="m35 43 10 10 21-23" fill="none" stroke="#0b4fd6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><text x="50" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#fff">QC</text></svg>
+      <div>
+        <div class="ab-name">Smart QC</div>
+        <div class="ab-sub" data-ar="نظام ضبط الجودة" data-en="Quality Control System">نظام ضبط الجودة</div>
+      </div>
+      <button type="button" class="auth-lang" id="authLangBtn">English</button>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist" aria-label="تسجيل الدخول أو إنشاء حساب">
+        <button type="button" class="auth-tab sel" id="authTabLogin" role="tab" aria-selected="true">
+          <svg class="ic"><use href="#i-login"/></svg>
+          <span data-ar="تسجيل الدخول" data-en="Log in">تسجيل الدخول</span>
+        </button>
+        <button type="button" class="auth-tab" id="authTabRegister" role="tab" aria-selected="false">
+          <svg class="ic"><use href="#i-users"/></svg>
+          <span data-ar="حساب جديد" data-en="New account">حساب جديد</span>
+        </button>
+      </div>
+      <form id="authForm" novalidate>
+        <div class="auth-error" id="authError" role="alert"></div>
+        <div class="auth-field" id="authNameField" hidden>
+          <label for="authName"><svg class="ic"><use href="#i-user"/></svg><span data-ar="الاسم" data-en="Name">الاسم</span></label>
+          <div class="auth-input-wrap">
+            <input type="text" id="authName" autocomplete="name" placeholder="اكتب اسمك">
+          </div>
+        </div>
+        <div class="auth-field" id="authRoleField" hidden>
+          <label><svg class="ic"><use href="#i-shield-alert"/></svg><span data-ar="الدور" data-en="Role">الدور</span></label>
+          <div class="auth-roles" id="authRoles">
+            <button type="button" class="auth-role sel" data-auth-role="مفتش الجودة"><svg class="ic"><use href="#i-clipboard"/></svg><span data-ar="مفتش الجودة" data-en="Quality Inspector">مفتش الجودة</span></button>
+            <button type="button" class="auth-role" data-auth-role="مشرف الجودة"><svg class="ic"><use href="#i-users"/></svg><span data-ar="مشرف الجودة" data-en="Quality Supervisor">مشرف الجودة</span></button>
+            <button type="button" class="auth-role" data-auth-role="مدير الجودة"><svg class="ic"><use href="#i-target"/></svg><span data-ar="مدير الجودة" data-en="Quality Manager">مدير الجودة</span></button>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="authEmail"><svg class="ic"><use href="#i-mail"/></svg><span data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span></label>
+          <div class="auth-input-wrap">
+            <input type="email" id="authEmail" autocomplete="email" dir="ltr" placeholder="name@example.com">
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="authPassword"><svg class="ic"><use href="#i-key"/></svg><span data-ar="كلمة السر" data-en="Password">كلمة السر</span></label>
+          <div class="auth-input-wrap">
+            <input type="password" id="authPassword" autocomplete="current-password" dir="ltr" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="authPassToggle">إظهار</button>
+          </div>
+        </div>
+        <div class="auth-field" id="authConfirmField" hidden>
+          <label for="authConfirm"><svg class="ic"><use href="#i-check-circle"/></svg><span data-ar="تأكيد كلمة السر" data-en="Confirm password">تأكيد كلمة السر</span></label>
+          <div class="auth-input-wrap">
+            <input type="password" id="authConfirm" autocomplete="new-password" dir="ltr" placeholder="••••••••">
+          </div>
+        </div>
+        <button type="submit" class="save-btn auth-submit" id="authSubmit">
+          <svg class="ic"><use href="#i-login"/></svg>
+          <span id="authSubmitLabel" data-ar="دخول" data-en="Log in">دخول</span>
+        </button>
+      </form>
+      <p class="auth-note" data-ar="كل مفتش له بريده وكلمة سره، واسمه بيظهر على الفحوصات اللي يسجلها. الحسابات محفوظة على الجهاز ده حالياً." data-en="Each inspector has their own email and password, and their name appears on the inspections they record. Accounts are saved on this device for now.">كل مفتش له بريده وكلمة سره، واسمه بيظهر على الفحوصات اللي يسجلها. الحسابات محفوظة على الجهاز ده حالياً.</p>
+    </div>
+  </div>
 </div>
 
 <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
@@ -2775,6 +2980,22 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
   }
 
+  /* Whole, non-negative counts (inspected / accepted / affected).
+     A typed minus or a decimal can never reach a saved record. */
+  function countOf(v){
+    var n = Math.floor(parseFloat(String(v == null ? "" : v).replace(",", ".")));
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  /* Quantities that may be a weight: decimals kept, never negative. */
+  function qtyOf(v){
+    var n = parseFloat(String(v == null ? "" : v).replace(",", "."));
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function sameEntry(a, b){
+    try{ return JSON.stringify(a) === JSON.stringify(b); }
+    catch(e){ return false; }
+  }
+
   /* The NCR form is closed by default: entering the NCR page does
      not show it sitting open empty. It opens only when Karim taps
      «فتح نموذج NCR جديد», the N in the inspection, or a saved NCR
@@ -2867,9 +3088,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
   var activeForm = 0;
 
   function rejectedOf(prod){
-    var ins = parseInt(prod.inspected,10) || 0;
-    var acc = parseInt(prod.accepted,10) || 0;
-    return Math.max(0, ins - acc);
+    return Math.max(0, countOf(prod.inspected) - countOf(prod.accepted));
   }
   function syncSingleDefect(prod){
     if(prod.defects.length === 1 && !prod.defects[0].affectedTouched){
@@ -2909,6 +3128,60 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     reader.readAsDataURL(file);
   }
 
+  /* Barcode / QR: open the camera and read the code with the
+     device's own BarcodeDetector where it exists (Chrome on
+     Android). Where it does not, the code box stays open for
+     typing / a handheld scanner, and Karim is told so plainly. */
+  function scanBarcode(prod){
+    if(!window.BarcodeDetector || !navigator.mediaDevices
+        || !navigator.mediaDevices.getUserMedia){
+      toast(t("اكتب الكود أو امسحه بجهاز قراءة في الخانة المفتوحة، وبعدين دوس تطبيق الكود",
+              "Type the code, or scan it with a reader into the open box, then tap Apply code"));
+      return;
+    }
+    var detector;
+    try{
+      detector = new BarcodeDetector({formats:[
+        "qr_code","ean_13","ean_8","code_128","code_39","upc_a","upc_e","itf"]});
+    }catch(e){
+      toast(t("اكتب الكود في الخانة المفتوحة وبعدين دوس تطبيق الكود",
+              "Type the code in the open box, then tap Apply code"));
+      return;
+    }
+    openModal(t("قراءة باركود أو QR","Scan barcode or QR"), "#i-barcode",
+      '<video class="scanner-video" id="scannerVideo" autoplay playsinline muted></video>'
+      + '<p class="scanner-note">' + esc(t(
+          "وجّه الكاميرا على الباركود أو QR وهيتقرأ لوحده. اقفل الشاشة دي لو عايز تكتب الكود بنفسك.",
+          "Point the camera at the barcode or QR and it reads by itself. Close this sheet to type the code yourself."))
+      + '</p>');
+    navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:"environment"}}, audio:false
+    }).then(function(stream){
+      var video = document.getElementById("scannerVideo");
+      if(!video){ stream.getTracks().forEach(function(tr){ tr.stop(); }); return; }
+      scannerStream = stream;
+      video.srcObject = stream;
+      scannerTimer = setInterval(function(){
+        if(video.readyState < 2) return;
+        detector.detect(video).then(function(codes){
+          if(!codes || !codes.length || !codes[0].rawValue) return;
+          var code = String(codes[0].rawValue).trim();
+          stopScanner();
+          closeModal();
+          prod.code = code;
+          prod.name = code;
+          prod.showCode = false;
+          renderInspect();
+          toast(t("تم قراءة الكود ✓ ","Code read ✓ ") + code);
+        }).catch(function(){});
+      }, 350);
+    }).catch(function(){
+      closeModal();
+      toast(t("مش قادر أفتح الكاميرا — اسمح باستخدامها، أو اكتب الكود بنفسك في الخانة المفتوحة",
+              "Could not open the camera — allow camera access, or type the code yourself in the open box"));
+    });
+  }
+
   function renderInspect(){
     var wrap = document.getElementById("inspectWrap");
     var f = forms[activeForm];
@@ -2922,6 +3195,9 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       + '</div>'
       + '<div class="form-meta"><svg class="ic"><use href="#i-calendar"/></svg>'
       + '<span>'+esc(t("التاريخ","Date"))+': '+esc(f.date)+'</span>'
+      + (currentUser
+        ? '<span>· '+esc(t("المفتش","Inspector"))+': '+esc(term(currentUser.name))+'</span>'
+        : '')
       + '<span>· '+esc(t("يُحفظ تلقائياً أثناء الكتابة","Auto-saved while typing"))+'</span>'
       + (forms.length > 1 ? '<button type="button" class="small-btn plain" id="delFormBtn"><svg class="ic"><use href="#i-trash"/></svg>'+esc(t("حذف النموذج","Delete form"))+'</button>' : '')
       + '</div>'
@@ -2950,7 +3226,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
 
     html += f.products.map(function(prod, pi){
       var rej = rejectedOf(prod);
-      var ins = parseInt(prod.inspected,10) || 0;
+      var ins = countOf(prod.inspected);
       var high = ins > 0 && (rej / ins) > 0.05;
       var defectsHtml = prod.defects.map(function(d, di){
         var chips = CLASSIFICATIONS.map(function(c){
@@ -2965,14 +3241,14 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
           + '<button type="button" class="icon-btn btn-add" data-add-defect="'+pi+'" aria-label="'+esc(t("إضافة عيب آخر لنفس المنتج","Add another defect"))+'"><svg class="ic"><use href="#i-plus"/></svg></button>'
           + '<button type="button" class="icon-btn btn-del" data-del-defect="'+pi+':'+di+'" aria-label="'+esc(t("حذف العيب","Delete defect"))+'"><svg class="ic"><use href="#i-trash"/></svg></button>'
           + '</div>'
-          + '<input type="text" class="defect-name" data-defect-name="'+pi+':'+di+'" value="'+esc(term(d.name))+'">'
+          + '<input type="text" class="defect-name" data-defect-name="'+pi+':'+di+'" value="'+esc(term(d.name))+'" aria-label="'+esc(t("نوع العيب","Defect type"))+'">'
           + '<div class="affected-row"><label><svg class="ic"><use href="#i-layers"/></svg>'+esc(t("عدد القطع المتأثرة","Affected pieces"))+'</label>'
-          + '<input type="number" min="0" inputmode="numeric" data-affected="'+pi+':'+di+'" value="'+esc(d.affected)+'"></div>'
+          + '<input type="number" min="0" inputmode="numeric" data-affected="'+pi+':'+di+'" value="'+esc(d.affected)+'" aria-label="'+esc(t("عدد القطع المتأثرة","Affected pieces"))+'"></div>'
           + '<div class="class-label"><svg class="ic"><use href="#i-tag"/></svg>'+esc(t("تصنيف","Classification"))+'</div>'
           + '<div class="chips">'+chips+'</div>'
           + '<div class="treatment'+(d.cls==="treatable"?" show":"")+'">'
           + '<label><svg class="ic"><use href="#i-wrench"/></svg>'+esc(t("طريقة المعالجة المقترحة","Proposed treatment"))+'</label>'
-          + '<textarea data-treatment="'+pi+':'+di+'">'+esc(term(d.treatment))+'</textarea></div>'
+          + '<textarea data-treatment="'+pi+':'+di+'" aria-label="'+esc(t("طريقة المعالجة المقترحة","Proposed treatment"))+'">'+esc(term(d.treatment))+'</textarea></div>'
           + '<div class="photo-row">'
           + '<label class="small-btn photo-pick"><svg class="ic"><use href="#i-camera"/></svg>'
           + '<span>'+esc(d.photo ? t("تغيير صورة العيب","Change defect photo") : t("صورة العيب","Defect photo"))+'</span>'
@@ -3042,9 +3318,20 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     });
     var delForm = document.getElementById("delFormBtn");
     if(delForm) delForm.addEventListener("click", function(){
-      forms.splice(activeForm,1);
-      if(activeForm >= forms.length) activeForm = forms.length - 1;
-      renderInspect(); renderRecords();
+      function doDelete(){
+        forms.splice(activeForm,1);
+        if(activeForm >= forms.length) activeForm = forms.length - 1;
+        renderInspect(); renderRecords();
+      }
+      var hasContent = f.dept.trim() || f.shift || f.products.some(function(pr){
+        return pr.name.trim() || pr.inspected || pr.accepted
+          || pr.defects.some(function(d){ return d.name.trim() || d.photo; });
+      });
+      if(hasContent)
+        confirmAction(t("النموذج ده فيه بيانات مكتوبة، حذفه هيمسحها. تحذفه؟",
+                        "This form has typed data; deleting it erases that data. Delete it?"),
+          t("احذف النموذج","Delete form"), doDelete);
+      else doDelete();
     });
     document.getElementById("deptInput").addEventListener("input", function(){
       f.dept = this.value;
@@ -3068,7 +3355,18 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       f.products.push(blankProduct()); renderInspect();
     });
     wrap.querySelectorAll("[data-del-product]").forEach(function(b){
-      b.addEventListener("click", function(){ f.products.splice(+b.getAttribute("data-del-product"),1); renderInspect(); });
+      b.addEventListener("click", function(){
+        var pi = +b.getAttribute("data-del-product");
+        var prod = f.products[pi];
+        function doDelete(){ f.products.splice(pi,1); renderInspect(); }
+        var hasContent = prod.name.trim() || prod.inspected || prod.accepted
+          || prod.defects.some(function(d){ return d.name.trim() || d.photo; });
+        if(hasContent)
+          confirmAction(t("المنتج ده فيه بيانات وعيوب مكتوبة، حذفه هيمسحها. تحذفه؟",
+                          "This product has typed data and defects; deleting it erases them. Delete it?"),
+            t("احذف المنتج","Delete product"), doDelete);
+        else doDelete();
+      });
     });
     wrap.querySelectorAll("[data-product-name]").forEach(function(inp){
       inp.addEventListener("input", function(){ f.products[+inp.getAttribute("data-product-name")].name = inp.value; });
@@ -3077,11 +3375,11 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       b.addEventListener("click", function(){
         var pi = +b.getAttribute("data-barcode-btn");
         var prod = f.products[pi];
-        prod.showCode = !prod.showCode; renderInspect();
-        if(prod.showCode){
-          var inp = wrap.querySelector('[data-barcode-input="'+pi+'"]');
-          if(inp) inp.focus();
-        }
+        if(prod.showCode){ prod.showCode = false; renderInspect(); return; }
+        prod.showCode = true; renderInspect();
+        var inp = wrap.querySelector('[data-barcode-input="'+pi+'"]');
+        if(inp) inp.focus();
+        scanBarcode(prod);
       });
     });
     wrap.querySelectorAll("[data-barcode-input]").forEach(function(inp){
@@ -3097,10 +3395,20 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     });
     function qtyChanged(pi){
       var prod = f.products[pi];
-      var ins = parseInt(prod.inspected,10) || 0;
-      var acc = parseInt(prod.accepted,10) || 0;
-      if(acc > ins){ acc = ins; prod.accepted = acc;
-        var ai = wrap.querySelector('[data-accepted="'+pi+'"]'); if(ai) ai.value = acc; }
+      var ins = countOf(prod.inspected);
+      var acc = countOf(prod.accepted);
+      if(String(prod.inspected).trim() && prod.inspected !== String(ins)){
+        prod.inspected = ins || "";
+        var ii = wrap.querySelector('[data-inspected="'+pi+'"]');
+        if(ii) ii.value = prod.inspected;
+      }
+      if(acc > ins){ acc = ins; prod.accepted = acc || "";
+        var ai = wrap.querySelector('[data-accepted="'+pi+'"]'); if(ai) ai.value = prod.accepted; }
+      else if(String(prod.accepted).trim() && prod.accepted !== String(acc)){
+        prod.accepted = acc || "";
+        var ai2 = wrap.querySelector('[data-accepted="'+pi+'"]');
+        if(ai2) ai2.value = prod.accepted;
+      }
       syncSingleDefect(prod);
       var rej = rejectedOf(prod);
       var num = wrap.querySelector('[data-rejected-num="'+pi+'"]');
@@ -3126,21 +3434,31 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     });
     wrap.querySelectorAll("[data-add-defect]").forEach(function(b){
       b.addEventListener("click", function(){
-        var prod = f.products[+b.getAttribute("data-add-defect")];
+        var pi = +b.getAttribute("data-add-defect");
+        var prod = f.products[pi];
         prod.defects.push(blankDefect());
         renderInspect();
-        var inputs = wrap.querySelectorAll(".defect-name");
-        if(inputs.length) inputs[inputs.length-1].focus();
+        var inp = wrap.querySelector(
+          '[data-defect-name="' + pi + ':' + (prod.defects.length - 1) + '"]');
+        if(inp) inp.focus();
       });
     });
     wrap.querySelectorAll("[data-del-defect]").forEach(function(b){
       b.addEventListener("click", function(){
         var a = pd(b.getAttribute("data-del-defect"));
         var prod = f.products[a[0]];
-        if(prod.defects.length === 1) prod.defects = [blankDefect()];
-        else prod.defects.splice(a[1],1);
-        syncSingleDefect(prod);
-        renderInspect();
+        var defect = prod.defects[a[1]];
+        function doDelete(){
+          if(prod.defects.length === 1) prod.defects = [blankDefect()];
+          else prod.defects.splice(a[1],1);
+          syncSingleDefect(prod);
+          renderInspect();
+        }
+        if(defect && (defect.name.trim() || defect.photo || defect.treatment.trim()))
+          confirmAction(t("العيب ده مكتوب وله بيانات، حذفه هيمسحه. تحذفه؟",
+                          "This defect is written with its data; deleting it erases it. Delete it?"),
+            t("احذف العيب","Delete defect"), doDelete);
+        else doDelete();
       });
     });
     wrap.querySelectorAll("[data-cls]").forEach(function(b){
@@ -3159,7 +3477,10 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       inp.addEventListener("input", function(){
         var a = pd(inp.getAttribute("data-affected"));
         var d = f.products[a[0]].defects[a[1]];
-        d.affected = inp.value; d.affectedTouched = true;
+        d.affected = inp.value === "" ? "" : countOf(inp.value);
+        if(inp.value !== "" && String(d.affected) !== inp.value)
+          inp.value = d.affected || "";
+        d.affectedTouched = true;
       });
     });
     wrap.querySelectorAll("[data-treatment]").forEach(function(inp){
@@ -3177,9 +3498,11 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       inp.addEventListener("change", function(){
         if(inp.files && inp.files[0]){
           var a = pd(inp.getAttribute("data-photo"));
+          var defectRef = f.products[a[0]].defects[a[1]];
           readPhotoFile(inp.files[0], function(dataUrl){
-            f.products[a[0]].defects[a[1]].photo = dataUrl;
+            defectRef.photo = dataUrl;
             renderInspect();
+            persistSoon();
             toast(t("اتضافت صورة العيب ✓ دوس على الصورة عشان تكبرها، وحرف N اللي فوق قصاد كلمة منتج على الشمال هيوديها مع المنتج لصفحة NCR",
                     "Defect photo added ✓ tap the photo to enlarge it; the N at the top, opposite the Product title, carries it with the product to the NCR page"));
           });
@@ -3279,6 +3602,10 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       detail += '<div><b>'+esc(t("القسم","Department"))+':</b> '+esc(term(r.dept))
              + ' &nbsp; <b>'+esc(t("الوردية","Shift"))+':</b> '+esc(term(r.shift))
              + ' &nbsp; <b>'+esc(t("التاريخ","Date"))+':</b> '+esc(r.date)+'</div>'
+             + (r.inspector
+               ? '<div><b>'+esc(t("المفتش","Inspector"))+':</b> '+esc(term(r.inspector))
+                 + (r.inspectorRole ? ' ('+esc(term(r.inspectorRole))+')' : '')+'</div>'
+               : '')
              + '<div style="margin-top:9px"><button type="button" class="small-btn" data-edit-rec="'+x.i+'"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-pencil"/></svg> '
              + esc(t("تعديل","Edit"))+'</button></div>';
       return '<div class="rec-item">'
@@ -3342,15 +3669,26 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     }
     var firstIndex = -1;
     named.forEach(function(prod, idx){
-      var inspected = parseInt(prod.inspected,10) || 0;
-      var accepted  = Math.min(inspected, parseInt(prod.accepted,10) || 0);
+      var inspected = countOf(prod.inspected);
+      var accepted  = Math.min(inspected, countOf(prod.accepted));
       var rejected  = Math.max(0, inspected - accepted);
+      var original = (idx === 0 && f.editing >= 0) ? records[f.editing] : null;
       var rec = {
         product:prod.name.trim(), dept:dept, shift:f.shift,
         date:f.date || todaySlash(),
+        /* اسم المفتش اللي سجّل الفحص (اللي مسجل دخوله)،
+           وتعديل فحص قديم بيخلي اسم صاحبه الأصلي زي ما هو */
+        inspector:(original && original.inspector) ? original.inspector
+          : (currentUser ? currentUser.name : ""),
+        inspectorEmail:(original && original.inspectorEmail) ? original.inspectorEmail
+          : (currentUser ? currentUser.email : ""),
+        inspectorRole:(original && original.inspectorRole) ? original.inspectorRole
+          : (currentUser ? currentUser.role : ""),
         status: rejected > 0 ? "rejected" : "accepted",
         inspected:inspected, accepted:accepted, rejected:rejected,
-        defects:JSON.parse(JSON.stringify(prod.defects.filter(function(d){ return d.name.trim(); })))
+        defects:JSON.parse(JSON.stringify(
+          prod.defects.filter(function(d){ return d.name.trim(); })
+            .map(function(d){ d.affected = countOf(d.affected); return d; })))
       };
       if(idx === 0 && f.editing >= 0 && records[f.editing]){
         records[f.editing] = rec;
@@ -3507,8 +3845,6 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       || (pendingNcrLink ? (pendingNcrLink.dept || "") : "");
   }
   function ncrFormDefect(){
-    if(pendingNcrLink && pendingNcrLink.fromInspection
-        && pendingNcrLink.defect) return pendingNcrLink.defect;
     return document.getElementById("ncrDesc").value.trim()
       || (pendingNcrLink ? (pendingNcrLink.defect || "") : "");
   }
@@ -3538,12 +3874,61 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
      their own email). Writing the creator role/name fills «من؟»
      with it, so opening NCR from the inspection already shows
      who recorded it; «من؟» stays editable by hand. */
+  var lastSyncedWho = "";
   function syncNcrWhoFromCreator(){
     var who = ncrCreatorDisplay(ncrCreatorParts());
-    if(who) document.getElementById("ncrWho").value = who;
+    var whoEl = document.getElementById("ncrWho");
+    /* Fill «من؟» from the creator, but never overwrite a name
+       Karim wrote there by hand. */
+    if(who && (!whoEl.value.trim() || whoEl.value === lastSyncedWho)){
+      whoEl.value = who;
+      lastSyncedWho = who;
+    }
   }
   document.getElementById("ncrCreatorName").addEventListener("input",
     syncNcrWhoFromCreator);
+
+  /* A brand-new case the user asked for on purpose: saving it
+     creates a new record, it never silently updates an older
+     case that happens to share department and defect. */
+  var ncrExplicitNew = false;
+  function clearNcrFormFields(keepCreator){
+    ["ncrWhere","ncrQty","ncrDesc","ncrWhen","ncrWho",
+     "ncrContain","ncrRoot","ncrCorrective","ncrPreventive",
+     "ncrDeptHead","ncrDeptSupervisor","ncrDate"].forEach(function(id){
+      document.getElementById(id).value = "";
+    });
+    if(!keepCreator){
+      document.getElementById("ncrCreator").value = "";
+      document.getElementById("ncrCreatorName").value = "";
+    }
+    document.getElementById("ncrUnit").value = "عدد";
+    lastSyncedWho = "";
+    WHYS = ["","","","",""];
+    renderWhys();
+  }
+  /* Load a saved case's own fields back into the form, so
+     re-opening it from the inspection and saving again can
+     never wipe its containment / whys / actions. */
+  function loadNcrEntryIntoForm(e){
+    var cd = e.caseDesc || {}, form = e.form || {};
+    function set(id, val){
+      document.getElementById(id).value = val == null ? "" : term(val);
+    }
+    set("ncrContain", form.contain || "");
+    set("ncrRoot", form.root || "");
+    set("ncrPreventive", form.preventive || "");
+    set("ncrDeptHead", form.deptHead || "");
+    set("ncrDeptSupervisor", form.deptSupervisor || "");
+    document.getElementById("ncrDate").value = form.closureDate || "";
+    if(cd.who) set("ncrWho", cd.who);
+    WHYS = (form.whys && form.whys.length ? form.whys : ["","","","",""]).slice(0,5);
+    while(WHYS.length < 5) WHYS.push("");
+    renderWhys();
+    if(e.creatorRole) document.getElementById("ncrCreator").value = e.creatorRole;
+    if(e.creatorName)
+      document.getElementById("ncrCreatorName").value = term(e.creatorName);
+  }
 
   /* The blue "فتح نموذج NCR جديد" button: the form is closed
      until Karim taps it, then it opens a brand-new case — the
@@ -3551,28 +3936,29 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
      inspection product or a previous case), and on save it takes
      the next sequential NCR code with its date. */
   function openNewNcrCase(){
+    if(ncrFormOpen && ncrFormHasContent() && !openedNcrEntry){
+      confirmAction(t("النموذج المفتوح فيه بيانات لسه ما اتحفظتش، وفتح حالة جديدة هيمسحها. تفتح حالة جديدة؟",
+                      "The open form has unsaved data; opening a new case erases it. Open a new case?"),
+        t("افتح حالة جديدة","Open a new case"),
+        function(){ doOpenNewNcrCase(); });
+      return;
+    }
+    doOpenNewNcrCase();
+  }
+  function doOpenNewNcrCase(){
     pendingReturnForNcr = null;
     pendingNcrLink = null;
     openedNcrEntry = null;
+    ncrExplicitNew = true;
     pendingNcrPhotos = [];
-    ["ncrWhere","ncrQty","ncrDesc",
-     "ncrWhen","ncrWho",
-     "ncrContain","ncrRoot","ncrCorrective","ncrPreventive","ncrCreator",
-     "ncrCreatorName",
-     "ncrDeptHead","ncrDeptSupervisor","ncrDate"].forEach(function(id){
-      document.getElementById(id).value = "";
-    });
-    document.getElementById("ncrUnit").value = "عدد";
-    WHYS = ["","","","",""];
-    renderWhys();
+    clearNcrFormFields(false);
     renderNcrPhotos();
-    document.getElementById("ncrNewNote").hidden = false;
     showPage("ncr", true);
     /* وصف الحالة is the first thing under the blue button: put
        the cursor in «ماذا؟» so Karim writes straight away. */
     document.getElementById("ncrDesc").focus({preventScroll:true});
-    toast(t("اتفتحت حالة عدم مطابقة جديدة ✓ اكتب البيانات واختار منشئ الحالة من التلاتة واكتب اسمه جنبها واحفظ",
-            "A new nonconformance case is open ✓ fill it in, choose the case creator from the three roles, write their name beside it, and save"));
+    toast(t("اتفتحت حالة عدم مطابقة جديدة ✓",
+            "A new nonconformance case is open ✓"));
   }
   document.getElementById("ncrNewCaseBtn").addEventListener("click", openNewNcrCase);
   document.getElementById("ncrCloseFormBtn").addEventListener("click", function(){
@@ -3588,6 +3974,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
           photo: dataUrl
         });
         renderNcrPhotos();
+        persistSoon();
         toast(t("اتضافت الصورة في نموذج NCR ✓","Photo added to the NCR form ✓"));
       });
     }
@@ -3724,6 +4111,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
   function openSavedNcrRecord(e){
     if(!e) return;
     openedNcrEntry = e;
+    ncrExplicitNew = false;
     var cd = e.caseDesc || {};
     var form = e.form || {};
     function set(id, val){
@@ -3768,7 +4156,6 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       defectDetails:(e.defects || []).slice(),
       key:e.linkKey || problemKey(e.dept || "", e.product || "", e.defect || ""),
       number:e.number || "", date:e.date || ""};
-    document.getElementById("ncrNewNote").hidden = true;
     updateFishHead();
     showPage("ncr", true);
     window.scrollTo(0, 0);
@@ -3797,6 +4184,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     }
     openedNcrEntry = null;
     pendingReturnForNcr = null;
+    ncrExplicitNew = false;
     var defectNames = named.map(function(d){ return d.name.trim(); });
     var combined = defectNames.join(" + ");
     var existing = null;
@@ -3808,19 +4196,31 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     });
     var details = named.map(function(d){
       return {name:d.name.trim(),
-        affected:parseInt(d.affected,10) || 0,
+        affected:countOf(d.affected),
         cls:d.cls, treatment:d.treatment.trim(), photo:d.photo || ""};
     });
     pendingNcrLink = {fromInspection:true,
-      dept:dept, product:product, defect:combined,
+      dept:dept, product:product, code:prod.code.trim(),
+      inspected:countOf(prod.inspected),
+      accepted:countOf(prod.accepted), rejected:rejectedOf(prod),
+      defect:combined,
       shift:f.shift || "", inspectDate:f.date || todaySlash(),
       defects:defectNames, defectDetails:details,
       key:problemKey(term(dept), term(product),
                      defectNames.map(term).join(" + ")),
       number:(existing && existing.number) ? existing.number : nextNcrNumber(),
       date:(existing && existing.date) ? existing.date : todaySlash()};
+    /* Start from a clean form (the creator stays), then bring
+       back the linked case's own fields if one already exists —
+       nothing from a previous, unrelated case leaks into this
+       one, and saving never wipes the saved case. */
+    clearNcrFormFields(true);
+    if(existing) loadNcrEntryIntoForm(existing);
     pendingNcrPhotos = details.filter(function(d){ return d.photo; })
       .map(function(d){ return {defect:d.name, photo:d.photo}; });
+    if(existing && existing.photos && existing.photos.length
+        && !pendingNcrPhotos.length)
+      pendingNcrPhotos = existing.photos.slice();
     renderNcrPhotos();
     var qty = details.reduce(function(sum, d){ return sum + d.affected; }, 0);
     if(qty <= 0) qty = rejectedOf(prod);
@@ -3852,10 +4252,9 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
           ? term(d.name) + ": " + term(d.treatment)
           : term(d.treatment);
       });
-    if(treatments.length)
+    if(treatments.length && !document.getElementById("ncrCorrective").value.trim())
       document.getElementById("ncrCorrective").value = treatments.join("\n");
     updateFishHead();
-    document.getElementById("ncrNewNote").hidden = true;
     showPage("ncr", true);
     toast(existing
       ? t("في NCR مرتبط بنفس المنتج وعيوبه برقم ",
@@ -3872,7 +4271,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
   document.getElementById("saveNcrBtn").addEventListener("click", function(){
     function v(id){ return document.getElementById(id).value.trim(); }
     var dept = ncrFormDept(), defect = ncrFormDefect();
-    var qty = parseInt(v("ncrQty"),10) || 0;
+    var qty = qtyOf(v("ncrQty"));
     if(!dept || !defect || qty <= 0){
       toast(t("اكتب وصف الحالة أولاً: «ماذا؟» و«أين؟» (القسم) و«كم؟» (الكمية غير المطابقة) عشان يتحسب في تحليل NCR",
               "Write the case description first: “What?”, “Where?” (the department) and “How many?” (the nonconforming quantity) so it counts in NCR analysis"));
@@ -3910,7 +4309,9 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     var existingEntry = (openedNcrEntry
         && ncrEntries.indexOf(openedNcrEntry) !== -1)
       ? openedNcrEntry
-      : latestLinkedNcr(linkedNcrs(dept, product, defect));
+      : (ncrExplicitNew && !pendingReturnForNcr)
+        ? null
+        : latestLinkedNcr(linkedNcrs(dept, product, defect));
     var fromInspection = !!(pendingNcrLink && pendingNcrLink.fromInspection);
     /* Every defect of the product, with its affected pieces,
        classification and treatment, stays on the saved NCR —
@@ -3972,6 +4373,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       });
     }
     openedNcrEntry = ncrEntries[0];
+    ncrExplicitNew = false;
     /* Created from a return request: the NCR code and date land
        back on that return, so the return stays linked to it. */
     var linkedReturn = null;
@@ -3988,7 +4390,6 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       dept:dept, product:product, defect:defect,
       defects:defectNames, defectDetails:defectDetails,
       key:key, number:number, date:ncrDate};
-    document.getElementById("ncrNewNote").hidden = true;
     renderAnalysis();
     renderReports();
     renderInspect();
@@ -4319,6 +4720,14 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
         if(token) token.cancel();
         reject(err || new Error("All AI services failed"));
       }
+      var hedgeTimer = null;
+      function armHedge(){
+        if(hedgeTimer) clearTimeout(hedgeTimer);
+        if(settled || started >= attempts.length) return;
+        var d = delays[started] != null ? delays[started] : AI_HEDGE_MS;
+        hedgeTimer = setTimeout(startNext, d);
+        timers.push(hedgeTimer);
+      }
       function startNext(){
         if(settled || started >= attempts.length) return;
         var i = started++;
@@ -4331,10 +4740,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
           if(started < attempts.length) startNext();
           else if(failed >= attempts.length) lose(err);
         });
-        if(started < attempts.length){
-          var d = delays[started] != null ? delays[started] : AI_HEDGE_MS;
-          timers.push(setTimeout(startNext, d));
-        }
+        armHedge();
       }
       if(!attempts.length){ lose(new Error("No AI service")); return; }
       if(overallMs) timers.push(setTimeout(function(){
@@ -4396,7 +4802,13 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
         if(!res.ok) throw replyError(res, data, txt);
         var content = data && data.choices && data.choices[0] &&
           data.choices[0].message && data.choices[0].message.content;
-        if(!content) throw new Error(t("الرد رجع فاضي","Empty reply"));
+        if(Array.isArray(content)){
+          content = content.map(function(part){
+            return part && (part.text || part.content) || "";
+          }).join("");
+        }
+        if(!content || !String(content).trim())
+          throw new Error(t("الرد رجع فاضي","Empty reply"));
         return String(content).trim();
       });
     });
@@ -4500,7 +4912,8 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     var lastUser = "";
     turns.forEach(function(m){ if(m.role === "user") lastUser = m.content; });
     function isLimitReply(text){
-      return /free limit|rate|enter\.pollinations\.ai/i.test(String(text || ""));
+      return /free limit|rate limit|too many requests|enter\.pollinations\.ai/i
+        .test(String(text || ""));
     }
     function postOnce(model){
       return fetchWithTimeout("https://text.pollinations.ai/openai", {
@@ -4525,8 +4938,9 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       });
     }
     function getOnce(model){
+      var prompt = FREE_SYSTEM + "\n\nالسؤال: " + lastUser;
       return fetchWithTimeout(
-        "https://text.pollinations.ai/" + encodeURIComponent(lastUser) +
+        "https://text.pollinations.ai/" + encodeURIComponent(prompt) +
         "?model=" + model, {_token: token}, FREE_AI_TIMEOUT_MS
       ).then(function(res){
         return res.text().then(function(txt){
@@ -4563,6 +4977,11 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     return (b && typeof b.postMessage === "function") ? b : null;
   }
   function stopSpeaking(){
+    var bridge = nativeBridge();
+    if(bridge){
+      try{ bridge.postMessage(JSON.stringify({type:"stopSpeaking"})); }
+      catch(e){}
+    }
     try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
   }
   function speakReply(text, byVoice){
@@ -4582,7 +5001,9 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     var bridge = nativeBridge();
     if(bridge){
       try{
-        bridge.postMessage(JSON.stringify({type:"speak", text:clean}));
+        bridge.postMessage(JSON.stringify({
+          type:"speak", text:clean,
+          lang:lang === "en" ? "en-US" : "ar-EG"}));
         return;
       }catch(e){ /* fall through to speechSynthesis */ }
     }
@@ -4723,6 +5144,11 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
         "ok");
     });
     document.getElementById("llmClearBtn").addEventListener("click", function(){
+      if(aiProvider === "free"){
+        llmStatus(t("المساعد شغال بالمجاني من غير مفتاح أصلاً — اختار مزود من فوق لو عايز تمسح مفتاحه.",
+                    "The assistant is on the free no-key service — choose a provider above to clear its key."), "err");
+        return;
+      }
       var name = providerName(aiProvider);
       document.getElementById("llmKey").value = "";
       llmSave(llmFromFields());
@@ -4782,7 +5208,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     var en = "The service is busy right now, try again in a few seconds.";
     messages.push({who:"bot", time:nowTime(), ar:ar, en:en, raw:true});
     renderChat();
-    speakReply(lang === "en" ? en : ar, byVoice);
+    if(aiOpen) speakReply(lang === "en" ? en : ar, byVoice);
   }
   function sendChat(){
     var inp = document.getElementById("chatInput");
@@ -4809,7 +5235,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       history.push({role: m.who === "user" ? "user" : "assistant",
                     content: lang === "en" ? m.en : m.ar});
     });
-    history = history.slice(-21);
+    history = [history[0]].concat(history.slice(1).slice(-20));
     var cfg = llmLoad();
     /* The chosen provider first when its key is saved; if it
        fails, every other provider whose key is saved on this
@@ -4827,7 +5253,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       messages = messages.filter(function(m){ return m !== typing; });
       messages.push({who:"bot", time:nowTime(), ar:reply, en:reply, raw:true});
       renderChat();
-      speakReply(reply, byVoice);
+      if(aiOpen) speakReply(reply, byVoice);
     }
     function done(){
       aiBusy = false;
@@ -5063,6 +5489,24 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
      window.__voiceResult(text) with what it heard, or
      window.__voiceError(msg) when it could not listen. */
   var micRec = null, micListening = false, micFinal = "", micBase = "", micFailed = false;
+  var micTimer = null;
+  function clearMicTimer(){
+    if(micTimer){ clearTimeout(micTimer); micTimer = null; }
+  }
+  function armMicTimer(){
+    clearMicTimer();
+    micTimer = setTimeout(function(){
+      if(!micListening) return;
+      micListening = false; micBase = ""; setMicUI(false);
+      var bridge = nativeBridge();
+      if(bridge){
+        try{ bridge.postMessage(JSON.stringify({type:"micStop"})); }catch(e){}
+      }
+      if(micRec){ try{ micRec.stop(); }catch(e){} micRec = null; }
+      toast(t("الميك وقف لوحده عشان ما سمعش كلام — اضغط الميك واتكلم على طول",
+              "The mic stopped by itself because it heard nothing — tap the mic and speak right away"));
+    }, 20000);
+  }
   function setMicUI(on){
     var btn = document.getElementById("micBtn");
     var status = document.getElementById("micStatus");
@@ -5081,6 +5525,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
   /* The native app heard the question: put it in the box and send
      it to the assistant right away (the reply is spoken too). */
   window.__voiceResult = function(text){
+    clearMicTimer();
     micListening = false; micRec = null; setMicUI(false);
     var q = String(text == null ? "" : text).trim();
     if(!q){
@@ -5096,21 +5541,35 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
   };
   /* The native app could not listen: show its message. */
   window.__voiceError = function(msg){
+    clearMicTimer();
     micListening = false; micRec = null; setMicUI(false);
     micBase = "";
     var m = String(msg == null ? "" : msg).trim();
     toast(m || t("حصلت مشكلة في الميك، جرب تاني","Something went wrong with the microphone; please try again"));
   };
   document.getElementById("micBtn").addEventListener("click", function(){
-    if(micListening && micRec){ micRec.stop(); return; }
-    stopSpeaking();
     var bridge = nativeBridge();
+    if(micListening){
+      /* Tap again to stop — in the app this tells the native
+         side to stop listening, in the browser it stops the
+         recognizer. */
+      clearMicTimer();
+      if(micRec){ micRec.stop(); return; }
+      micListening = false; micBase = ""; setMicUI(false);
+      if(bridge){
+        try{ bridge.postMessage(JSON.stringify({type:"micStop"})); }catch(e){}
+      }
+      return;
+    }
+    stopSpeaking();
     if(bridge){
       var inp0 = document.getElementById("chatInput");
       micBase = inp0.value.trim() ? inp0.value.trim() + " " : "";
-      micListening = true; setMicUI(true);
-      try{ bridge.postMessage(JSON.stringify({type:"mic"})); }
+      micListening = true; setMicUI(true); armMicTimer();
+      try{ bridge.postMessage(JSON.stringify({
+        type:"mic", lang:lang === "en" ? "en-US" : "ar-EG"})); }
       catch(e){
+        clearMicTimer();
         micListening = false; micBase = ""; setMicUI(false);
         toast(t("مش قادر أشغل الميك دلوقتي، جرب تاني","Could not start the microphone right now; please try again"));
       }
@@ -5130,7 +5589,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     rec.interimResults = true;
     rec.continuous = false;
     rec.maxAlternatives = 1;
-    rec.onstart = function(){ micListening = true; setMicUI(true); };
+    rec.onstart = function(){ micListening = true; setMicUI(true); armMicTimer(); };
     rec.onresult = function(e){
       var interim = "";
       for(var i = e.resultIndex; i < e.results.length; i++){
@@ -5155,6 +5614,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       }
     };
     rec.onend = function(){
+      clearMicTimer();
       micListening = false; micRec = null; setMicUI(false);
       if(!micFailed && micFinal.trim()){
         inp.value = micBase + micFinal.trim();
@@ -5165,6 +5625,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     };
     try{ rec.start(); }
     catch(err){
+      clearMicTimer();
       micListening = false; micRec = null; setMicUI(false);
       toast(t("مش قادر أشغل الميك دلوقتي، جرب تاني","Could not start the microphone right now; please try again"));
     }
@@ -5201,7 +5662,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
           order.push(key);
         }
         var a = map[key];
-        a.total += parseInt(d.affected,10) || 0;
+        a.total += countOf(d.affected);
         a.count += 1;
         a.depts[r.dept] = true;
         a.classes[d.cls] = true;
@@ -5224,15 +5685,45 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
   }
 
   /* ---------- Modal + notifications ---------- */
+  var scannerStream = null, scannerTimer = null;
+  function stopScanner(){
+    if(scannerTimer){ clearInterval(scannerTimer); scannerTimer = null; }
+    if(scannerStream){
+      scannerStream.getTracks().forEach(function(tr){ try{ tr.stop(); }catch(e){} });
+      scannerStream = null;
+    }
+  }
   function openModal(title, icon, html){
+    stopScanner();
     document.getElementById("modalTitle").textContent = title;
     document.getElementById("modalIcon").setAttribute("href", icon);
     document.getElementById("modalBody").innerHTML = html;
     document.getElementById("modalOverlay").classList.add("show");
   }
   function closeModal(){
+    stopScanner();
     document.getElementById("modalOverlay").classList.remove("show");
   }
+  /* In-page confirmation (alert/confirm do not work in the app):
+     used before anything typed is thrown away. */
+  function confirmAction(message, yesLabel, onYes){
+    openModal(t("متأكد؟","Are you sure?"), "#i-alert",
+      '<div class="empty-note">' + esc(message) + '</div>'
+      + '<div class="confirm-actions">'
+      + '<button type="button" class="confirm-yes" id="confirmYesBtn">' + esc(yesLabel) + '</button>'
+      + '<button type="button" class="confirm-no" id="confirmNoBtn">' + esc(t("لأ، خليه","No, keep it")) + '</button>'
+      + '</div>');
+    document.getElementById("confirmNoBtn").addEventListener("click", closeModal);
+    document.getElementById("confirmYesBtn").addEventListener("click", function(){
+      closeModal();
+      onYes();
+    });
+  }
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"
+        && document.getElementById("modalOverlay").classList.contains("show"))
+      closeModal();
+  });
   document.getElementById("modalClose").addEventListener("click", closeModal);
   document.getElementById("modalOverlay").addEventListener("click", function(e){
     if(e.target === this) closeModal();
@@ -5241,9 +5732,13 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
   var notifications = [];
   function addNotification(ar, en, icon){
     notifications.unshift({icon:icon || "#i-bell", time:nowTime(), ar:ar, en:en});
+    notifications = notifications.slice(0, 50);
+    notificationsRead = false;
     document.getElementById("bellDot").style.display = "block";
   }
+  var notificationsRead = true;
   function openNotifications(){
+    notificationsRead = true;
     document.getElementById("bellDot").style.display = "none";
     var html = notifications.length ? notifications.map(function(n){
       return '<div class="notif-item"><svg class="ic"><use href="' + n.icon + '"/></svg>'
@@ -5311,16 +5806,23 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       hr.innerHTML = '<div class="card empty-note">' + esc(t("لا توجد فحوصات مسجلة بعد","No inspections recorded yet")) + '</div>';
     } else hr.innerHTML = records.slice(0,3).map(function(r,i){
       var st = STATUS[r.status], col = CUBE_COLORS[i % CUBE_COLORS.length];
-      return '<button type="button" class="rec-item" data-home-rec="1">'
+      return '<button type="button" class="rec-item" data-home-rec="' + i + '">'
         + '<span class="rec-cube" style="background:' + col[0] + ';color:' + col[1] + '"><svg class="ic"><use href="#i-box"/></svg></span>'
         + '<span class="rec-body"><span class="rec-name">' + esc(term(r.product)) + '</span>'
-        + '<span class="rec-meta">' + esc(r.date) + ' - ' + esc(term(r.shift)) + ' - ' + esc(term(r.dept)) + '</span></span>'
+        + '<span class="rec-meta">' + esc(r.date) + ' - ' + esc(term(r.shift)) + ' - ' + esc(term(r.dept))
+        + (r.inspector ? ' - ' + esc(term(r.inspector)) : '') + '</span></span>'
         + '<span class="status-chip st-' + r.status + '"><svg class="ic"><use href="' + st.icon + '"/></svg>'
         + esc(lang === "en" ? st.en : st.ar) + '</span>'
         + '<svg class="ic rec-chev"><use href="#i-chev"/></svg></button>';
     }).join("");
     hr.querySelectorAll("[data-home-rec]").forEach(function(b){
-      b.addEventListener("click", function(){ showPage("records"); });
+      b.addEventListener("click", function(){
+        filterDept = "";
+        document.getElementById("recordSearch").value = "";
+        openRecord = +b.getAttribute("data-home-rec");
+        renderRecords();
+        showPage("records");
+      });
     });
   }
 
@@ -5368,13 +5870,10 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
   function analysisBuckets(period, list){
     period = period || analysisPeriod;
     list = list || records;
-    var latest = null;
-    list.forEach(function(r){
-      var d = parseRecDate(r.date);
-      if(d && (!latest || d > latest)) latest = d;
-    });
-    if(!latest) latest = new Date();
-    latest = dayStart(latest);
+    /* Weekly = the last 7 days from today, monthly = the last
+       4 weeks, yearly = this year's 12 months — never anchored
+       to an old recording. */
+    var latest = dayStart(new Date());
     var buckets = [], note = "";
     if(period === "weekly"){
       for(var i = 6; i >= 0; i--){
@@ -5408,6 +5907,9 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
           p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
       var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
       var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      var yMin = Math.min(p1.y, p2.y), yMax = Math.max(p1.y, p2.y);
+      c1y = Math.min(yMax, Math.max(yMin, c1y));
+      c2y = Math.min(yMax, Math.max(yMin, c2y));
       d += " C" + c1x.toFixed(1) + "," + c1y.toFixed(1) + " "
          + c2x.toFixed(1) + "," + c2y.toFixed(1) + " "
          + p2.x.toFixed(1) + "," + p2.y.toFixed(1);
@@ -5626,7 +6128,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
             if(!inBucket(r, b)) return;
             (r.defects || []).forEach(function(df){
               if(translateArEn(df.name).trim().toLowerCase() === a.key)
-                sum += parseInt(df.affected,10) || 0;
+                sum += countOf(df.affected);
             });
           });
           return sum;
@@ -5700,7 +6202,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
           order.push(key);
         }
         groups[key].entries.push({date:e.date,
-          qty:(parseInt(d.affected,10) || 0)
+          qty:countOf(d.affected)
             || (parts.length === 1 ? (e.qty || 0) : 0)});
       });
       depts[ncrKey(e.dept)] = true;
@@ -5826,7 +6328,8 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     selectedRetNcrNumber = e.number || "";
     var productRaw = String(e.product || "").trim();
     var codeMatch = productRaw.match(/[A-Za-z]{2,}[-_ ]?\d[\w-]*/);
-    var serial = codeMatch ? codeMatch[0] : "";
+    var serial = String(e.code || "").trim()
+      || (codeMatch ? codeMatch[0] : "");
     var item = serial
       ? productRaw.replace(serial, "").replace(/[\s\-–—/]+$/, "").trim()
       : productRaw;
@@ -5838,7 +6341,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
           return x.trim();
         }).filter(Boolean);
     var affectedSum = details.reduce(function(sum, d){
-      return sum + (parseInt(d.affected, 10) || 0);
+      return sum + countOf(d.affected);
     }, 0);
     var returnedQty = e.qty != null && e.qty !== "" ? e.qty
       : (affectedSum || "");
@@ -5849,7 +6352,8 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     retSet("retItem", term(item));
     retSet("retSerial", serial);
     retSet("retUnit", e.unit === "وزن" ? "وزن" : "عدد");
-    retSet("retWorkQty", retWorkOrderQty(e, item, defectNames));
+    retSet("retWorkQty", e.inspected
+      ? e.inspected : retWorkOrderQty(e, item, defectNames));
     retSet("retQty", returnedQty);
     retSet("retReason", reason);
     retSet("retTransferStore", "");
@@ -5865,6 +6369,8 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       date:(pendingNcrLink && pendingNcrLink.date)
         || (openedNcrEntry && openedNcrEntry.date) || "",
       dept:ncrFormDept(), product:ncrFormProduct(),
+      code:(pendingNcrLink && pendingNcrLink.code) || "",
+      inspected:(pendingNcrLink && pendingNcrLink.inspected) || "",
       defect:ncrFormDefect(),
       defects:(pendingNcrLink && pendingNcrLink.defectDetails) || [],
       qty:v("ncrQty"),
@@ -5965,7 +6471,9 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       defects:r.reason ? [r.reason] : [], defectDetails:[],
       key:problemKey("", r.item || "", r.reason || ""),
       number:r.no || "", date:""};
+    ncrExplicitNew = false;
     pendingNcrPhotos = [];
+    clearNcrFormFields(true);
     renderNcrPhotos();
     document.getElementById("ncrDesc").value =
       term(r.reason || (t("ارتجاع صنف: ","Returned item: ") + r.item));
@@ -5974,8 +6482,6 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     document.getElementById("ncrWho").value = "";
     document.getElementById("ncrQty").value = r.qty || "";
     document.getElementById("ncrUnit").value = r.unit === "وزن" ? "وزن" : "عدد";
-    document.getElementById("ncrCorrective").value = "";
-    document.getElementById("ncrNewNote").hidden = false;
     updateFishHead();
     showPage("ncr", true);
     document.getElementById("ncrWhere").focus({preventScroll:true});
@@ -5984,11 +6490,18 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
   }
   document.getElementById("saveReturnBtn").addEventListener("click", function(){
     var r = returnFromForm();
-    if(!r.item || !r.qty){
+    if(!r.item || !(qtyOf(r.qty) > 0)){
       toast(t("اكتب اسم الصنف / الموديل والكمية المرتجعة أولاً",
               "Enter the item name / model and returned quantity first"));
       return;
     }
+    if(r.workQty && qtyOf(r.qty) > qtyOf(r.workQty)){
+      toast(t("الكمية المرتجعة أكبر من كمية أمر الشغل — راجع الأرقام",
+              "The returned quantity is larger than the work-order quantity — check the numbers"));
+      return;
+    }
+    r.qty = qtyOf(r.qty);
+    r.workQty = r.workQty ? qtyOf(r.workQty) : "";
     /* Opened from an NCR, the saved return stays linked to that
        NCR internally; written by hand, it reserves the next NCR
        code so the NCR created from it carries the same code. */
@@ -5999,6 +6512,20 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     r.ncrDate = linked ? (linked.date || "") : "";
     if(linked) r.no = linked.number;
     else if(!r.no) r.no = nextNcrNumber();
+    var duplicate = returnsList.some(function(x){
+      return sameEntry(
+        {item:x.item,serial:x.serial,unit:x.unit,workQty:x.workQty,
+         qty:x.qty,reason:x.reason,transferStore:x.transferStore,
+         ncrNumber:x.ncrNumber || ""},
+        {item:r.item,serial:r.serial,unit:r.unit,workQty:r.workQty,
+         qty:r.qty,reason:r.reason,transferStore:r.transferStore,
+         ncrNumber:r.ncrNumber || ""});
+    });
+    if(duplicate){
+      toast(t("طلب الارتجاع ده متسجل قبل كده بنفس البيانات ✓",
+              "This return request is already saved with the same data ✓"));
+      return;
+    }
     returnsList.unshift(r);
     renderReturns();
     toast(linked
@@ -6017,7 +6544,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       rows:returnFieldRows(r)};
   }
   function returnFormReady(){
-    if(retVal("retItem") && retVal("retQty")) return true;
+    if(retVal("retItem") && qtyOf(retVal("retQty")) > 0) return true;
     toast(t("اكتب اسم الصنف / الموديل والكمية المرتجعة الأول",
             "Enter the item name / model and returned quantity first"));
     return false;
@@ -6078,11 +6605,20 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       return;
     }
     var type = document.getElementById("compType").value.trim() || "أخرى";
-    complaintsList.unshift({
+    var entry = {
       customer:customer, product:product, type:type,
       desc:document.getElementById("compDesc").value.trim(),
       priority:selectedPriority || "متوسطة", status:"جديدة",
       date:isoToSlash(document.getElementById("compDate").value) || isoToSlash(todayISO())
+    };
+    if(complaintsList.length && sameEntry(complaintsList[0], entry)){
+      toast(t("الشكوى دي متسجلة قبل كده بنفس البيانات ✓",
+              "This complaint is already saved with the same data ✓"));
+      return;
+    }
+    complaintsList.unshift(entry);
+    ["compCustomer","compProduct","compType","compDesc"].forEach(function(id){
+      document.getElementById(id).value = "";
     });
     renderComplaints();
     addNotification("شكوى عميل جديدة من " + customer + " — " + type,
@@ -6168,13 +6704,17 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       ok:sc.ok, bad:sc.bad, na:sc.na, pct:sc.pct
     });
     auditState = AUDIT_ITEMS.map(function(){ return null; });
+    document.getElementById("auditDept").value = "";
+    document.getElementById("auditAuditor").value = "";
     renderAudit();
     toast(t("تم حفظ التدقيق ✓","Audit saved ✓"));
   });
 
   var calTools = [];
   function calStatus(nextISO){
+    if(!nextISO) return "قريبة الانتهاء";
     var next = new Date(nextISO + "T00:00:00");
+    if(isNaN(next.getTime())) return "قريبة الانتهاء";
     var days = Math.round((dayStart(next) - dayStart(new Date())) / 86400000);
     if(days < 0) return "منتهية";
     if(days <= 30) return "قريبة الانتهاء";
@@ -6201,8 +6741,11 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     }).join("");
     wrap.querySelectorAll("[data-cal-del]").forEach(function(b){
       b.addEventListener("click", function(){
-        calTools.splice(+b.getAttribute("data-cal-del"), 1);
-        renderCal();
+        var i = +b.getAttribute("data-cal-del");
+        confirmAction(t("حذف أداة القياس دي من القائمة؟",
+                        "Delete this measuring tool from the list?"),
+          t("احذف الأداة","Delete tool"),
+          function(){ calTools.splice(i, 1); renderCal(); });
       });
     });
   }
@@ -6214,12 +6757,25 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
               "Enter the tool and next calibration date first"));
       return;
     }
-    calTools.unshift({
-      tool:tool,
-      number:document.getElementById("calNumber").value.trim(),
-      last:document.getElementById("calLast").value,
-      next:next
+    var last = document.getElementById("calLast").value;
+    if(last && next < last){
+      toast(t("تاريخ المعايرة القادمة قبل آخر معايرة — راجع التواريخ",
+              "The next calibration date is before the last one — check the dates"));
+      return;
+    }
+    var number = document.getElementById("calNumber").value.trim();
+    var exists = calTools.some(function(c){
+      return c.tool === tool && c.number === number && c.next === next;
     });
+    if(exists){
+      toast(t("الأداة دي متسجلة قبل كده بنفس البيانات ✓",
+              "This tool is already saved with the same data ✓"));
+      return;
+    }
+    calTools.unshift({tool:tool, number:number, last:last, next:next});
+    document.getElementById("calTool").value = "";
+    document.getElementById("calNumber").value = "";
+    document.getElementById("calNext").value = "";
     renderCal();
     var st = calStatus(next);
     if(st !== "سارية"){
@@ -6231,11 +6787,24 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
 
   /* ---------- Reports: Excel download + print/PDF preview ---------- */
   function csvCell(v){
-    return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    var text = String(v == null ? "" : v);
+    if(/^[=+\-@\t\r]/.test(text)) text = "'" + text;
+    return '"' + text.replace(/"/g, '""') + '"';
   }
   function downloadCSV(filename, headers, rows){
     var lines = [headers.map(csvCell).join(",")].concat(
       rows.map(function(r){ return r.map(csvCell).join(","); }));
+    var bridge = nativeBridge();
+    if(bridge){
+      try{
+        bridge.postMessage(JSON.stringify({
+          type:"downloadFile", filename:filename,
+          mime:"text/csv;charset=utf-8",
+          text:"\ufeff" + lines.join("\r\n")}));
+        toast(t("تم تنزيل ملف Excel ✓","Excel file downloaded ✓"));
+        return;
+      }catch(e){ /* fall through to the browser download */ }
+    }
     var blob = new Blob(["\ufeff" + lines.join("\r\n")],
       {type:"text/csv;charset=utf-8"});
     var a = document.createElement("a");
@@ -6410,7 +6979,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       (r.defects || []).forEach(function(d){
         if(!d.name) return;
         var a = get(d.name);
-        a.total += parseInt(d.affected,10) || 0;
+        a.total += countOf(d.affected);
         a.count += 1;
         if(r.dept) a.depts[r.dept] = true;
         if(d.cls) a.classes[d.cls] = true;
@@ -6447,7 +7016,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       a.accepted += r.accepted || 0;
       a.rejected += r.rejected || 0;
       (r.defects || []).forEach(function(d){
-        addDefect(a, d.name, parseInt(d.affected,10) || 0);
+        addDefect(a, d.name, countOf(d.affected));
       });
     });
     return order.map(function(k){ return map[k]; })
@@ -6462,7 +7031,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       (r.defects || []).forEach(function(d){
         if(!d.name) return;
         out.push({dept:r.dept || "", defect:d.name,
-          qty:parseInt(d.affected,10) || 0, source:"inspect",
+          qty:countOf(d.affected), source:"inspect",
           product:r.product || "", cls:d.cls || ""});
       });
     });
@@ -6745,6 +7314,27 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
        طباعة / إرسال / تنزيل — not just a table preview. */
     openPdfChoices(d, "smart-qc-report.pdf");
   });
+  document.querySelectorAll("[data-export-excel]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var d = reportData(b.getAttribute("data-export-excel"));
+      if(!d.rows.length){
+        toast(t("لا توجد بيانات لتنزيلها بعد","No data to download yet"));
+        return;
+      }
+      downloadCSV(d.filename, d.headers, d.rows);
+    });
+  });
+  document.querySelectorAll("[data-export-pdf]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var type = b.getAttribute("data-export-pdf");
+      var d = reportData(type);
+      if(!d.rows.length){
+        toast(t("لا توجد بيانات لطباعتها بعد","No data to print yet"));
+        return;
+      }
+      openPdfChoices(d, "smart-qc-" + type + ".pdf");
+    });
+  });
   document.getElementById("ncrPrintBtn").addEventListener("click", function(){
     var d = ncrReportData();
     var codeDate = d.rows.length ? String(d.rows[0][1] || "") : "";
@@ -6790,17 +7380,27 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     var meas = document.createElement("canvas").getContext("2d");
     function wrap(text, font, maxW){
       meas.font = font;
-      var words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
-      if(!words.length) return [""];
-      var lines = [], cur = words[0];
-      for(var i = 1; i < words.length; i++){
-        var trial = cur + " " + words[i];
-        if(meas.measureText(trial).width > maxW){
-          lines.push(cur); cur = words[i];
-        } else cur = trial;
-      }
-      lines.push(cur);
-      return lines;
+      var out = [];
+      String(text == null ? "" : text).split("\n").forEach(function(para){
+        var words = para.split(/\s+/).filter(Boolean);
+        if(!words.length){ out.push(""); return; }
+        var cur = "";
+        words.forEach(function(word){
+          while(meas.measureText(word).width > maxW && word.length > 1){
+            var cut = word.length - 1;
+            while(cut > 1 && meas.measureText(word.slice(0, cut)).width > maxW) cut--;
+            if(cur){ out.push(cur); cur = ""; }
+            out.push(word.slice(0, cut));
+            word = word.slice(cut);
+          }
+          var trial = cur ? cur + " " + word : word;
+          if(meas.measureText(trial).width > maxW && cur){
+            out.push(cur); cur = word;
+          } else cur = trial;
+        });
+        if(cur) out.push(cur);
+      });
+      return out.length ? out : [""];
     }
     var bodyFont = '600 30px Cairo, Tahoma, sans-serif';
     var boldFont = '900 30px Cairo, Tahoma, sans-serif';
@@ -6823,7 +7423,13 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = "#386da6"; ctx.fillRect(0, 0, W, 120);
     ctx.fillStyle = "#ffffff";
-    ctx.font = '900 42px Cairo, Tahoma, sans-serif';
+    var titleSize = 42;
+    ctx.font = '900 ' + titleSize + 'px Cairo, Tahoma, sans-serif';
+    while(titleSize > 22
+        && ctx.measureText(d.title).width > W - margin * 2){
+      titleSize -= 2;
+      ctx.font = '900 ' + titleSize + 'px Cairo, Tahoma, sans-serif';
+    }
     ctx.direction = lang === "en" ? "ltr" : "rtl";
     ctx.textAlign = lang === "en" ? "left" : "right";
     ctx.fillText(d.title, lang === "en" ? margin : W - margin, 78);
@@ -6836,42 +7442,62 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     });
     return canvas;
   }
-  /* Wrap the drawing in a one-page PDF file. */
+  /* Wrap the drawing in a PDF file, sliced into A4-height
+     pages so a long report prints at a readable size instead
+     of one enormous page shrunk to fit. */
   function makeReportPdfFile(d, filename, canvas){
     var W = canvas.width, H = canvas.height;
-    var dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-    var b64 = dataUrl.split(",")[1];
-    var bin = atob(b64);
-    var img = new Uint8Array(bin.length);
-    for(var i = 0; i < bin.length; i++) img[i] = bin.charCodeAt(i);
-    var pageW = 595, pageH = Math.round(pageW * H / W);
+    var pageW = 595, pageH = 842;
+    var sliceH = Math.round(W * pageH / pageW);
+    var slices = [];
+    for(var y0 = 0; y0 < H; y0 += sliceH){
+      var h = Math.min(sliceH, H - y0);
+      var c = document.createElement("canvas");
+      c.width = W; c.height = h;
+      var cx = c.getContext("2d");
+      cx.fillStyle = "#ffffff"; cx.fillRect(0, 0, W, h);
+      cx.drawImage(canvas, 0, y0, W, h, 0, 0, W, h);
+      var bin = atob(c.toDataURL("image/jpeg", 0.92).split(",")[1]);
+      var img = new Uint8Array(bin.length);
+      for(var i = 0; i < bin.length; i++) img[i] = bin.charCodeAt(i);
+      slices.push({img:img, h:h, pageH:Math.round(pageW * h / W)});
+    }
     var enc = new TextEncoder();
     var parts = [], offsets = [], size = 0;
     function push(bytes){ parts.push(bytes); size += bytes.length; }
-    function pushStr(s){ push(enc.encode(s)); }
+    function pushStr(str){ push(enc.encode(str)); }
     function obj(n, body){
       offsets[n] = size;
       pushStr(n + " 0 obj\n" + body + "\nendobj\n");
     }
+    /* objects: 1 catalog, 2 pages, then per slice a page, an
+       image and a content stream */
+    var kids = slices.map(function(_, i){ return (3 + i * 3) + " 0 R"; }).join(" ");
     pushStr("%PDF-1.4\n");
     obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
-    obj(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
-    obj(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW + " " + pageH
-      + "] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>");
-    offsets[4] = size;
-    pushStr("4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + W
-      + " /Height " + H + " /ColorSpace /DeviceRGB /BitsPerComponent 8"
-      + " /Filter /DCTDecode /Length " + img.length + " >>\nstream\n");
-    push(img);
-    pushStr("\nendstream\nendobj\n");
-    var content = "q " + pageW + " 0 0 " + pageH + " 0 0 cm /Im1 Do Q";
-    obj(5, "<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream");
+    obj(2, "<< /Type /Pages /Kids [" + kids + "] /Count " + slices.length + " >>");
+    slices.forEach(function(sl, i){
+      var pageObj = 3 + i * 3, imgObj = pageObj + 1, contentObj = pageObj + 2;
+      obj(pageObj, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW
+        + " " + sl.pageH + "] /Resources << /XObject << /Im" + i + " "
+        + imgObj + " 0 R >> >> /Contents " + contentObj + " 0 R >>");
+      offsets[imgObj] = size;
+      pushStr(imgObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + W
+        + " /Height " + sl.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8"
+        + " /Filter /DCTDecode /Length " + sl.img.length + " >>\nstream\n");
+      push(sl.img);
+      pushStr("\nendstream\nendobj\n");
+      var content = "q " + pageW + " 0 0 " + sl.pageH + " 0 0 cm /Im" + i + " Do Q";
+      obj(contentObj, "<< /Length " + content.length + " >>\nstream\n"
+        + content + "\nendstream");
+    });
+    var total = 2 + slices.length * 3;
     var xrefAt = size;
-    var xref = "xref\n0 6\n0000000000 65535 f \n";
-    for(var n = 1; n <= 5; n++)
+    var xref = "xref\n0 " + (total + 1) + "\n0000000000 65535 f \n";
+    for(var n = 1; n <= total; n++)
       xref += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
-    pushStr(xref + "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"
-      + xrefAt + "\n%%EOF");
+    pushStr(xref + "trailer\n<< /Size " + (total + 1)
+      + " /Root 1 0 R >>\nstartxref\n" + xrefAt + "\n%%EOF");
     return new File(parts, filename, {type:"application/pdf"});
   }
   /* تحويل إلى PDF: the file is really built first, then a sheet
@@ -6907,9 +7533,15 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
        with) with the data written ready in the message. A web
        link cannot attach the PDF file, so the file itself goes
        through حفظ على الجهاز first, then he attaches it. */
+    var gmailBody = reportPlainText(d);
+    if(gmailBody.length > 6000){
+      gmailBody = gmailBody.slice(0, 6000) + "\n…\n" + t(
+        "باقي البيانات في ملف PDF — احفظه على الجهاز وارفقه من الجيميل.",
+        "The rest of the data is in the PDF file — save it to your device and attach it in Gmail.");
+    }
     var gmailHref = "https://mail.google.com/mail/?view=cm&fs=1"
       + "&su=" + encodeURIComponent(d.title)
-      + "&body=" + encodeURIComponent(reportPlainText(d));
+      + "&body=" + encodeURIComponent(gmailBody);
     /* Every tap writes its result here, inside the sheet, so
        nothing ever looks like a dead tap. */
     function setStatus(msg){
@@ -6977,6 +7609,24 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
        Same for NCR, طلب الرد والارتجاع and التقارير, which all
        come through here. */
     function savePdf(){
+      var bridge = nativeBridge();
+      if(bridge){
+        try{
+          var reader = new FileReader();
+          reader.onload = function(){
+            try{
+              bridge.postMessage(JSON.stringify({
+                type:"downloadFile", filename:filename,
+                mime:"application/pdf", dataUrl:String(reader.result)}));
+            }catch(e){ downloadFile(currentPdfUrl, filename); }
+          };
+          reader.onerror = function(){ downloadFile(currentPdfUrl, filename); };
+          reader.readAsDataURL(file);
+          setStatus(t("بدأ تنزيل PDF على الجهاز ✓ هتلاقيه في التنزيلات، وبعدها ابعته زي ما تحب.",
+                      "PDF download started \u2713 You will find it in Downloads, then send it however you like."));
+          return;
+        }catch(e){ /* fall through to the browser download */ }
+      }
       downloadFile(currentPdfUrl, filename);
       setStatus(t("بدأ تنزيل PDF على الجهاز ✓ هتلاقيه في التنزيلات، وبعدها ابعته زي ما تحب.",
                   "PDF download started \u2713 You will find it in Downloads, then send it however you like."));
@@ -7092,10 +7742,13 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     syncAiMode();
     document.getElementById("aiSettingsBtn").setAttribute("aria-label", t("إعدادات المساعد الذكي","Smart Assistant settings"));
     document.getElementById("ncrCreatorName").placeholder = t("اكتب الاسم","Write the name");
+    renderAuthTexts();
+    updateUserBar();
     translateFreeInputs();
     document.querySelectorAll("[data-ar]").forEach(function(el){
       el.textContent = lang==="en" ? el.getAttribute("data-en") : el.getAttribute("data-ar");
     });
+    var scrollY = window.scrollY || 0;
     showPage(currentPage);
     renderInspect();
     renderWhys();
@@ -7116,11 +7769,258 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     if(toastEl.classList.contains("show") && toastEl.textContent){
       toastEl.textContent = term(toastEl.textContent);
     }
+    window.scrollTo(0, scrollY);
   }
   document.getElementById("langBtn").addEventListener("click", function(){
     lang = lang==="ar" ? "en" : "ar";
     applyLang();
   });
+
+  /* ---------- تسجيل الدخول: حساب لكل مفتش ----------
+     Each inspector creates an account with their name, email,
+     password and role (مفتش / مشرف / مدير الجودة), then logs
+     in with that email and password. The password itself is
+     never stored — only a salted SHA-256 hash of it. The
+     session stays signed in on this device until تسجيل الخروج.
+     Whoever is signed in is written on every inspection they
+     save, and their name/role prefill منشئ الحالة and «من؟»
+     in NCR. Accounts live on this device for now; the shared
+     server database comes later. */
+  var USERS_STORE = "smartqc-users-v1";
+  var SESSION_STORE = "smartqc-session-v1";
+  var currentUser = null;
+  var authMode = "login";
+  var authRole = "مفتش الجودة";
+
+  function loadUsers(){
+    try{
+      var list = JSON.parse(window.localStorage.getItem(USERS_STORE) || "[]");
+      return Array.isArray(list) ? list.filter(function(u){
+        return u && typeof u === "object" && u.email && u.hash;
+      }) : [];
+    }catch(e){ return []; }
+  }
+  function saveUsers(list){
+    try{ window.localStorage.setItem(USERS_STORE, JSON.stringify(list)); }
+    catch(e){}
+  }
+  function randomSalt(){
+    var bytes = new Uint8Array(16), out = "";
+    if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    else for(var i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+    bytes.forEach(function(b){ out += ("0" + b.toString(16)).slice(-2); });
+    return out;
+  }
+  function fallbackHash(text){
+    var h1 = 0x811c9dc5, h2 = 0x01000193;
+    for(var round = 0; round < 2000; round++){
+      for(var i = 0; i < text.length; i++){
+        h1 = Math.imul(h1 ^ text.charCodeAt(i), 0x01000193) >>> 0;
+        h2 = Math.imul(h2 + text.charCodeAt(i) + round, 0x85ebca6b) >>> 0;
+      }
+      text = h1.toString(16) + ":" + h2.toString(16) + ":" + text.length;
+    }
+    return "f:" + h1.toString(16) + h2.toString(16);
+  }
+  function hashPassword(password, salt, method){
+    var text = salt + " " + password;
+    if(method === "f" || !(window.crypto && crypto.subtle && window.TextEncoder))
+      return Promise.resolve(fallbackHash(text));
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))
+      .then(function(buf){
+        var out = "";
+        new Uint8Array(buf).forEach(function(b){
+          out += ("0" + b.toString(16)).slice(-2);
+        });
+        return "s:" + out;
+      })
+      .catch(function(){ return fallbackHash(text); });
+  }
+  function authError(msg){
+    var box = document.getElementById("authError");
+    box.textContent = msg || "";
+    box.classList.toggle("show", !!msg);
+  }
+  function setAuthMode(mode){
+    authMode = mode;
+    var reg = mode === "register";
+    document.getElementById("authTabLogin").classList.toggle("sel", !reg);
+    document.getElementById("authTabRegister").classList.toggle("sel", reg);
+    document.getElementById("authTabLogin").setAttribute("aria-selected", reg ? "false" : "true");
+    document.getElementById("authTabRegister").setAttribute("aria-selected", reg ? "true" : "false");
+    document.getElementById("authNameField").hidden = !reg;
+    document.getElementById("authRoleField").hidden = !reg;
+    document.getElementById("authConfirmField").hidden = !reg;
+    document.getElementById("authPassword").setAttribute("autocomplete",
+      reg ? "new-password" : "current-password");
+    var label = document.getElementById("authSubmitLabel");
+    label.setAttribute("data-ar", reg ? "إنشاء الحساب والدخول" : "دخول");
+    label.setAttribute("data-en", reg ? "Create account & log in" : "Log in");
+    authError("");
+    renderAuthTexts();
+  }
+  function renderAuthTexts(){
+    document.getElementById("authLangBtn").textContent =
+      lang === "en" ? "عربي" : "English";
+    document.getElementById("authName").placeholder =
+      t("اكتب اسمك", "Write your name");
+    var pw = document.getElementById("authPassword");
+    document.getElementById("authPassToggle").textContent =
+      pw.type === "password" ? t("إظهار", "Show") : t("إخفاء", "Hide");
+    var label = document.getElementById("authSubmitLabel");
+    label.textContent = lang === "en"
+      ? label.getAttribute("data-en") : label.getAttribute("data-ar");
+    document.getElementById("authOverlay").setAttribute("aria-label",
+      t("تسجيل الدخول", "Log in"));
+  }
+  function updateUserBar(){
+    var bar = document.getElementById("userBar");
+    bar.classList.toggle("show", !!currentUser);
+    if(currentUser){
+      document.getElementById("userBarName").textContent = term(currentUser.name);
+      document.getElementById("userBarRole").textContent =
+        term(currentUser.role);
+    }
+  }
+  function prefillNcrCreator(){
+    if(!currentUser) return;
+    var nameEl = document.getElementById("ncrCreatorName");
+    var roleEl = document.getElementById("ncrCreator");
+    if(nameEl && !nameEl.value.trim()){
+      if(roleEl && !roleEl.value) roleEl.value = currentUser.role;
+      nameEl.value = currentUser.name;
+      syncNcrWhoFromCreator();
+    }
+  }
+  function enterApp(user, welcome){
+    currentUser = user;
+    try{ window.localStorage.setItem(SESSION_STORE, user.email); }catch(e){}
+    document.getElementById("authOverlay").classList.remove("show");
+    document.getElementById("authPassword").value = "";
+    document.getElementById("authConfirm").value = "";
+    authError("");
+    updateUserBar();
+    prefillNcrCreator();
+    renderInspect();
+    if(welcome)
+      toast(t("أهلاً بيك يا ", "Welcome, ") + term(user.name) + " ✓");
+  }
+  document.getElementById("authTabLogin").addEventListener("click", function(){
+    setAuthMode("login");
+  });
+  document.getElementById("authTabRegister").addEventListener("click", function(){
+    setAuthMode("register");
+  });
+  document.querySelectorAll("[data-auth-role]").forEach(function(b){
+    b.addEventListener("click", function(){
+      authRole = b.getAttribute("data-auth-role");
+      document.querySelectorAll("[data-auth-role]").forEach(function(x){
+        x.classList.toggle("sel", x === b);
+      });
+    });
+  });
+  document.getElementById("authPassToggle").addEventListener("click", function(){
+    var pw = document.getElementById("authPassword");
+    pw.type = pw.type === "password" ? "text" : "password";
+    renderAuthTexts();
+    pw.focus();
+  });
+  document.getElementById("authLangBtn").addEventListener("click", function(){
+    document.getElementById("langBtn").click();
+  });
+  document.getElementById("authForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var email = document.getElementById("authEmail").value.trim().toLowerCase();
+    var password = document.getElementById("authPassword").value;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      authError(t("اكتب بريد إلكتروني صحيح", "Write a valid email address"));
+      document.getElementById("authEmail").focus();
+      return;
+    }
+    if(password.length < 6){
+      authError(t("كلمة السر لازم تكون 6 حروف أو أرقام على الأقل",
+                  "The password must be at least 6 characters"));
+      document.getElementById("authPassword").focus();
+      return;
+    }
+    var users = loadUsers();
+    var existing = users.filter(function(u){ return u.email === email; })[0];
+    if(authMode === "register"){
+      var name = document.getElementById("authName").value.trim();
+      if(name.length < 2){
+        authError(t("اكتب اسمك أولاً", "Write your name first"));
+        document.getElementById("authName").focus();
+        return;
+      }
+      if(document.getElementById("authConfirm").value !== password){
+        authError(t("تأكيد كلمة السر مش زي كلمة السر، اكتبها تاني",
+                    "The password confirmation does not match, write it again"));
+        document.getElementById("authConfirm").focus();
+        return;
+      }
+      if(existing){
+        setAuthMode("login");
+        document.getElementById("authEmail").value = email;
+        authError(t("البريد ده مسجل قبل كده، سجّل دخولك بكلمة سرك",
+                    "This email is already registered — log in with your password"));
+        return;
+      }
+      var salt = randomSalt();
+      hashPassword(password, salt).then(function(hash){
+        var user = {name:name, email:email, role:authRole,
+                    salt:salt, hash:hash, createdAt:Date.now()};
+        users.push(user);
+        saveUsers(users);
+        enterApp(user, true);
+      });
+    } else {
+      if(!existing){
+        authError(t("البريد ده مش مسجل، اعمل حساب جديد من فوق",
+                    "This email is not registered — create a new account above"));
+        return;
+      }
+      hashPassword(password, existing.salt,
+        String(existing.hash).charAt(0)).then(function(hash){
+        if(hash !== existing.hash){
+          authError(t("كلمة السر غلط، جرّب تاني",
+                      "Wrong password, try again"));
+          document.getElementById("authPassword").focus();
+          return;
+        }
+        enterApp(existing, true);
+      });
+    }
+  });
+  document.getElementById("logoutBtn").addEventListener("click", function(){
+    var email = currentUser ? currentUser.email : "";
+    currentUser = null;
+    try{ window.localStorage.removeItem(SESSION_STORE); }catch(e){}
+    updateUserBar();
+    renderInspect();
+    setAuthMode("login");
+    document.getElementById("authEmail").value = email;
+    document.getElementById("authPassword").value = "";
+    document.getElementById("authOverlay").classList.add("show");
+    toast(t("تم تسجيل الخروج ✓", "Logged out ✓"));
+  });
+  (function initAuth(){
+    var users = loadUsers();
+    var sessionEmail = "";
+    try{ sessionEmail = window.localStorage.getItem(SESSION_STORE) || ""; }
+    catch(e){}
+    var user = users.filter(function(u){ return u.email === sessionEmail; })[0];
+    if(user){
+      currentUser = user;
+      document.getElementById("authOverlay").classList.remove("show");
+      updateUserBar();
+      prefillNcrCreator();
+    } else {
+      /* أول مرة خالص ومفيش حسابات: افتح على إنشاء حساب */
+      setAuthMode(users.length ? "login" : "register");
+      document.getElementById("authOverlay").classList.add("show");
+    }
+    renderAuthTexts();
+  })();
 
   /* ---------- Permanent on-device storage ----------
      Everything Karim records or leaves open — inspection records,
@@ -7148,6 +8048,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
      empty, so tomorrow they open on tomorrow, not frozen. */
   var TODAY_INPUTS = {compDate:1, auditDate:1, calLast:1};
   var persistTimer = null, persistHash = "", persistWarned = false;
+  var persistDirty = false;
 
   function collectState(){
     var inputs = {}, freeMeta = {};
@@ -7171,7 +8072,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       records:records, ncrEntries:ncrEntries,
       returnsList:returnsList, complaintsList:complaintsList,
       auditsList:auditsList, calTools:calTools,
-      notifications:notifications,
+      notifications:notifications, notificationsRead:notificationsRead,
       forms:forms, activeForm:activeForm,
       whys:WHYS, pendingNcrPhotos:pendingNcrPhotos,
       pendingNcrLink:pendingNcrLink, ncrCodeSeq:ncrCodeSeq,
@@ -7181,7 +8082,6 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       selectedRetNcrNumber:selectedRetNcrNumber,
       selectedPriority:selectedPriority, auditState:auditState,
       ncrFormOpen:ncrFormOpen,
-      ncrNewNoteHidden:document.getElementById("ncrNewNote").hidden,
       inputs:inputs, freeMeta:freeMeta
     };
   }
@@ -7199,6 +8099,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     return out;
   }
   function persistNow(){
+    persistDirty = false;
     var payload;
     try{ payload = JSON.stringify(collectState()); }
     catch(e){ return; }
@@ -7235,6 +8136,7 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     }
   }
   function persistSoon(){
+    persistDirty = true;
     clearTimeout(persistTimer);
     persistTimer = setTimeout(persistNow, 350);
   }
@@ -7247,14 +8149,51 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     try{ s = JSON.parse(raw); }catch(e){ return false; }
     if(!s || typeof s !== "object") return false;
     function arr(v){ return Array.isArray(v) ? v : []; }
-    records = arr(s.records);
-    ncrEntries = arr(s.ncrEntries);
-    returnsList = arr(s.returnsList);
-    complaintsList = arr(s.complaintsList);
-    auditsList = arr(s.auditsList);
-    calTools = arr(s.calTools);
-    notifications = arr(s.notifications);
-    if(notifications.length)
+    function objs(v){
+      return arr(v).filter(function(x){ return x && typeof x === "object"; });
+    }
+    records = objs(s.records);
+    records.forEach(function(r){
+      if(!STATUS[r.status]) r.status = countOf(r.rejected) > 0 ? "rejected" : "accepted";
+      r.product = String(r.product || "");
+      r.dept = String(r.dept || "");
+      r.shift = String(r.shift || "");
+      r.inspector = String(r.inspector || "");
+      r.inspectorEmail = String(r.inspectorEmail || "");
+      r.inspectorRole = String(r.inspectorRole || "");
+      r.date = String(r.date || todaySlash());
+      r.inspected = countOf(r.inspected);
+      r.accepted = Math.min(r.inspected, countOf(r.accepted));
+      r.rejected = Math.max(0, r.inspected - r.accepted);
+      r.defects = objs(r.defects);
+      r.defects.forEach(function(d){
+        d.name = String(d.name || "");
+        d.affected = countOf(d.affected);
+        d.treatment = String(d.treatment || "");
+        d.photo = typeof d.photo === "string" ? d.photo : "";
+      });
+    });
+    ncrEntries = objs(s.ncrEntries);
+    ncrEntries.forEach(function(e){
+      e.dept = String(e.dept || "");
+      e.defect = String(e.defect || "");
+      e.product = String(e.product || "");
+      e.date = String(e.date || todaySlash());
+      e.number = String(e.number || "");
+      e.qty = qtyOf(e.qty);
+      e.unit = e.unit === "وزن" ? "وزن" : "عدد";
+      e.defects = objs(e.defects);
+      e.photos = objs(e.photos);
+    });
+    returnsList = objs(s.returnsList);
+    complaintsList = objs(s.complaintsList);
+    auditsList = objs(s.auditsList);
+    calTools = objs(s.calTools);
+    notifications = arr(s.notifications).filter(function(n){
+      return n && typeof n === "object";
+    }).slice(0, 50);
+    notificationsRead = s.notificationsRead !== false;
+    if(notifications.length && !notificationsRead)
       document.getElementById("bellDot").style.display = "block";
     forms = arr(s.forms).filter(function(f){
       return f && typeof f === "object";
@@ -7262,8 +8201,10 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     forms.forEach(function(f){
       if(typeof f.dept !== "string") f.dept = "";
       if(typeof f.shift !== "string") f.shift = "";
-      if(!f.date) f.date = todaySlash();
       if(typeof f.editing !== "number") f.editing = -1;
+      /* A form left open overnight is today's inspection; only
+         a record being edited keeps its original date. */
+      if(f.editing < 0 || !f.date) f.date = todaySlash();
       f.products = arr(f.products).filter(function(p){
         return p && typeof p === "object";
       });
@@ -7316,8 +8257,6 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       el.dataset.shownEn = freeMeta[id].shownEn || "";
     });
     setNcrFormOpen(!!s.ncrFormOpen);
-    document.getElementById("ncrNewNote").hidden =
-      s.ncrNewNoteHidden !== false;
     if(s.lang === "en" || s.lang === "ar") lang = s.lang;
     return true;
   }
@@ -7328,10 +8267,16 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
      changes like a photo finishing loading with a slow check,
      and flush the moment the app is hidden or closed. */
   ["input","change","click"].forEach(function(ev){
-    document.addEventListener(ev, persistSoon);
+    document.addEventListener(ev, function(){
+      persistDirty = true;
+      persistSoon();
+    });
   });
   setInterval(function(){
-    if(!document.hidden) persistNow();
+    if(!document.hidden && persistDirty){
+      persistDirty = false;
+      persistNow();
+    }
   }, 5000);
   document.addEventListener("visibilitychange", function(){
     if(document.hidden) persistNow();
