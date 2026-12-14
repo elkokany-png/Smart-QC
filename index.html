@@ -2529,6 +2529,106 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
   };
 
   /* ============================================================
+     Saving that never blocks the user.
+     Accounts, the session, every record and the AI settings are
+     kept in localStorage when the browser / Android WebView
+     allows it. Inside the phone app the WebView can refuse
+     localStorage entirely (opaque origin, DOM storage off) —
+     that used to stop registration dead with «الحساب ما اتحفظش
+     على الجهاز». Now every read/write goes through this layer:
+     an in-memory copy always works for the open session, the
+     native app is sent a mirror of each save
+     ({type:"storeSet",key,value} / {type:"storeRemove",key})
+     and can hand the saved copy back on the next launch as
+     window.__smartqcStore, and sessionStorage is tried before
+     giving up on device storage. Registration and saving data
+     therefore always go through; storeDegraded only tells the
+     user, once, that this device could not keep a permanent
+     copy. The AI keys are never mirrored to the native side.
+     ============================================================ */
+  var memStore = {};
+  var storeDegraded = false;
+  (function seedNativeStore(){
+    try{
+      var seeded = window.__smartqcStore;
+      if(seeded && typeof seeded === "object"){
+        Object.keys(seeded).forEach(function(k){
+          if(typeof seeded[k] === "string") memStore[k] = seeded[k];
+        });
+      }
+    }catch(e){}
+  })();
+  function storageBackend(name){
+    try{
+      var s = window[name];
+      if(!s) return null;
+      s.setItem("__smartqc_test__", "1");
+      var ok = s.getItem("__smartqc_test__") === "1";
+      s.removeItem("__smartqc_test__");
+      return ok ? s : null;
+    }catch(e){ return null; }
+  }
+  var deviceStore = storageBackend("localStorage")
+    || storageBackend("sessionStorage");
+  function nativeStoreBridge(){
+    try{
+      var b = window.ReactNativeWebView;
+      return (b && typeof b.postMessage === "function") ? b : null;
+    }catch(e){ return null; }
+  }
+  if(!deviceStore && !nativeStoreBridge()) storeDegraded = true;
+  function storeGet(key){
+    if(Object.prototype.hasOwnProperty.call(memStore, key))
+      return memStore[key];
+    if(deviceStore){
+      try{
+        var v = deviceStore.getItem(key);
+        if(v !== null) memStore[key] = v;
+        return v;
+      }catch(e){ storeDegraded = true; }
+    }
+    return null;
+  }
+  /* Returns true when a permanent copy was kept (device storage
+     or the native app mirror); the in-memory copy is kept either
+     way, so the open session never loses the save. */
+  function storeSet(key, value, mirror){
+    memStore[key] = value;
+    var kept = false;
+    if(deviceStore){
+      try{
+        deviceStore.setItem(key, value);
+        kept = deviceStore.getItem(key) === value;
+      }catch(e){ kept = false; }
+    }
+    if(mirror !== false){
+      var bridge = nativeStoreBridge();
+      if(bridge){
+        try{
+          bridge.postMessage(JSON.stringify(
+            {type:"storeSet", key:key, value:value}));
+          kept = true;
+        }catch(e){}
+      }
+    }
+    if(!kept) storeDegraded = true;
+    return kept;
+  }
+  function storeRemove(key){
+    delete memStore[key];
+    if(deviceStore){
+      try{ deviceStore.removeItem(key); }catch(e){}
+    }
+    var bridge = nativeStoreBridge();
+    if(bridge){
+      try{
+        bridge.postMessage(JSON.stringify(
+          {type:"storeRemove", key:key}));
+      }catch(e){}
+    }
+  }
+
+  /* ============================================================
      Free-text translation: everything the inspectors write.
      Switching to English translates not only the app's own labels
      but also user-written text (department, product, defect,
@@ -2547,6 +2647,8 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
      ============================================================ */
   var DICT_SRC =
     /* phrases first (longest match wins) */
+    "عدد أو وزن|count or weight;ماذا؟|what?;أين؟|where?;متى؟|when?;" +
+    "من؟|who?;كم؟|how many?;كم|how many;" +
     "عدم المطابقة|nonconformance;عدم مطابقة|nonconformance;غير مطابق|nonconforming;" +
     "أبعاد غير مطابقة|nonconforming dimensions;تغير لون|color change;تغيير لون|color change;" +
     "إعادة فحص|re-inspection;فحص بصري|visual inspection;فحص أول قطعة|first-piece inspection;" +
@@ -3962,6 +4064,8 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     ncrExplicitNew = true;
     pendingNcrPhotos = [];
     clearNcrFormFields(false);
+    /* منشئ الحالة و«من؟» من حساب اللي داخل بإيميله، مش فاضيين */
+    prefillNcrCreator();
     renderNcrPhotos();
     showPage("ncr", true);
     /* وصف الحالة is the first thing under the blue button: put
@@ -4254,6 +4358,7 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
           ? t(" — وردية "," — ") + term(f.shift)
             + (lang === "en" ? " shift" : "")
           : "");
+    prefillNcrCreator();
     syncNcrWhoFromCreator();
     document.getElementById("ncrQty").value = qty > 0 ? qty : "";
     var treatments = details.filter(function(d){ return d.treatment; })
@@ -4542,7 +4647,7 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
                           model:AI_PROVIDERS[k].model};
     });
     try{
-      var raw = window.localStorage.getItem(LLM_STORE);
+      var raw = storeGet(LLM_STORE);
       if(raw){
         var o = JSON.parse(raw) || {};
         cfg.voiceReply = !!o.voiceReply;
@@ -4592,8 +4697,11 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     return cfg;
   }
   function llmSave(cfg){
-    try{ window.localStorage.setItem(LLM_STORE, JSON.stringify(cfg)); return true; }
-    catch(e){ return false; }
+    /* Kept in memory for this session even when device
+       storage is refused, so a key Karim just typed works
+       straight away; false only warns it may not survive
+       closing the app. Keys are not mirrored natively. */
+    return storeSet(LLM_STORE, JSON.stringify(cfg), false);
   }
   function llmFromFields(){
     var cfg = llmLoad();
@@ -6490,6 +6598,8 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     document.getElementById("ncrWhere").value = "";
     document.getElementById("ncrWhen").value = r.date || "";
     document.getElementById("ncrWho").value = "";
+    prefillNcrCreator();
+    syncNcrWhoFromCreator();
     document.getElementById("ncrQty").value = r.qty || "";
     document.getElementById("ncrUnit").value = r.unit === "وزن" ? "وزن" : "عدد";
     updateFishHead();
@@ -7803,18 +7913,18 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
 
   function loadUsers(){
     try{
-      var list = JSON.parse(window.localStorage.getItem(USERS_STORE) || "[]");
+      var list = JSON.parse(storeGet(USERS_STORE) || "[]");
       return Array.isArray(list) ? list.filter(function(u){
         return u && typeof u === "object" && u.email && u.hash;
       }) : [];
     }catch(e){ return []; }
   }
   function saveUsers(list){
-    try{
-      var raw = JSON.stringify(list);
-      window.localStorage.setItem(USERS_STORE, raw);
-      return window.localStorage.getItem(USERS_STORE) === raw;
-    }catch(e){ return false; }
+    /* Never refuse the account: storeSet keeps it in memory
+       (and mirrors it to the phone app) even when this
+       device blocks permanent storage. */
+    storeSet(USERS_STORE, JSON.stringify(list));
+    return true;
   }
   function randomSalt(){
     var bytes = new Uint8Array(16), out = "";
@@ -7973,7 +8083,7 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
   }
   function enterApp(user, welcome){
     currentUser = user;
-    try{ window.localStorage.setItem(SESSION_STORE, user.email); }catch(e){}
+    storeSet(SESSION_STORE, user.email);
     document.getElementById("authOverlay").classList.remove("show");
     document.getElementById("authPassword").value = "";
     document.getElementById("authConfirm").value = "";
@@ -7982,7 +8092,11 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     prefillNcrCreator();
     renderInspect();
     if(welcome)
-      toast(t("أهلاً بيك يا ", "Welcome, ") + term(user.name) + " ✓");
+      toast(storeDegraded
+        ? t("أهلاً بيك يا ", "Welcome, ") + term(user.name)
+          + t(" ✓ حسابك اتعمل ودخلت، بس حفظ الجهاز مقفول فالحساب ممكن يطلب تسجيل جديد بعد قفل التطبيق",
+              " ✓ Your account was created and you are in, but device storage is blocked so it may ask you to register again after closing the app")
+        : t("أهلاً بيك يا ", "Welcome, ") + term(user.name) + " ✓");
   }
   document.getElementById("authTabLogin").addEventListener("click", function(){
     setAuthMode("login");
@@ -8077,7 +8191,7 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
   document.getElementById("logoutBtn").addEventListener("click", function(){
     var email = currentUser ? currentUser.email : "";
     currentUser = null;
-    try{ window.localStorage.removeItem(SESSION_STORE); }catch(e){}
+    storeRemove(SESSION_STORE);
     updateUserBar();
     renderInspect();
     setAuthMode("login");
@@ -8089,8 +8203,7 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
   (function initAuth(){
     var users = loadUsers();
     var sessionEmail = "";
-    try{ sessionEmail = window.localStorage.getItem(SESSION_STORE) || ""; }
-    catch(e){}
+    sessionEmail = storeGet(SESSION_STORE) || "";
     var user = users.filter(function(u){ return u.email === sessionEmail; })[0];
     if(user){
       currentUser = user;
@@ -8187,11 +8300,14 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     try{ payload = JSON.stringify(collectState()); }
     catch(e){ return; }
     if(payload === persistHash) return;
-    try{
-      window.localStorage.setItem(DATA_STORE, payload);
+    if(storeSet(DATA_STORE, payload)){
       persistHash = payload;
       return;
-    }catch(e){ /* quota: retry without the largest photos */ }
+    }
+    /* Permanent copy refused (quota / blocked storage): the
+       in-memory copy storeSet kept still holds everything for
+       this session; retry the permanent copy without the
+       largest photos. */
     var state;
     try{ state = JSON.parse(payload); }catch(e){ return; }
     var slots = photoSlots(state, [])
@@ -8200,9 +8316,10 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     for(var i = 0; i < slots.length; i++){
       slots[i].parent[slots[i].key] = "";
       dropped++;
-      try{
-        var slim = JSON.stringify(state);
-        window.localStorage.setItem(DATA_STORE, slim);
+      var slim = JSON.stringify(state);
+      if(storeSet(DATA_STORE, slim)){
+        /* Restore the full copy in memory for this session. */
+        memStore[DATA_STORE] = payload;
         persistHash = payload;
         if(!persistWarned){
           persistWarned = true;
@@ -8210,12 +8327,15 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
                   "Device storage filled up with photos, so all the data was saved without the largest photos"));
         }
         return;
-      }catch(e){ /* still too big: drop the next photo */ }
+      }
+      /* still too big: drop the next photo */
     }
+    memStore[DATA_STORE] = payload;
+    persistHash = payload;
     if(!persistWarned){
       persistWarned = true;
-      toast(t("مساحة الحفظ على الجهاز ممتلئة، البيانات الجديدة مش بتتحفظ — امسح صور قديمة من الجهاز",
-              "Device storage is full, new data is not being saved — free up space on the device"));
+      toast(t("البيانات محفوظة وشغالة دلوقتي، بس حفظ الجهاز مقفول أو ممتلئ فممكن ما تفضلش بعد قفل التطبيق — فضّي مساحة على الجهاز",
+              "Your data is saved and working now, but device storage is blocked or full so it may not survive closing the app — free up space on the device"));
     }
   }
   function persistSoon(){
@@ -8224,9 +8344,7 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     persistTimer = setTimeout(persistNow, 350);
   }
   function loadPersisted(){
-    var raw = null;
-    try{ raw = window.localStorage.getItem(DATA_STORE); }
-    catch(e){ return false; }
+    var raw = storeGet(DATA_STORE);
     if(!raw) return false;
     var s;
     try{ s = JSON.parse(raw); }catch(e){ return false; }
