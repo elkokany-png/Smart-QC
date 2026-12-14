@@ -4549,17 +4549,24 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
     ], [0, AI_HEDGE_MS, AI_HEDGE_MS, AI_HEDGE_MS], 35000, token);
   }
 
-  /* ---------- Speaking the reply aloud ---------- */
+  /* ---------- Speaking the reply aloud ----------
+     Inside the Android app (React Native WebView) the native
+     side owns the microphone and the voice: the page sends it
+     JSON messages through window.ReactNativeWebView.postMessage
+     — {type:"mic"} to start listening, {type:"speak",text} to
+     read a reply aloud — and the app answers by calling
+     window.__voiceResult(text) / window.__voiceError(msg).
+     In a plain browser none of that exists and the Web Speech
+     API below is used exactly as before. */
+  function nativeBridge(){
+    var b = window.ReactNativeWebView;
+    return (b && typeof b.postMessage === "function") ? b : null;
+  }
   function stopSpeaking(){
     try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
   }
   function speakReply(text, byVoice){
     if(!byVoice && !aiVoiceReply) return;
-    if(!window.speechSynthesis || !window.SpeechSynthesisUtterance){
-      if(byVoice) toast(t("الصوت مش متاح في المتصفح ده — الرد مكتوب قدامك",
-                          "Voice is not available in this browser — the reply is written for you"));
-      return;
-    }
     var clean = String(text || "")
       .replace(/https?:\/\/\S+/g, "")
       .replace(/[*#_`>]/g, "")
@@ -4571,6 +4578,18 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
                           cut.lastIndexOf("!"), cut.lastIndexOf("۔"));
       clean = (stop > 700 ? cut.slice(0, stop + 1) : cut) + " " +
         t("وباقي الرد مكتوب قدامك.","The rest of the reply is written for you.");
+    }
+    var bridge = nativeBridge();
+    if(bridge){
+      try{
+        bridge.postMessage(JSON.stringify({type:"speak", text:clean}));
+        return;
+      }catch(e){ /* fall through to speechSynthesis */ }
+    }
+    if(!window.speechSynthesis || !window.SpeechSynthesisUtterance){
+      if(byVoice) toast(t("الصوت مش متاح في المتصفح ده — الرد مكتوب قدامك",
+                          "Voice is not available in this browser — the reply is written for you"));
+      return;
     }
     stopSpeaking();
     var voices = [];
@@ -5038,7 +5057,11 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
 
   /* Voice input: Arabic speech recognition fills the box live and
      sends automatically when the final transcript arrives.
-     Tap the mic again to stop. */
+     Tap the mic again to stop. Inside the Android app the WebView
+     has no speech recognition, so the tap is handed to the native
+     side instead ({type:"mic"}) and the app calls back
+     window.__voiceResult(text) with what it heard, or
+     window.__voiceError(msg) when it could not listen. */
   var micRec = null, micListening = false, micFinal = "", micBase = "", micFailed = false;
   function setMicUI(on){
     var btn = document.getElementById("micBtn");
@@ -5049,13 +5072,50 @@ html[dir="ltr"] .ai-voice-row[aria-checked="true"] .ai-switch::after{transform:t
       ? t("بيسمعك دلوقتي، اضغط للإيقاف","Listening now, tap to stop")
       : t("تسجيل صوتي","Voice input"));
     status.textContent = on
-      ? t("بيسمعك دلوقتي... اتكلم، ولما تخلص هيبعت لوحده. اضغط الميك تاني للإيقاف","Listening... speak, and it will send by itself when you finish. Tap the mic again to stop")
+      ? (nativeBridge()
+          ? t("بيسمعك دلوقتي... اتكلم، ولما تخلص هيبعت لوحده","Listening... speak, and it will send by itself when you finish")
+          : t("بيسمعك دلوقتي... اتكلم، ولما تخلص هيبعت لوحده. اضغط الميك تاني للإيقاف","Listening... speak, and it will send by itself when you finish. Tap the mic again to stop"))
       : "";
     status.classList.toggle("show", on);
   }
+  /* The native app heard the question: put it in the box and send
+     it to the assistant right away (the reply is spoken too). */
+  window.__voiceResult = function(text){
+    micListening = false; micRec = null; setMicUI(false);
+    var q = String(text == null ? "" : text).trim();
+    if(!q){
+      toast(t("ما سمعتش حاجة، اضغط الميك واتكلم على طول","I did not hear anything; tap the mic and speak right away"));
+      return;
+    }
+    var inp = document.getElementById("chatInput");
+    inp.value = micBase + q;
+    micBase = "";
+    /* Asked by voice: the reply comes back written AND spoken. */
+    nextQuestionByVoice = true;
+    sendChat();
+  };
+  /* The native app could not listen: show its message. */
+  window.__voiceError = function(msg){
+    micListening = false; micRec = null; setMicUI(false);
+    micBase = "";
+    var m = String(msg == null ? "" : msg).trim();
+    toast(m || t("حصلت مشكلة في الميك، جرب تاني","Something went wrong with the microphone; please try again"));
+  };
   document.getElementById("micBtn").addEventListener("click", function(){
     if(micListening && micRec){ micRec.stop(); return; }
     stopSpeaking();
+    var bridge = nativeBridge();
+    if(bridge){
+      var inp0 = document.getElementById("chatInput");
+      micBase = inp0.value.trim() ? inp0.value.trim() + " " : "";
+      micListening = true; setMicUI(true);
+      try{ bridge.postMessage(JSON.stringify({type:"mic"})); }
+      catch(e){
+        micListening = false; micBase = ""; setMicUI(false);
+        toast(t("مش قادر أشغل الميك دلوقتي، جرب تاني","Could not start the microphone right now; please try again"));
+      }
+      return;
+    }
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if(!SR){
       toast(t("الميك مش متاح في المتصفح ده، افتح الصفحة في كروم وجرب تاني","Voice input is not available in this browser; open the page in Chrome and try again"));
