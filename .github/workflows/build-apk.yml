@@ -9,6 +9,7 @@ jobs:
         with: {node-version: 20}
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
+      - run: for f in mobile/assets/*.b64; do base64 -d "$f" > "${f%.b64}.png"; done
       - run: npm ci
         working-directory: mobile
       - run: npx expo prebuild --platform android --no-install
