@@ -17,6 +17,6 @@ export default function App(){
   if(m.type==='downloadFile'&&m.content){const FS=require('expo-file-system');const SH=require('expo-sharing');const uri=FS.cacheDirectory+(m.filename||'file.pdf');await FS.writeAsStringAsync(uri,m.content,{encoding:FS.EncodingType.Base64});if(await SH.isAvailableAsync())await SH.shareAsync(uri);}
   if(m.type==='speak'&&m.text){Speech.stop();Speech.speak(m.text,{language:m.lang||'ar-EG'});}
  }catch(e){}};
- return(<View style={styles.c}><StatusBar style="dark"/><WebView ref={ref} originWhitelist={['*']} source={{html}} javaScriptEnabled domStorageEnabled allowFileAccess mediaPlaybackRequiresUserAction={false} setSupportMultipleWindows={false} onMessage={onMessage}/></View>);
+ return(<View style={styles.c}><StatusBar style="dark"/><WebView ref={ref} originWhitelist={['*']} source={{html,baseUrl:'file:///android_asset/'}} javaScriptEnabled domStorageEnabled allowFileAccess mediaPlaybackRequiresUserAction={false} setSupportMultipleWindows={false} onMessage={onMessage}/></View>);
 }
 const styles=StyleSheet.create({c:{flex:1,backgroundColor:'#f4f6fb',paddingTop:Platform.OS==='android'?(RNStatusBar.currentHeight||24):0}});

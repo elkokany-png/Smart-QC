@@ -11,7 +11,11 @@
       "bundleIdentifier": "com.elkokany.smartqc"
     },
     "android": {
-      "package": "com.elkokany.smartqc"
+      "package": "com.elkokany.smartqc",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0b4fd6"
+      }
     },
     "extra": {
       "supportsRTL": true,
@@ -22,6 +26,12 @@
     "owner": "karimelkokanys-team",
     "plugins": [
       "expo-speech-recognition"
-    ]
+    ],
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0b4fd6"
+    }
   }
 }
