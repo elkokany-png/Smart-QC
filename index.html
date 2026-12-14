@@ -1548,6 +1548,49 @@ html[dir="ltr"] #authPassword{padding-right:78px}
 .auth-error.show{display:block}
 .auth-submit{width:100%;margin-top:2px}
 .auth-note{text-align:center;color:var(--muted);font-size:12px;font-weight:700;line-height:1.7;margin:12px 4px 0}
+.auth-info{
+  display:none;background:var(--amber-bg);color:var(--amber);border-radius:12px;
+  font-size:13.5px;font-weight:800;line-height:1.65;padding:10px 13px;margin-bottom:12px;
+}
+.auth-info.show{display:block}
+.auth-role:disabled{opacity:.38;cursor:not-allowed}
+/* اعتماد الحسابات الجديدة: مدير الجودة بس هو اللي يعتمد أو
+   يرفض، واللوحة دي ما بتظهرش غير له هو في الصفحة الرئيسية */
+.approval-card{
+  background:#fff;border:2px solid #d2e0ee;border-radius:20px;box-shadow:var(--shadow);
+  padding:13px 14px;margin-bottom:12px;
+}
+.approval-head{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.approval-head>svg{width:24px;height:24px;color:var(--green-ink)}
+.approval-head .ap-title{flex:1;font-size:16px;font-weight:900}
+.approval-count{
+  background:var(--amber-bg);color:var(--amber);font-size:12.5px;font-weight:900;
+  padding:4px 11px;border-radius:999px;white-space:nowrap;
+}
+.approval-note{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.65;margin:0 0 10px}
+.approval-item{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  border:1.5px solid var(--line);border-radius:15px;padding:11px 12px;margin-bottom:9px;background:#fcfdfe;
+}
+.approval-item .ap-avatar{
+  width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--green-bg);color:var(--green-ink);
+}
+.approval-item .ap-avatar svg{width:22px;height:22px}
+.approval-item .ap-body{flex:1;min-width:150px}
+.approval-item .ap-name{display:block;font-size:15px;font-weight:900;line-height:1.3}
+.approval-item .ap-meta{display:block;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+.approval-actions{display:flex;gap:8px;flex:none}
+.approve-btn,.reject-btn{
+  display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:900;
+  border-radius:11px;padding:9px 14px;min-height:42px;
+}
+.approve-btn{background:linear-gradient(135deg,#527fae,#386da6);color:#fff;box-shadow:0 5px 14px rgba(56,109,166,.28)}
+.reject-btn{background:#fff1f0;color:var(--red);border:1.5px solid #f3c2bd}
+.approve-btn svg,.reject-btn svg{width:17px;height:17px}
+.approval-sub{font-size:13.5px;font-weight:900;margin:13px 0 8px}
+.approval-team{display:flex;flex-wrap:wrap;gap:7px}
+.approval-team .team-chip{margin:0}
 /* تسجيل الخروج واسمه في آخر حاجة في الصفحة الرئيسية تحت خالص،
    بحاجة بسيطة وصغيرة — ومش بيظهر في باقي الصفحات خالص */
 .user-bar{
@@ -1666,6 +1709,9 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
 
   <main>
     <section class="page active" id="page-home">
+      <!-- طلبات اعتماد الحسابات الجديدة: بتظهر لمدير الجودة بس،
+           وهو وحده اللي يعتمد أو يرفض أي حساب جديد -->
+      <div id="approvalPanel" hidden></div>
       <div class="counters">
         <div class="counter c-inspected">
           <svg class="ic"><use href="#i-clipboard"/></svg>
@@ -2427,7 +2473,8 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
 </div>
 
 <!-- سجل الدخول: التطبيق بيفتح على الشاشة دي، وكل مفتش
-     يدخل ببريده وكلمة سره، أو يعمل حساب جديد باسمه وبريده
+     يدخل ببريده وكلمة سره بعد ما مدير الجودة يعتمد حسابه،
+     أو يعمل حساب جديد باسمه وبريده ويستنى اعتماد المدير
      وكلمة سره ودوره. بعد الدخول اسمه بيظهر فوق، وبيتكتب
      على كل فحص يسجّله. -->
 <div class="auth-overlay show" id="authOverlay" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
@@ -2453,6 +2500,7 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
       </div>
       <form id="authForm" novalidate>
         <div class="auth-error" id="authError" role="alert"></div>
+        <div class="auth-info" id="authInfo" role="status"></div>
         <div class="auth-field" id="authNameField" hidden>
           <label for="authName"><svg class="ic"><use href="#i-user"/></svg><span data-ar="الاسم" data-en="Name">الاسم</span></label>
           <div class="auth-input-wrap">
@@ -2491,7 +2539,7 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
           <span id="authSubmitLabel" data-ar="دخول" data-en="Log in">دخول</span>
         </button>
       </form>
-      <p class="auth-note" data-ar="كل مفتش له بريده وكلمة سره، واسمه بيظهر على الفحوصات اللي يسجلها. الحسابات محفوظة على الجهاز ده حالياً." data-en="Each inspector has their own email and password, and their name appears on the inspections they record. Accounts are saved on this device for now.">كل مفتش له بريده وكلمة سره، واسمه بيظهر على الفحوصات اللي يسجلها. الحسابات محفوظة على الجهاز ده حالياً.</p>
+      <p class="auth-note" id="authNote">أي حساب جديد ما يدخلش على طول: بيستنى اعتماد مدير الجودة، وهو وحده اللي يقبله أو يرفضه.</p>
     </div>
   </div>
 </div>
@@ -7895,21 +7943,40 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     applyLang();
   });
 
-  /* ---------- تسجيل الدخول: حساب لكل مفتش ----------
-     Each inspector creates an account with their name, email,
-     password and role (مفتش / مشرف / مدير الجودة), then logs
-     in with that email and password. The password itself is
-     never stored — only a salted SHA-256 hash of it. The
-     session stays signed in on this device until تسجيل الخروج.
-     Whoever is signed in is written on every inspection they
-     save, and their name/role prefill منشئ الحالة and «من؟»
-     in NCR. Accounts live on this device for now; the shared
-     server database comes later. */
+  /* ---------- تسجيل الدخول واعتماد الحسابات ----------
+     مش أي حد يعمل حساب ويدخل: إنشاء الحساب بيقف على إذن
+     مدير الجودة. أي حساب جديد (مفتش أو مشرف، وحتى لو اختار
+     مدير الجودة) بيبقى «مستني الاعتماد» ومش بيقدر يدخل غير
+     لما مدير الجودة نفسه يعتمده من الصفحة الرئيسية — المفتش
+     والمشرف ما يقدروش يقبلوا حد. الاستثناء الوحيد أول حساب
+     خالص: لازم يكون مدير الجودة، وبيتعتمد تلقائياً عشان يبقى
+     هو اللي يعتمد كل اللي بعده. الحسابات القديمة اللي اتعملت
+     قبل نظام الاعتماد بتفضل معتمدة زي ما هي.
+     Each account has a name, email, password and role
+     (مفتش / مشرف / مدير الجودة) plus a status: pending /
+     approved / rejected. Only an approved Quality Manager can
+     approve or reject a new account; nobody else even sees the
+     requests. The password itself is never stored — only a
+     salted SHA-256 hash of it. The session stays signed in on
+     this device until تسجيل الخروج. Accounts live on this
+     device for now; the shared server database comes later. */
   var USERS_STORE = "smartqc-users-v1";
   var SESSION_STORE = "smartqc-session-v1";
+  var MANAGER_ROLE = "مدير الجودة";
   var currentUser = null;
   var authMode = "login";
   var authRole = "مفتش الجودة";
+
+  function userStatus(u){
+    return (u && (u.status === "pending" || u.status === "rejected"))
+      ? u.status : "approved";
+  }
+  function isApprovedManager(u){
+    return !!u && u.role === MANAGER_ROLE && userStatus(u) === "approved";
+  }
+  function hasApprovedManager(users){
+    return users.some(isApprovedManager);
+  }
 
   function loadUsers(){
     try{
@@ -8030,6 +8097,11 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     box.textContent = msg || "";
     box.classList.toggle("show", !!msg);
   }
+  function authInfo(msg){
+    var box = document.getElementById("authInfo");
+    box.textContent = msg || "";
+    box.classList.toggle("show", !!msg);
+  }
   function setAuthMode(mode){
     authMode = mode;
     var reg = mode === "register";
@@ -8042,10 +8114,8 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     document.getElementById("authConfirmField").hidden = !reg;
     document.getElementById("authPassword").setAttribute("autocomplete",
       reg ? "new-password" : "current-password");
-    var label = document.getElementById("authSubmitLabel");
-    label.setAttribute("data-ar", reg ? "إنشاء الحساب والدخول" : "دخول");
-    label.setAttribute("data-en", reg ? "Create account & log in" : "Log in");
     authError("");
+    authInfo("");
     renderAuthTexts();
   }
   function renderAuthTexts(){
@@ -8056,9 +8126,30 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     var pw = document.getElementById("authPassword");
     document.getElementById("authPassToggle").textContent =
       pw.type === "password" ? t("إظهار", "Show") : t("إخفاء", "Hide");
+    /* أول حساب خالص لازم يكون مدير الجودة (هو اللي هيعتمد
+       الباقي)، فاختيار الدور بيتقفل عليه. وبعد ما يبقى فيه
+       مدير معتمد، أي حساب جديد بيستنى إذنه مهما كان دوره. */
+    var firstManager = !hasApprovedManager(loadUsers());
+    if(firstManager) authRole = MANAGER_ROLE;
+    document.querySelectorAll("[data-auth-role]").forEach(function(b){
+      var isManager = b.getAttribute("data-auth-role") === MANAGER_ROLE;
+      b.disabled = firstManager && !isManager;
+      b.classList.toggle("sel",
+        b.getAttribute("data-auth-role") === authRole);
+    });
     var label = document.getElementById("authSubmitLabel");
-    label.textContent = lang === "en"
-      ? label.getAttribute("data-en") : label.getAttribute("data-ar");
+    label.textContent = authMode !== "register"
+      ? t("دخول", "Log in")
+      : firstManager
+        ? t("إنشاء حساب مدير الجودة والدخول",
+            "Create the Quality Manager account & log in")
+        : t("إرسال طلب الحساب لمدير الجودة",
+            "Send the account request to the Quality Manager");
+    document.getElementById("authNote").textContent = firstManager
+      ? t("أول حساب لازم يكون مدير الجودة، وهو اللي هيعتمد أو يرفض كل حساب جديد بعده. الحسابات محفوظة على الجهاز ده حالياً.",
+          "The first account must be the Quality Manager — he is the one who approves or rejects every new account after that. Accounts are saved on this device for now.")
+      : t("أي حساب جديد ما يدخلش على طول: بيستنى اعتماد مدير الجودة، وهو وحده اللي يقبله أو يرفضه — المفتش والمشرف ما يقدروش يقبلوا حد. الحسابات محفوظة على الجهاز ده حالياً.",
+          "A new account does not get in right away: it waits for the Quality Manager's approval, and only he can accept or reject it — inspectors and supervisors cannot accept anyone. Accounts are saved on this device for now.");
     document.getElementById("authOverlay").setAttribute("aria-label",
       t("تسجيل الدخول", "Log in"));
   }
@@ -8070,6 +8161,121 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
       document.getElementById("userBarRole").textContent =
         term(currentUser.role);
     }
+    renderApprovals();
+  }
+  /* لوحة اعتماد الحسابات: بتظهر لمدير الجودة المعتمد بس.
+     المفتش والمشرف ما بيشوفوهاش أصلاً، وحتى لو حد لعب في
+     الصفحة، قرار الاعتماد نفسه بيتأكد إن اللي بيقرر مدير. */
+  function renderApprovals(){
+    var panel = document.getElementById("approvalPanel");
+    if(!panel) return;
+    if(!isApprovedManager(currentUser)){
+      panel.hidden = true;
+      panel.innerHTML = "";
+      return;
+    }
+    var users = loadUsers();
+    var pending = users.filter(function(u){
+      return userStatus(u) === "pending";
+    });
+    var approved = users.filter(function(u){
+      return userStatus(u) === "approved";
+    });
+    var rejected = users.filter(function(u){
+      return userStatus(u) === "rejected";
+    });
+    function when(u){
+      if(!u.createdAt) return "";
+      try{
+        return new Date(u.createdAt).toLocaleDateString(
+          lang === "en" ? "en-GB" : "ar-EG");
+      }catch(e){ return ""; }
+    }
+    function person(u, actions){
+      return '<div class="approval-item">'
+        + '<span class="ap-avatar"><svg class="ic"><use href="#i-user"/></svg></span>'
+        + '<span class="ap-body"><span class="ap-name">' + esc(term(u.name)) + '</span>'
+        + '<span class="ap-meta">' + esc(term(u.role)) + ' · '
+        + '<span dir="ltr">' + esc(u.email) + '</span>'
+        + (when(u) ? ' · ' + esc(t("طلب الحساب يوم ", "Requested on ") + when(u)) : '')
+        + '</span></span>' + actions + '</div>';
+    }
+    var html = '<div class="approval-card">'
+      + '<div class="approval-head"><svg class="ic"><use href="#i-shield"/></svg>'
+      + '<span class="ap-title">' + esc(t("طلبات اعتماد الحسابات", "Account approval requests")) + '</span>'
+      + '<span class="approval-count">' + pending.length + ' '
+      + esc(t("مستني الاعتماد", "waiting")) + '</span></div>'
+      + '<p class="approval-note">'
+      + esc(t("إنت بس كمدير جودة اللي تقدر تعتمد أو ترفض الحسابات الجديدة، ومحدش فيهم يقدر يدخل غير بعد اعتمادك.",
+              "Only you, as Quality Manager, can approve or reject new accounts, and none of them can log in before your approval."))
+      + '</p>';
+    if(!pending.length){
+      html += '<div class="empty-note">'
+        + esc(t("مفيش طلبات حسابات جديدة مستنية الاعتماد.",
+                "No new account requests are waiting for approval."))
+        + '</div>';
+    } else {
+      html += pending.map(function(u){
+        return person(u,
+          '<span class="approval-actions">'
+          + '<button type="button" class="approve-btn" data-approve-account="'
+          + esc(u.email) + '"><svg class="ic"><use href="#i-check"/></svg>'
+          + esc(t("اعتماد", "Approve")) + '</button>'
+          + '<button type="button" class="reject-btn" data-reject-account="'
+          + esc(u.email) + '"><svg class="ic"><use href="#i-x"/></svg>'
+          + esc(t("رفض", "Reject")) + '</button></span>');
+      }).join("");
+    }
+    if(approved.length){
+      html += '<div class="approval-sub">'
+        + esc(t("الحسابات المعتمدة", "Approved accounts")) + ' (' + approved.length + ')</div>'
+        + '<div class="approval-team">' + approved.map(function(u){
+            return '<span class="team-chip"><svg class="ic"><use href="#i-user"/></svg>'
+              + esc(term(u.name)) + ' · ' + esc(term(u.role)) + '</span>';
+          }).join("") + '</div>';
+    }
+    if(rejected.length){
+      html += '<div class="approval-sub">'
+        + esc(t("حسابات اترفضت", "Rejected accounts")) + '</div>'
+        + rejected.map(function(u){
+            return person(u,
+              '<span class="approval-actions">'
+              + '<button type="button" class="approve-btn" data-approve-account="'
+              + esc(u.email) + '"><svg class="ic"><use href="#i-check"/></svg>'
+              + esc(t("اعتماد", "Approve")) + '</button></span>');
+          }).join("");
+    }
+    panel.innerHTML = html + '</div>';
+    panel.hidden = false;
+    panel.querySelectorAll("[data-approve-account]").forEach(function(b){
+      b.addEventListener("click", function(){
+        decideAccount(b.getAttribute("data-approve-account"), "approved");
+      });
+    });
+    panel.querySelectorAll("[data-reject-account]").forEach(function(b){
+      b.addEventListener("click", function(){
+        decideAccount(b.getAttribute("data-reject-account"), "rejected");
+      });
+    });
+  }
+  function decideAccount(email, status){
+    if(!isApprovedManager(currentUser)){
+      toast(t("اعتماد الحسابات لمدير الجودة بس",
+              "Only the Quality Manager can approve accounts"));
+      renderApprovals();
+      return;
+    }
+    var users = loadUsers();
+    var target = users.filter(function(u){ return u.email === email; })[0];
+    if(!target) return;
+    target.status = status;
+    target.decidedBy = currentUser.email;
+    target.decidedAt = Date.now();
+    saveUsers(users);
+    renderApprovals();
+    toast(status === "approved"
+      ? t("تم اعتماد حساب ", "Approved the account of ") + term(target.name) + " ✓"
+      : t("تم رفض حساب ", "Rejected the account of ") + term(target.name));
   }
   function prefillNcrCreator(){
     if(!currentUser) return;
@@ -8082,6 +8288,14 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     }
   }
   function enterApp(user, welcome){
+    if(userStatus(user) !== "approved"){
+      authInfo(userStatus(user) === "pending"
+        ? t("حسابك مستني اعتماد مدير الجودة، ومش هتقدر تدخل غير لما يعتمدك.",
+            "Your account is waiting for the Quality Manager's approval, and you cannot log in until he approves you.")
+        : t("مدير الجودة رفض حسابك، فمش هتقدر تدخل. كلّمه لو شايف إن ده غلط.",
+            "The Quality Manager rejected your account, so you cannot log in. Talk to him if you think this is a mistake."));
+      return;
+    }
     currentUser = user;
     storeSet(SESSION_STORE, user.email);
     document.getElementById("authOverlay").classList.remove("show");
@@ -8154,21 +8368,47 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
       if(existing){
         setAuthMode("login");
         document.getElementById("authEmail").value = email;
-        authError(t("البريد ده مسجل قبل كده، سجّل دخولك بكلمة سرك",
-                    "This email is already registered — log in with your password"));
+        if(userStatus(existing) === "pending"){
+          authInfo(t("طلب حسابك اتبعت قبل كده ولسه مستني اعتماد مدير الجودة، ومش هتقدر تدخل غير لما يعتمدك.",
+                     "Your account request was already sent and is still waiting for the Quality Manager's approval; you cannot log in until he approves you."));
+        } else if(userStatus(existing) === "rejected"){
+          authError(t("مدير الجودة رفض الحساب ده قبل كده، فمش هيتفتح تاني بنفس البريد. كلّمه لو شايف إن ده غلط.",
+                      "The Quality Manager already rejected this account, so it will not reopen with the same email. Talk to him if you think this is a mistake."));
+        } else {
+          authError(t("البريد ده مسجل قبل كده، سجّل دخولك بكلمة سرك",
+                      "This email is already registered — log in with your password"));
+        }
         return;
       }
+      var firstManager = !hasApprovedManager(users);
       var salt = randomSalt();
       hashPassword(password, salt).then(function(hash){
-        var user = {name:name, email:email, role:authRole,
+        var user = {name:name, email:email,
+                    role:firstManager ? MANAGER_ROLE : authRole,
+                    status:firstManager ? "approved" : "pending",
                     salt:salt, hash:hash, createdAt:Date.now()};
+        if(firstManager){
+          user.decidedBy = email;
+          user.decidedAt = user.createdAt;
+        }
         users.push(user);
         if(!saveUsers(users)){
           authError(t("الحساب ما اتحفظش على الجهاز — مساحة الحفظ مقفولة أو ممتلئة، فعّل الحفظ في المتصفح وجرّب تاني",
                       "The account could not be saved on this device — storage is blocked or full; enable storage in the browser and try again"));
           return;
         }
-        enterApp(user, true);
+        if(firstManager){
+          authRole = "مفتش الجودة";
+          enterApp(user, true);
+          return;
+        }
+        /* الحساب اتعمل بس ما يدخلش: بيقف على إذن مدير الجودة */
+        document.getElementById("authPassword").value = "";
+        document.getElementById("authConfirm").value = "";
+        setAuthMode("login");
+        document.getElementById("authEmail").value = email;
+        authInfo(t("تم إرسال طلب حسابك ✓ حسابك مستني اعتماد مدير الجودة، ومش هتقدر تدخل غير لما يعتمدك. بعد ما يقبلك سجّل دخولك ببريدك وكلمة سرك.",
+                   "Your account request was sent ✓ Your account is waiting for the Quality Manager's approval, and you cannot log in until he approves you. Once he accepts you, log in with your email and password."));
       });
     } else {
       if(!existing){
@@ -8182,6 +8422,18 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
           authError(t("كلمة السر غلط، جرّب تاني",
                       "Wrong password, try again"));
           document.getElementById("authPassword").focus();
+          return;
+        }
+        if(userStatus(existing) === "pending"){
+          authError("");
+          authInfo(t("حسابك لسه مستني اعتماد مدير الجودة، ومش هتقدر تدخل غير لما يعتمدك.",
+                     "Your account is still waiting for the Quality Manager's approval, and you cannot log in until he approves you."));
+          return;
+        }
+        if(userStatus(existing) === "rejected"){
+          authInfo("");
+          authError(t("مدير الجودة رفض حسابك، فمش هتقدر تدخل. كلّمه لو شايف إن ده غلط.",
+                      "The Quality Manager rejected your account, so you cannot log in. Talk to him if you think this is a mistake."));
           return;
         }
         enterApp(existing, true);
@@ -8205,15 +8457,24 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     var sessionEmail = "";
     sessionEmail = storeGet(SESSION_STORE) || "";
     var user = users.filter(function(u){ return u.email === sessionEmail; })[0];
-    if(user){
+    if(user && userStatus(user) === "approved"){
       currentUser = user;
       document.getElementById("authOverlay").classList.remove("show");
       updateUserBar();
       prefillNcrCreator();
     } else {
+      if(user) storeRemove(SESSION_STORE);
       /* أول مرة خالص ومفيش حسابات: افتح على إنشاء حساب */
       setAuthMode(users.length ? "login" : "register");
       document.getElementById("authOverlay").classList.add("show");
+      if(user){
+        document.getElementById("authEmail").value = user.email;
+        authInfo(userStatus(user) === "pending"
+          ? t("حسابك مستني اعتماد مدير الجودة، ومش هتقدر تدخل غير لما يعتمدك.",
+              "Your account is waiting for the Quality Manager's approval, and you cannot log in until he approves you.")
+          : t("مدير الجودة رفض حسابك، فمش هتقدر تدخل. كلّمه لو شايف إن ده غلط.",
+              "The Quality Manager rejected your account, so you cannot log in. Talk to him if you think this is a mistake."));
+      }
     }
     renderAuthTexts();
   })();
