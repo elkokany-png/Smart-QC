@@ -1920,6 +1920,78 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
   .auth-brand .auth-lang{padding:7px 10px}
 }
 
+
+/* ===== خانات مدير التطبيق: خانة جديدة في القائمة، خانات
+   ومربعات ودواير جواها، وترتيب القائمة ===== */
+.nav-add-custom{color:var(--green-ink);background:var(--green-bg);border:1.5px dashed #bdd2e6}
+.custom-manager-bar .cmb-title{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;font-weight:900;line-height:1.65}
+.custom-manager-bar .cmb-title svg{width:21px;height:21px;color:var(--green);flex:none;margin-top:2px}
+.cmb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.cmb-actions .small-btn,.cmb-actions .acct-del{min-height:40px}
+.custom-builder{border:1.5px solid #bdd2e6}
+.custom-type-chips{margin-bottom:12px}
+.custom-type-chips .chip{flex:1 1 30%}
+.custom-label{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:900;margin:12px 0 7px}
+.custom-label svg{width:18px;height:18px;color:var(--green)}
+.custom-input{width:100%;border:1.5px solid var(--line);background:#fcfdfe;border-radius:13px;font-size:15px;font-weight:700;padding:10px 13px;min-height:47px;outline:none;color:var(--ink)}
+.custom-input:focus{border-color:var(--green);background:#fff}
+textarea.custom-options{resize:vertical;line-height:1.7;min-height:96px}
+.custom-shape-pick .chip{flex:1}
+.shape-demo{display:inline-block;width:18px;height:18px;border:2px solid currentColor;flex:none}
+.shape-demo.square{border-radius:5px}
+.shape-demo.circle{border-radius:50%}
+.custom-field{padding:11px 0;border-bottom:1px solid var(--line)}
+.custom-field:last-of-type{border-bottom:none}
+.custom-field .custom-label{margin-top:0}
+.custom-field-tools{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.cft-type{display:inline-flex;align-items:center;gap:6px;flex:1;min-width:0;font-size:12px;font-weight:900;color:var(--muted)}
+.cft-type svg{width:16px;height:16px;color:var(--green)}
+.cft-btn{width:36px;height:36px;border-radius:10px;background:#eef3f8;color:var(--teal-800);display:grid;place-items:center;flex:none;font-size:16px;font-weight:900}
+.cft-btn svg{width:17px;height:17px}
+.cft-btn.danger{background:#fff1f0;color:var(--red)}
+.cft-btn:disabled{opacity:.35}
+.custom-note{font-size:15px;font-weight:900;line-height:1.7;background:var(--green-bg);color:var(--green-ink);border-radius:13px;padding:11px 14px}
+.custom-shapes{display:flex;flex-wrap:wrap;gap:10px}
+.custom-shape{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:84px;min-height:72px;padding:10px 12px;border:2px solid var(--line);background:#fff;font-size:14.5px;font-weight:900;color:var(--ink);text-align:center;overflow-wrap:anywhere}
+.custom-shapes.shape-square .custom-shape{border-radius:16px;flex:1 1 30%}
+.custom-shapes.shape-circle .custom-shape{border-radius:50%;width:92px;height:92px;min-width:92px;padding:12px}
+.custom-shape svg{width:18px;height:18px;color:#fff}
+.custom-shape.sel{background:linear-gradient(135deg,#527fae,#386da6);border-color:transparent;color:#fff}
+.custom-check{display:flex;align-items:center;gap:11px;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 13px;font-size:15px;font-weight:900;color:var(--ink);text-align:start;min-height:54px}
+.custom-check-box{width:30px;height:30px;border:2px solid #b9cfc7;display:grid;place-items:center;color:#fff;flex:none;background:#fff}
+.custom-check.shape-square .custom-check-box{border-radius:9px}
+.custom-check.shape-circle .custom-check-box{border-radius:50%}
+.custom-check-box svg{width:18px;height:18px;opacity:0}
+.custom-check.sel{border-color:var(--teal-700);background:#f4f8fb}
+.custom-check.sel .custom-check-box{background:var(--teal-700);border-color:var(--teal-700)}
+.custom-check.sel .custom-check-box svg{opacity:1}
+.custom-rec-row{overflow-wrap:anywhere}
+.nav-order-row{display:flex;align-items:center;gap:9px;padding:8px 2px;min-height:52px}
+.nav-order-row + .nav-order-row{border-top:1px solid var(--line)}
+.nav-order-row>svg{width:21px;height:21px;color:var(--green);flex:none}
+.nor-num{width:26px;height:26px;border-radius:50%;background:var(--green-bg);color:var(--green-ink);display:grid;place-items:center;font-size:12.5px;font-weight:900;flex:none}
+.nor-name{flex:1;min-width:0;font-size:14.5px;font-weight:900;overflow-wrap:anywhere}
+html[data-theme="dark"] .custom-input{background:#0f1d30;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .custom-input:focus{background:#12253d}
+html[data-theme="dark"] .custom-shape,html[data-theme="dark"] .custom-check{background:var(--card);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .custom-shape.sel{background:linear-gradient(135deg,#527fae,#386da6);color:#fff}
+html[data-theme="dark"] .custom-check.sel{background:#1c3350}
+html[data-theme="dark"] .custom-check-box{background:#122034;border-color:#4a607c}
+html[data-theme="dark"] .cft-btn{background:#1c3350;color:var(--green-ink)}
+html[data-theme="dark"] .cft-btn.danger{background:var(--red-bg);color:var(--red)}
+html[data-theme="dark"] .nav-add-custom{border-color:#33506f}
+@media (max-width:380px){
+  .custom-shapes.shape-circle .custom-shape{width:82px;height:82px;min-width:82px}
+  .custom-shape{min-width:74px}
+}
+
+
+.defect-suggest{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;align-items:center}
+.defect-suggest .ds-label{font-size:12px;font-weight:900;color:var(--muted);display:inline-flex;gap:5px;align-items:center}
+.defect-suggest .ds-label svg{width:15px;height:15px;color:var(--green)}
+.defect-suggest-chip{border:1.5px solid #bdd2e6;background:#f4f8fb;color:var(--green-ink);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:900;min-height:36px}
+.defect-suggest-chip.sel{background:linear-gradient(135deg,#527fae,#386da6);color:#fff;border-color:transparent}
+html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33506f}
 </style>
 </head>
 <body>
@@ -2114,6 +2186,7 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
       </div>
       <h2 class="section-title"><svg class="ic"><use href="#i-chart"/></svg><span data-ar="كل قسم وتحليل عيوبه تحته" data-en="Each department with its defect charts under it">كل قسم وتحليل عيوبه تحته</span></h2>
       <div id="analysisCharts"></div>
+      <div id="customAnalysisWrap"></div>
       </div>
 
       <div id="analysisNcrView" hidden>
@@ -2155,6 +2228,7 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
     </section>
 
     <section class="page" id="page-inspect">
+      <datalist id="defectNameList"></datalist>
       <div id="inspectWrap"></div>
       <button class="save-btn" id="saveInspectBtn">
         <svg class="ic"><use href="#i-save"/></svg>
@@ -2622,6 +2696,12 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
         </div>
       </div>
 
+      <div class="card" id="navOrderCard" hidden>
+        <div class="acct-form-title"><svg class="ic"><use href="#i-sort"/></svg><span data-ar="ترتيب القائمة اللي تحت" data-en="Bottom menu order">ترتيب القائمة اللي تحت</span></div>
+        <p class="perm-note" data-ar="رتّب خانات القائمة من الأول وجديد بالأسهم: طلّع الخانة لفوق أو نزّلها لتحت، والترتيب بيتحفظ ويبان لكل الناس. خانة جديدة تقدر تحطها جنب NCR أو أي خانة تانية من زرار إضافة خانة اللي في القائمة. الحسابات بتفضل لمدير التطبيق بس مهما كان مكانها." data-en="Reorder the menu sections from scratch with the arrows: move a section up or down and the order is saved and shows for everyone. A new section can sit beside NCR or any other section from the Add section button in the menu. Accounts stays for the App Manager only wherever it sits.">رتّب خانات القائمة من الأول وجديد بالأسهم: طلّع الخانة لفوق أو نزّلها لتحت، والترتيب بيتحفظ ويبان لكل الناس. خانة جديدة تقدر تحطها جنب NCR أو أي خانة تانية من زرار إضافة خانة اللي في القائمة. الحسابات بتفضل لمدير التطبيق بس مهما كان مكانها.</p>
+        <div id="navOrderList"></div>
+      </div>
+
       <div class="card" id="acctFormCard">
         <div class="acct-form-title"><svg class="ic"><use href="#i-users"/></svg><span id="acctFormTitle" data-ar="إضافة إيميل جديد" data-en="Add a new email">إضافة إيميل جديد</span></div>
         <div class="acct-field">
@@ -2684,6 +2764,9 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
       <div id="accountsList"></div>
     </section>
 
+    <!-- خانات مدير التطبيق الجديدة بتتبني هنا -->
+    <div id="customPagesWrap"></div>
+
   </main>
 
   <nav class="bottom-nav" id="bottomNav" aria-label="التنقل">
@@ -2726,6 +2809,10 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
     <button class="nav-item" data-page="accounts" id="navAccounts" hidden>
       <svg class="ic"><use href="#i-users"/></svg>
       <span data-ar="الحسابات" data-en="Accounts">الحسابات</span>
+    </button>
+    <button type="button" class="nav-item nav-add-custom" id="navAddCustom" hidden>
+      <svg class="ic"><use href="#i-plus"/></svg>
+      <span>إضافة خانة</span>
     </button>
   </nav>
 
@@ -3641,9 +3728,17 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
   }
 
   function showPage(page, openNcrForm){
-    if(currentUser && PAGES[page] && !canSeeSection(currentUser, page))
+    var cp = customPageByKey(page);
+    if(currentUser && (PAGES[page] || cp)
+        && !canSeeSection(currentUser, page)){
       page = firstAllowedPage();
+      cp = customPageByKey(page);
+    }
+    if(!PAGES[page] && !cp){ page = "home"; }
     if(page === "accounts") renderAccounts();
+    if(page === "inspect") renderInspect();
+    if(page === "analysis") renderAnalysis();
+    if(cp) renderCustomPage(cp);
     var prevPage = currentPage;
     currentPage = page;
     if(page === "ncr"){
@@ -3651,13 +3746,18 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
       else if(prevPage !== "ncr" && !ncrFormHasContent())
         setNcrFormOpen(false);
     }
-    var p = PAGES[page];
+    var p = PAGES[page] || {icon:"#i-layers", ar:cp.name, en:cp.name,
+      subAr:"خانة ضافها مدير التطبيق — املأ واحفظ",
+      subEn:"A section added by the App Manager — fill and save"};
     document.getElementById("pageTitle").textContent = lang==="en" ? p.en : p.ar;
     document.getElementById("pageSub").textContent = lang==="en" ? p.subEn : p.subAr;
     document.getElementById("pageIcon").setAttribute("href", p.icon);
     document.getElementById("ncrBadge").style.display = "none";
     PAGE_KEYS.forEach(function(k){
       document.getElementById("page-"+k).classList.toggle("active", k===page);
+    });
+    document.querySelectorAll(".custom-page").forEach(function(sec){
+      sec.classList.toggle("active", sec.id === "page-" + page);
     });
     document.querySelectorAll(".nav-item").forEach(function(b){
       var on = b.getAttribute("data-page")===page;
@@ -3672,7 +3772,7 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
     });
     window.scrollTo(0,0);
   }
-  document.querySelectorAll(".nav-item").forEach(function(b){
+  document.querySelectorAll(".nav-item[data-page]").forEach(function(b){
     b.addEventListener("click", function(){ showPage(b.getAttribute("data-page")); });
   });
   document.getElementById("bellBtn").addEventListener("click", function(){
@@ -3859,7 +3959,8 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
           + '<button type="button" class="icon-btn btn-add" data-add-defect="'+pi+'" aria-label="'+esc(t("إضافة عيب آخر لنفس المنتج","Add another defect"))+'"><svg class="ic"><use href="#i-plus"/></svg></button>'
           + '<button type="button" class="icon-btn btn-del" data-del-defect="'+pi+':'+di+'" aria-label="'+esc(t("حذف العيب","Delete defect"))+'"><svg class="ic"><use href="#i-trash"/></svg></button>'
           + '</div>'
-          + '<input type="text" class="defect-name" data-defect-name="'+pi+':'+di+'" value="'+esc(term(d.name))+'" aria-label="'+esc(t("نوع العيب","Defect type"))+'">'
+          + '<input type="text" class="defect-name" list="defectNameList" data-defect-name="'+pi+':'+di+'" value="'+esc(term(d.name))+'" aria-label="'+esc(t("نوع العيب","Defect type"))+'">'
+          + defectSuggestHTML(d, pi, di)
           + '<div class="affected-row"><label><svg class="ic"><use href="#i-layers"/></svg>'+esc(t("عدد القطع المتأثرة","Affected pieces"))+'</label>'
           + '<input type="number" min="0" inputmode="numeric" data-affected="'+pi+':'+di+'" value="'+esc(d.affected)+'" aria-label="'+esc(t("عدد القطع المتأثرة","Affected pieces"))+'"></div>'
           + '<div class="class-label"><svg class="ic"><use href="#i-tag"/></svg>'+esc(t("تصنيف","Classification"))+'</div>'
@@ -4082,6 +4183,14 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
     wrap.querySelectorAll("[data-cls]").forEach(function(b){
       b.addEventListener("click", function(){
         f.products[+b.getAttribute("data-p")].defects[+b.getAttribute("data-d")].cls = b.getAttribute("data-cls");
+        renderInspect();
+      });
+    });
+    wrap.querySelectorAll("[data-defect-suggest]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var a = pd(b.getAttribute("data-defect-suggest"));
+        f.products[a[0]].defects[a[1]].name =
+          b.getAttribute("data-name");
         renderInspect();
       });
     });
@@ -6415,25 +6524,48 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
     document.getElementById("homeRejected").textContent = o.rejected;
 
     var qg = document.getElementById("quickGrid");
-    qg.innerHTML = QUICK.filter(function(q){
+    var quickItems = QUICK.filter(function(q){
       return q.ai ? canSeeSection(currentUser, "assistant")
         : canSeeSection(currentUser, q.page);
     }).map(function(q){
+      return {page:q.page || "", icon:q.icon, ai:!!q.ai,
+              label:lang === "en" ? q.en : q.ar};
+    });
+    (customPages || []).forEach(function(cp){
+      if(canSeeSection(currentUser, cp.id))
+        quickItems.push({page:cp.id, icon:"#i-layers", ai:false,
+                         label:cp.name});
+    });
+    quickItems.sort(function(a, b){
+      if(a.ai) return 1;
+      if(b.ai) return -1;
+      return navOrderIndex(a.page) - navOrderIndex(b.page);
+    });
+    qg.innerHTML = quickItems.map(function(q){
       if(q.ai){
         return '<button type="button" class="quick-item" id="aiHomeEntry"'
           + (aiSummoned ? " hidden" : "")
           + ' aria-label="' + esc(t("المساعد الذكي — دوس عليه وهيتحول لدايرة تفضل معاك",
               "Smart Assistant — tap it and it becomes a circle that stays with you")) + '">'
           + '<svg class="ic"><use href="' + q.icon + '"/></svg>'
-          + '<span>' + esc(lang === "en" ? q.en : q.ar) + '</span></button>';
+          + '<span>' + esc(q.label) + '</span></button>';
       }
       return '<button type="button" class="quick-item" data-go="' + q.page + '">'
         + '<svg class="ic"><use href="' + q.icon + '"/></svg>'
-        + '<span>' + esc(lang === "en" ? q.en : q.ar) + '</span></button>';
-    }).join("");
+        + '<span>' + esc(q.label) + '</span></button>';
+    }).join("")
+    + (canBuildCustom(currentUser)
+        ? '<button type="button" class="quick-item" id="customAddHome">'
+          + '<svg class="ic"><use href="#i-plus"/></svg>'
+          + '<span>' + esc(t("إضافة خانة", "Add section"))
+          + '</span></button>'
+        : "");
     qg.querySelectorAll("[data-go]").forEach(function(b){
       b.addEventListener("click", function(){ showPage(b.getAttribute("data-go")); });
     });
+    var customAddHome = document.getElementById("customAddHome");
+    if(customAddHome)
+      customAddHome.addEventListener("click", openAddCustomPage);
     var aiEntry = document.getElementById("aiHomeEntry");
     if(aiEntry) aiEntry.addEventListener("click", summonAi);
 
@@ -6712,6 +6844,7 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
   }
 
   function renderAnalysis(){
+    renderCustomAnalysis();
     var analysisRecords = visibleRecords("analysis");
     var options = deptOptions(analysisRecords.map(function(r){ return r.dept; }));
     if(analysisDeptFilter && !options.some(function(o){ return o.key === analysisDeptFilter; })){
@@ -8431,6 +8564,8 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
     renderNcrPhotos();
     if(canManageAccounts(currentUser)) renderAccounts();
     applyPermissionUI();
+    renderCustomNav();
+    renderNavOrderList();
     syncStaticValues();
     translateAriaLabels();
     var toastEl = document.getElementById("toast");
@@ -8497,7 +8632,7 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
   function defaultPermsForTitle(title){
     var perms = {};
     var head = isDeptHeadTitle(title);
-    SECTIONS.forEach(function(sec){
+    allSections().forEach(function(sec){
       perms[sec.key] = {
         see: sec.key !== "accounts",
         scope: head && sec.data ? "dept" : sec.defScope
@@ -8521,13 +8656,25 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
     var defaults = defaultPermsForTitle(title);
     var given = (u.perms && typeof u.perms === "object") ? u.perms : {};
     u.perms = {};
-    SECTIONS.forEach(function(sec){
+    allSections().forEach(function(sec){
       var g = given[sec.key];
       u.perms[sec.key] = {
         see: g && typeof g.see === "boolean" ? g.see : defaults[sec.key].see,
         scope: g && ["own","dept","all"].indexOf(g.scope) !== -1
           ? g.scope : defaults[sec.key].scope
       };
+    });
+    /* صلاحيات خانات مدير التطبيق بتفضل محفوظة حتى لو الخانة
+       لسه ما اتحمّلتش من الجهاز وقت قراية الحساب */
+    Object.keys(given).forEach(function(k){
+      if(k.indexOf("custom-") === 0 && !u.perms[k]
+          && given[k] && typeof given[k] === "object"){
+        u.perms[k] = {
+          see: typeof given[k].see === "boolean" ? given[k].see : true,
+          scope: ["own","dept","all"].indexOf(given[k].scope) !== -1
+            ? given[k].scope : "own"
+        };
+      }
     });
     u.deptMode = u.deptMode === "custom" ? "custom" : "all";
     u.depts = Array.isArray(u.depts)
@@ -8583,7 +8730,11 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
       return !!(u.perms && u.perms.accounts && u.perms.accounts.see);
     if(u.qualityManager) return true;
     if(u.permMode === "all") return true;
-    return !!(u.perms && u.perms[key] && u.perms[key].see);
+    var p = u.perms && u.perms[key];
+    /* خانة مدير التطبيق الجديدة بتبان للكل لحد ما يقفلها
+       بنفسه من تحديد في الحسابات */
+    if(!p) return String(key).indexOf("custom-") === 0;
+    return !!p.see;
   }
   function scopeFor(u, key){
     if(!u || u.appManager || u.manageApp || u.qualityManager
@@ -8591,7 +8742,8 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
     var p = u.perms && u.perms[key];
     if(p && ["own","dept","all"].indexOf(p.scope) !== -1) return p.scope;
     var sec = sectionOf(key);
-    return sec ? sec.defScope : "all";
+    if(sec) return sec.defScope;
+    return String(key).indexOf("custom-") === 0 ? "own" : "all";
   }
   function deptAllowedFor(u, dept){
     if(!u || u.appManager || u.manageApp || u.qualityManager) return true;
@@ -8654,14 +8806,16 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
   }
   function firstAllowedPage(){
     var order = ["home","inspect","records","ncr","returns","analysis",
-      "complaints","audit","reports","accounts"];
+      "complaints","audit","reports","accounts"].concat(
+        (customPages || []).map(function(p){ return p.id; }));
     for(var i = 0; i < order.length; i++){
       if(canSeeSection(currentUser, order[i])) return order[i];
     }
     return "home";
   }
   function applyPermissionUI(){
-    document.querySelectorAll(".nav-item").forEach(function(b){
+    renderCustomNav();
+    document.querySelectorAll(".nav-item[data-page]").forEach(function(b){
       b.hidden = !canSeeSection(currentUser, b.getAttribute("data-page"));
     });
     if(currentUser && !canSeeSection(currentUser, "assistant")){
@@ -8682,6 +8836,10 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
     renderAudit();
     renderReports();
     if(canManageAccounts(currentUser)) renderAccounts();
+    renderCustomNav();
+    renderNavOrderList();
+    var openCustom = customPageByKey(currentPage);
+    if(openCustom) renderCustomPage(openCustom);
   }
 
   /* ---------- صفحة الحسابات (مدير التطبيق) ---------- */
@@ -8719,7 +8877,9 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
       b.classList.toggle("sel",
         b.getAttribute("data-perm-mode") === acctDraft.permMode);
     });
-    wrap.innerHTML = SECTIONS.map(function(sec){
+    wrap.innerHTML = allSections().map(function(sec){
+      if(!acctDraft.perms[sec.key])
+        acctDraft.perms[sec.key] = {see:true, scope:sec.defScope};
       var p = acctDraft.perms[sec.key];
       var on = sec.key === "accounts" ? !!p.see : (allMode || !!p.see);
       var locked = allMode && sec.key !== "accounts";
@@ -8798,8 +8958,9 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
       return t("الكل — يشوف كل حاجة في التطبيق", "All — sees everything in the app")
         + (u.perms.accounts.see
           ? t(" + صفحة الحسابات", " + Accounts page") : "");
-    var names = SECTIONS.filter(function(sec){
-      return u.perms[sec.key].see;
+    var names = allSections().filter(function(sec){
+      var p = u.perms[sec.key];
+      return p ? p.see : !!sec.custom;
     }).map(function(sec){ return t(sec.ar, sec.en); });
     return t("تحديد: ", "Custom: ")
       + (names.length ? names.join(" · ") : t("مش شايف حاجة", "sees nothing"));
@@ -8886,6 +9047,7 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
       .classList.toggle("on", !!acctDraft.manageApp);
     renderAcctPermList();
     renderAcctDeptList();
+    renderNavOrderList();
 
     var users = loadUsers();
     var groups = [
@@ -9071,6 +9233,8 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
       var scopeKey = ev.target.getAttribute
         && ev.target.getAttribute("data-perm-scope");
       if(scopeKey){
+        if(!acctDraft.perms[scopeKey])
+          acctDraft.perms[scopeKey] = {see:true, scope:"own"};
         acctDraft.perms[scopeKey].scope = ev.target.value;
         acctDraft.permsTouched = true;
       }
@@ -9083,6 +9247,8 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
       var permMode = el.getAttribute("data-perm-mode");
       var deptMode = el.getAttribute("data-dept-mode");
       if(permKey){
+        if(!acctDraft.perms[permKey])
+          acctDraft.perms[permKey] = {see:true, scope:"own"};
         acctDraft.perms[permKey].see = !acctDraft.perms[permKey].see;
         acctDraft.permsTouched = true;
         renderAcctPermList();
@@ -9630,6 +9796,1118 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
     renderAuthTexts();
   })();
 
+  /* ============================================================
+     خانات مدير التطبيق — مدير التطبيق (أو اللي معاه «يدير
+     التطبيق») بس هو اللي يزوّد خانة جديدة في القائمة اللي تحت
+     باسم يكتبه، ويختار مكانها جنب أي خانة (جنب NCR مثلاً)،
+     ويعيد ترتيب القائمة كلها من الأول وجديد من صفحة الحسابات.
+     جوّه الخانة الجديدة يزوّد خانات ومربعات: خانة كتابة، خانة
+     أرقام، اختيارات بأسماء يكتبها (مربعات أو دواير على مزاجه)،
+     مربع اختيار، تاريخ، ملحوظة/عنوان — ويعدّل ويمسح ويرتّب.
+     باقي الناس يملوا ويحفظوا بس، ما يغيّروش الشكل. الخانة
+     الجديدة بتبان للكل، ومدير التطبيق يقدر يقفلها على حد من
+     تحديد في الحسابات زي أي حاجة تانية. الحسابات بتفضل لمدير
+     التطبيق بس مهما كان مكانها في القائمة. كل ده محفوظ على
+     الجهاز مع باقي البيانات.
+     ============================================================ */
+  var customPages = [];
+  var navOrder = ["home","inspect","records","ncr","returns",
+    "analysis","complaints","audit","reports","accounts"];
+  var customDrafts = {};
+  var customBuilder = null;
+  var CUSTOM_TYPES = [
+    {key:"text",   ar:"خانة كتابة",    en:"Text box",      icon:"#i-pencil"},
+    {key:"number", ar:"خانة أرقام",    en:"Number box",    icon:"#i-gauge"},
+    {key:"choice", ar:"اختيارات",      en:"Choices",       icon:"#i-list"},
+    {key:"check",  ar:"مربع اختيار",   en:"Tick box",      icon:"#i-check-circle"},
+    {key:"date",   ar:"تاريخ",         en:"Date",          icon:"#i-calendar"},
+    {key:"note",   ar:"ملحوظة / عنوان",en:"Note / heading",icon:"#i-file"}
+  ];
+  function customTypeOf(key){
+    return CUSTOM_TYPES.filter(function(x){ return x.key === key; })[0]
+      || CUSTOM_TYPES[0];
+  }
+  function canBuildCustom(u){ return isAppManager(u); }
+  function newCustomId(prefix){
+    return prefix + Date.now().toString(36)
+      + Math.random().toString(36).slice(2, 7);
+  }
+  function customPageByKey(key){
+    if(!key || String(key).indexOf("custom-") !== 0) return null;
+    return (customPages || []).filter(function(p){
+      return p.id === key;
+    })[0] || null;
+  }
+  function allSections(){
+    return SECTIONS.concat((customPages || []).map(function(p){
+      return {key:p.id, ar:p.name, en:p.name, icon:"#i-layers",
+              data:true, defScope:"own", custom:true};
+    }));
+  }
+  function normalizeCustomPages(list){
+    return (Array.isArray(list) ? list : [])
+      .filter(function(p){
+        return p && typeof p === "object"
+          && String(p.id || "").indexOf("custom-") === 0
+          && String(p.name || "").trim();
+      })
+      .map(function(p){
+        p.name = String(p.name).trim();
+        p.link = (p.link === "defects" || p.link === "analysis")
+          ? p.link : "";
+        p.fields = (Array.isArray(p.fields) ? p.fields : [])
+          .filter(function(f){ return f && typeof f === "object" && f.id; })
+          .map(function(f){
+            f.type = customTypeOf(f.type).key;
+            f.label = String(f.label || "").trim()
+              || t(customTypeOf(f.type).ar, customTypeOf(f.type).en);
+            f.shape = f.shape === "circle" ? "circle" : "square";
+            f.options = (Array.isArray(f.options) ? f.options : [])
+              .map(function(o){ return String(o || "").trim(); })
+              .filter(Boolean);
+            return f;
+          });
+        p.records = (Array.isArray(p.records) ? p.records : [])
+          .filter(function(r){ return r && typeof r === "object"; })
+          .map(function(r){
+            r.id = String(r.id || newCustomId("rec-"));
+            r.values = (r.values && typeof r.values === "object")
+              ? r.values : {};
+            r.ownerEmail = String(r.ownerEmail || "");
+            r.ownerName = String(r.ownerName || "");
+            r.createdAt = +r.createdAt || Date.now();
+            return r;
+          });
+        return p;
+      });
+  }
+  function normalizeNavOrder(list){
+    var valid = {};
+    PAGE_KEYS.forEach(function(k){ valid[k] = true; });
+    (customPages || []).forEach(function(p){ valid[p.id] = true; });
+    var seen = {}, out = [];
+    (Array.isArray(list) ? list : []).forEach(function(k){
+      if(valid[k] && !seen[k]){ seen[k] = true; out.push(k); }
+    });
+    PAGE_KEYS.forEach(function(k){
+      if(!seen[k]){ seen[k] = true; out.push(k); }
+    });
+    (customPages || []).forEach(function(p){
+      if(!seen[p.id]){ seen[p.id] = true; out.push(p.id); }
+    });
+    return out;
+  }
+  function navLabelFor(key){
+    if(PAGES[key]) return lang === "en" ? PAGES[key].en : PAGES[key].ar;
+    var p = customPageByKey(key);
+    return p ? p.name : key;
+  }
+  function navIconFor(key){
+    if(PAGES[key]) return PAGES[key].icon;
+    return "#i-layers";
+  }
+  function navOrderIndex(key){
+    var i = (navOrder || []).indexOf(key);
+    return i === -1 ? 999 : i;
+  }
+  function applyNavOrder(){
+    var nav = document.getElementById("bottomNav");
+    if(!nav) return;
+    var items = Array.prototype.slice.call(
+      nav.querySelectorAll(".nav-item[data-page]"));
+    items.sort(function(a, b){
+      return navOrderIndex(a.getAttribute("data-page"))
+        - navOrderIndex(b.getAttribute("data-page"));
+    });
+    items.forEach(function(b){ nav.appendChild(b); });
+    var addBtn = document.getElementById("navAddCustom");
+    if(addBtn) nav.appendChild(addBtn);
+  }
+  function renderCustomNav(){
+    var wrap = document.getElementById("customPagesWrap");
+    var nav = document.getElementById("bottomNav");
+    if(!wrap || !nav) return;
+    var pages = customPages || [];
+    /* شيل صفحات وأزرار خانات اتمسحت */
+    Array.prototype.slice.call(wrap.querySelectorAll(".custom-page"))
+      .forEach(function(sec){
+        if(!customPageByKey(sec.id.replace(/^page-/, "")))
+          sec.remove();
+      });
+    Array.prototype.slice.call(
+      nav.querySelectorAll(".nav-item[data-custom]"))
+      .forEach(function(b){
+        if(!customPageByKey(b.getAttribute("data-page"))) b.remove();
+      });
+    var addBtn = document.getElementById("navAddCustom");
+    pages.forEach(function(p){
+      if(!document.getElementById("page-" + p.id)){
+        var sec = document.createElement("section");
+        sec.className = "page custom-page";
+        sec.id = "page-" + p.id;
+        wrap.appendChild(sec);
+      }
+      var btn = nav.querySelector(
+        '.nav-item[data-page="' + p.id + '"]');
+      if(!btn){
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-item";
+        btn.setAttribute("data-page", p.id);
+        btn.setAttribute("data-custom", "1");
+        btn.innerHTML = '<svg class="ic"><use href="#i-layers"/></svg>'
+          + '<span></span>';
+        btn.addEventListener("click", function(){
+          showPage(p.id);
+        });
+        nav.insertBefore(btn, addBtn || null);
+      }
+      btn.querySelector("span").textContent = p.name;
+      btn.title = p.name;
+      btn.hidden = !canSeeSection(currentUser, p.id);
+      btn.classList.toggle("active", currentPage === p.id);
+    });
+    if(addBtn){
+      addBtn.hidden = !canBuildCustom(currentUser);
+      var lbl = addBtn.querySelector("span");
+      if(lbl) lbl.textContent = t("إضافة خانة", "Add section");
+    }
+    applyNavOrder();
+  }
+  function visibleCustomRecords(page){
+    var u = currentUser;
+    var all = !u || u.appManager || u.manageApp || u.qualityManager
+      || u.permMode === "all" || scopeFor(u, page.id) === "all";
+    return page.records.filter(function(r){
+      return all || (u && r.ownerEmail === u.email);
+    });
+  }
+  function customStamp(ts){
+    var d = new Date(ts);
+    return d.getFullYear() + "/"
+      + String(d.getMonth() + 1).padStart(2, "0") + "/"
+      + String(d.getDate()).padStart(2, "0") + " · "
+      + String(d.getHours()).padStart(2, "0") + ":"
+      + String(d.getMinutes()).padStart(2, "0");
+  }
+  function customFieldInputHTML(page, f, value){
+    var mgr = canBuildCustom(currentUser);
+    var tools = "";
+    if(mgr){
+      var idx = page.fields.indexOf(f);
+      tools = '<div class="custom-field-tools">'
+        + '<span class="cft-type"><svg class="ic"><use href="'
+        + customTypeOf(f.type).icon + '"/></svg>'
+        + esc(t(customTypeOf(f.type).ar, customTypeOf(f.type).en))
+        + (f.type === "choice" || f.type === "check"
+            ? " · " + esc(f.shape === "circle"
+                ? t("دواير", "Circles") : t("مربعات", "Squares"))
+            : "")
+        + '</span>'
+        + '<button type="button" class="cft-btn" data-custom-move="'
+        + f.id + '|-1"' + (idx === 0 ? " disabled" : "")
+        + ' aria-label="' + esc(t("طلّع لفوق", "Move up"))
+        + '">↑</button>'
+        + '<button type="button" class="cft-btn" data-custom-move="'
+        + f.id + '|1"'
+        + (idx === page.fields.length - 1 ? " disabled" : "")
+        + ' aria-label="' + esc(t("نزّل لتحت", "Move down"))
+        + '">↓</button>'
+        + '<button type="button" class="cft-btn" data-custom-edit="'
+        + f.id + '" aria-label="'
+        + esc(t("تعديل الخانة", "Edit field"))
+        + '"><svg class="ic"><use href="#i-pencil"/></svg></button>'
+        + '<button type="button" class="cft-btn danger" '
+        + 'data-custom-del-field="' + f.id + '" aria-label="'
+        + esc(t("حذف الخانة", "Delete field"))
+        + '"><svg class="ic"><use href="#i-trash"/></svg></button>'
+        + '</div>';
+    }
+    var body = "";
+    if(f.type === "note"){
+      body = '<div class="custom-note">' + esc(f.label) + '</div>';
+      return '<div class="custom-field">' + tools + body + '</div>';
+    }
+    var label = '<label class="custom-label">'
+      + '<svg class="ic"><use href="' + customTypeOf(f.type).icon
+      + '"/></svg>' + esc(f.label) + '</label>';
+    if(f.type === "text"){
+      body = '<input type="text" class="custom-input" '
+        + 'data-custom-input="' + f.id + '" value="'
+        + esc(value || "") + '" placeholder="'
+        + esc(t("اكتب هنا…", "Write here…")) + '">';
+    } else if(f.type === "number"){
+      body = '<input type="number" inputmode="decimal" '
+        + 'class="custom-input" data-custom-input="' + f.id
+        + '" value="' + esc(value || "") + '" placeholder="0">';
+    } else if(f.type === "date"){
+      body = '<input type="date" class="custom-input" '
+        + 'data-custom-input="' + f.id + '" value="'
+        + esc(value || "") + '">';
+    } else if(f.type === "choice"){
+      body = '<div class="custom-shapes shape-' + f.shape + '">'
+        + f.options.map(function(o){
+            var sel = value === o;
+            return '<button type="button" class="custom-shape'
+              + (sel ? " sel" : "") + '" data-custom-choice="'
+              + f.id + '" data-value="' + esc(o)
+              + '" aria-pressed="' + (sel ? "true" : "false") + '">'
+              + (sel
+                  ? '<svg class="ic"><use href="#i-check"/></svg>'
+                  : "")
+              + '<span>' + esc(o) + '</span></button>';
+          }).join("")
+        + '</div>';
+    } else if(f.type === "check"){
+      var on = value === true || value === "true";
+      body = '<button type="button" class="custom-check shape-'
+        + f.shape + (on ? " sel" : "") + '" data-custom-check="'
+        + f.id + '" aria-pressed="' + (on ? "true" : "false") + '">'
+        + '<span class="custom-check-box">'
+        + '<svg class="ic"><use href="#i-check"/></svg></span>'
+        + '<span>' + esc(f.label) + '</span></button>';
+      return '<div class="custom-field">' + tools + body + '</div>';
+    }
+    return '<div class="custom-field">' + tools + label + body
+      + '</div>';
+  }
+  function customBuilderHTML(page){
+    var b = customBuilder;
+    var editing = !!b.editingFieldId;
+    var typeChips = CUSTOM_TYPES.map(function(ct){
+      return '<button type="button" class="chip'
+        + (b.type === ct.key ? " sel" : "")
+        + '" data-builder-type="' + ct.key + '">'
+        + '<svg class="ic"><use href="' + ct.icon + '"/></svg>'
+        + esc(t(ct.ar, ct.en)) + '</button>';
+    }).join("");
+    var shapeRow = "";
+    if(b.type === "choice" || b.type === "check"){
+      shapeRow = '<label class="custom-label">'
+        + '<svg class="ic"><use href="#i-layers"/></svg>'
+        + esc(t("الشكل: مربعات ولا دواير؟",
+                "Shape: squares or circles?")) + '</label>'
+        + '<div class="chips custom-shape-pick">'
+        + '<button type="button" class="chip'
+        + (b.shape !== "circle" ? " sel" : "")
+        + '" data-builder-shape="square"><span class="shape-demo square"></span>'
+        + esc(t("مربعات", "Squares")) + '</button>'
+        + '<button type="button" class="chip'
+        + (b.shape === "circle" ? " sel" : "")
+        + '" data-builder-shape="circle"><span class="shape-demo circle"></span>'
+        + esc(t("دواير", "Circles")) + '</button>'
+        + '</div>';
+    }
+    var optionsRow = "";
+    if(b.type === "choice"){
+      optionsRow = '<label class="custom-label">'
+        + '<svg class="ic"><use href="#i-list"/></svg>'
+        + esc(t("أسماء الاختيارات — كل اختيار في سطر",
+                "Choice names — one choice per line")) + '</label>'
+        + '<textarea class="custom-input custom-options" '
+        + 'id="builderOptions" rows="4" placeholder="'
+        + esc(t("مقبول\nمرفوض\nتحت المراجعة",
+                "Accepted\nRejected\nUnder review")) + '">'
+        + esc(b.optionsText || "") + '</textarea>';
+    }
+    return '<div class="card custom-builder">'
+      + '<div class="acct-form-title"><svg class="ic">'
+      + '<use href="#i-plus"/></svg><span>'
+      + esc(editing ? t("تعديل الخانة", "Edit field")
+                    : t("إضافة خانة جديدة جوّه «",
+                        "Add a new field inside “")
+          + (editing ? "" : page.name + "»"))
+      + '</span></div>'
+      + '<div class="chips custom-type-chips">' + typeChips + '</div>'
+      + '<label class="custom-label"><svg class="ic">'
+      + '<use href="#i-tag"/></svg>'
+      + esc(b.type === "note"
+          ? t("اكتب الملحوظة / العنوان", "Write the note / heading")
+          : t("اسم الخانة", "Field name")) + '</label>'
+      + '<input type="text" class="custom-input" id="builderLabel" '
+      + 'value="' + esc(b.label || "") + '" placeholder="'
+      + esc(t("اكتب الاسم اللي هيبان للناس…",
+              "Write the name people will see…")) + '">'
+      + shapeRow + optionsRow
+      + '<div class="acct-save-row">'
+      + '<button type="button" class="save-btn" '
+      + 'data-builder-save="1"><svg class="ic">'
+      + '<use href="#i-save"/></svg><span>'
+      + esc(editing ? t("حفظ التعديل", "Save changes")
+                    : t("إضافة الخانة", "Add the field"))
+      + '</span></button>'
+      + '<button type="button" class="acct-cancel" '
+      + 'data-builder-cancel="1">'
+      + esc(t("إلغاء", "Cancel")) + '</button>'
+      + '</div></div>';
+  }
+  function captureBuilderInputs(){
+    if(!customBuilder) return;
+    var l = document.getElementById("builderLabel");
+    if(l) customBuilder.label = l.value;
+    var o = document.getElementById("builderOptions");
+    if(o) customBuilder.optionsText = o.value;
+  }
+  function renderCustomPage(page){
+    if(!page) return;
+    var sec = document.getElementById("page-" + page.id);
+    if(!sec){ renderCustomNav(); sec =
+      document.getElementById("page-" + page.id); }
+    if(!sec) return;
+    var mgr = canBuildCustom(currentUser);
+    var draft = customDrafts[page.id]
+      || (customDrafts[page.id] = {});
+    var html = "";
+    if(mgr){
+      html += '<div class="card custom-manager-bar">'
+        + '<div class="cmb-title"><svg class="ic">'
+        + '<use href="#i-shield"/></svg>'
+        + esc(t("إنت مدير التطبيق — تقدر تزوّد خانات ومربعات هنا، "
+                + "وباقي الناس يملوا ويحفظوا بس",
+                "You are the App Manager — you can add fields and "
+                + "boxes here; everyone else only fills and saves"))
+        + '</div><div class="cmb-actions">'
+        + '<button type="button" class="small-btn" '
+        + 'data-custom-add-field="1"><svg class="ic">'
+        + '<use href="#i-plus"/></svg>'
+        + esc(t("إضافة خانة", "Add field")) + '</button>'
+        + '<button type="button" class="small-btn plain" '
+        + 'data-custom-rename="1"><svg class="ic">'
+        + '<use href="#i-pencil"/></svg>'
+        + esc(t("تعديل الاسم", "Rename")) + '</button>'
+        + '<button type="button" class="small-btn plain" '
+        + 'data-custom-link="1"><svg class="ic">'
+        + '<use href="#i-layers"/></svg>'
+        + esc(t("التفاعل مع النظام: ", "System link: ")
+            + customLinkLabel(page.link)) + '</button>'
+        + '<button type="button" class="small-btn plain" '
+        + 'data-custom-order="1"><svg class="ic">'
+        + '<use href="#i-sort"/></svg>'
+        + esc(t("ترتيب القائمة", "Menu order")) + '</button>'
+        + '<button type="button" class="acct-del" '
+        + 'data-custom-del-page="1"><svg class="ic">'
+        + '<use href="#i-trash"/></svg>'
+        + esc(t("حذف الخانة", "Delete section")) + '</button>'
+        + '</div></div>';
+      if(customBuilder && customBuilder.pageId === page.id)
+        html += customBuilderHTML(page);
+    }
+    var fillable = page.fields.filter(function(f){
+      return f.type !== "note";
+    });
+    html += '<div class="card">';
+    if(!page.fields.length){
+      html += '<div class="empty-note">'
+        + esc(mgr
+          ? t("لسه مفيش خانات هنا — دوس «إضافة خانة» وزوّد أول خانة أو مربع",
+              "No fields here yet — tap “Add field” and add the first field or box")
+          : t("لسه مفيش خانات هنا — مدير التطبيق هيزوّدها",
+              "No fields here yet — the App Manager will add them"))
+        + '</div>';
+    } else {
+      html += page.fields.map(function(f){
+        return customFieldInputHTML(page, f, draft[f.id]);
+      }).join("");
+      if(fillable.length){
+        html += '<button type="button" class="save-btn" '
+          + 'data-custom-save="1"><svg class="ic">'
+          + '<use href="#i-save"/></svg><span>'
+          + esc(t("حفظ", "Save")) + '</span></button>';
+      }
+    }
+    html += '</div>';
+    var recs = visibleCustomRecords(page);
+    html += '<h2 class="section-title"><svg class="ic">'
+      + '<use href="#i-history"/></svg>'
+      + esc(t("المحفوظ هنا", "Saved here"))
+      + ' (' + recs.length + ')</h2>';
+    if(!recs.length){
+      html += '<div class="card empty-note">'
+        + esc(t("لا يوجد محفوظ بعد", "Nothing saved yet"))
+        + '</div>';
+    } else {
+      html += recs.map(function(r){
+        var rows = page.fields.filter(function(f){
+          return f.type !== "note"
+            && r.values[f.id] !== undefined
+            && r.values[f.id] !== "" && r.values[f.id] !== null;
+        }).map(function(f){
+          var v = r.values[f.id];
+          if(f.type === "check")
+            v = (v === true || v === "true")
+              ? t("نعم ✓", "Yes ✓") : t("لا", "No");
+          if(f.type === "date") v = isoToSlash(String(v));
+          return '<div class="custom-rec-row"><b>'
+            + esc(f.label) + ':</b> ' + esc(v) + '</div>';
+        }).join("");
+        var canDel = mgr || (currentUser
+          && r.ownerEmail === currentUser.email);
+        return '<div class="entry-item"><div class="entry-head">'
+          + '<span class="e-icon"><svg class="ic">'
+          + '<use href="#i-layers"/></svg></span>'
+          + '<span class="e-title">' + esc(page.name)
+          + '<span class="e-meta">'
+          + esc(r.ownerName ? term(r.ownerName) + " · " : "")
+          + esc(customStamp(r.createdAt)) + '</span></span>'
+          + (canDel
+              ? '<button type="button" class="cft-btn danger" '
+                + 'data-custom-del-rec="' + r.id + '" aria-label="'
+                + esc(t("حذف المحفوظ", "Delete saved record"))
+                + '"><svg class="ic"><use href="#i-trash"/></svg>'
+                + '</button>'
+              : "")
+          + '</div>'
+          + (rows ? '<div class="entry-body">' + rows + '</div>' : "")
+          + '</div>';
+      }).join("");
+    }
+    sec.innerHTML = html;
+    sec.oninput = function(ev){
+      var id = ev.target.getAttribute
+        && ev.target.getAttribute("data-custom-input");
+      if(id) draft[id] = ev.target.value;
+    };
+    sec.onclick = function(ev){
+      var el = ev.target.closest ? ev.target.closest("button") : null;
+      if(!el || el.disabled) return;
+      handleCustomClick(page, el);
+    };
+  }
+  function requireBuilder(){
+    if(canBuildCustom(currentUser)) return true;
+    toast(t("الصلاحية دي لمدير التطبيق بس",
+            "This is for the App Manager only"));
+    return false;
+  }
+  function handleCustomClick(page, el){
+    var draft = customDrafts[page.id]
+      || (customDrafts[page.id] = {});
+    if(el.hasAttribute("data-custom-choice")){
+      var fid = el.getAttribute("data-custom-choice");
+      var val = el.getAttribute("data-value");
+      draft[fid] = draft[fid] === val ? "" : val;
+      renderCustomPage(page);
+      return;
+    }
+    if(el.hasAttribute("data-custom-check")){
+      var cid = el.getAttribute("data-custom-check");
+      draft[cid] = !(draft[cid] === true || draft[cid] === "true");
+      renderCustomPage(page);
+      return;
+    }
+    if(el.hasAttribute("data-custom-save")){
+      var has = page.fields.some(function(f){
+        if(f.type === "note") return false;
+        var v = draft[f.id];
+        return v !== undefined && v !== "" && v !== null
+          && v !== false;
+      });
+      if(!has){
+        toast(t("املأ خانة واحدة على الأقل قبل الحفظ",
+                "Fill at least one field before saving"));
+        return;
+      }
+      var values = {};
+      page.fields.forEach(function(f){
+        if(f.type !== "note" && draft[f.id] !== undefined)
+          values[f.id] = draft[f.id];
+      });
+      page.records.unshift({
+        id:newCustomId("rec-"), values:values,
+        ownerEmail:currentUser ? currentUser.email : "",
+        ownerName:currentUser ? currentUser.name : "",
+        createdAt:Date.now()
+      });
+      customDrafts[page.id] = {};
+      persistSoon();
+      renderCustomPage(page);
+      renderCustomAnalysis();
+      toast(t("اتحفظ في «", "Saved in “") + page.name + "» ✓");
+      return;
+    }
+    if(el.hasAttribute("data-custom-del-rec")){
+      var rid = el.getAttribute("data-custom-del-rec");
+      var rec = page.records.filter(function(r){
+        return r.id === rid;
+      })[0];
+      if(!rec) return;
+      if(!canBuildCustom(currentUser) && (!currentUser
+          || rec.ownerEmail !== currentUser.email)){
+        toast(t("ده محفوظ بتاع حد تاني",
+                "This saved record belongs to someone else"));
+        return;
+      }
+      confirmAction(
+        t("حذف المحفوظ ده من «", "Delete this saved record from “")
+          + page.name + t("»؟", "”?"),
+        t("🗑️ احذف", "🗑️ Delete"),
+        function(){
+          page.records = page.records.filter(function(r){
+            return r.id !== rid;
+          });
+          persistSoon();
+          renderCustomPage(page);
+          toast(t("اتحذف ✓", "Deleted ✓"));
+        });
+      return;
+    }
+    /* ---- من هنا ورايح: مدير التطبيق بس ---- */
+    if(el.hasAttribute("data-custom-add-field")){
+      if(!requireBuilder()) return;
+      customBuilder = {pageId:page.id, editingFieldId:"",
+        type:"text", label:"", shape:"square", optionsText:""};
+      renderCustomPage(page);
+      var li = document.getElementById("builderLabel");
+      if(li) li.focus();
+      return;
+    }
+    if(el.hasAttribute("data-builder-type")){
+      if(!requireBuilder()) return;
+      captureBuilderInputs();
+      customBuilder.type = el.getAttribute("data-builder-type");
+      renderCustomPage(page);
+      return;
+    }
+    if(el.hasAttribute("data-builder-shape")){
+      if(!requireBuilder()) return;
+      captureBuilderInputs();
+      customBuilder.shape = el.getAttribute("data-builder-shape");
+      renderCustomPage(page);
+      return;
+    }
+    if(el.hasAttribute("data-builder-cancel")){
+      customBuilder = null;
+      renderCustomPage(page);
+      return;
+    }
+    if(el.hasAttribute("data-builder-save")){
+      if(!requireBuilder()) return;
+      captureBuilderInputs();
+      var label = String(customBuilder.label || "").trim();
+      if(!label){
+        toast(t("اكتب اسم الخانة الأول",
+                "Write the field name first"));
+        var li2 = document.getElementById("builderLabel");
+        if(li2) li2.focus();
+        return;
+      }
+      var options = String(customBuilder.optionsText || "")
+        .split("\n").map(function(o){ return o.trim(); })
+        .filter(Boolean);
+      if(customBuilder.type === "choice" && options.length < 2){
+        toast(t("اكتب اختيارين على الأقل، كل اختيار في سطر",
+                "Write at least two choices, one per line"));
+        var oi = document.getElementById("builderOptions");
+        if(oi) oi.focus();
+        return;
+      }
+      if(customBuilder.editingFieldId){
+        var f = page.fields.filter(function(x){
+          return x.id === customBuilder.editingFieldId;
+        })[0];
+        if(f){
+          f.type = customBuilder.type;
+          f.label = label;
+          f.shape = customBuilder.shape === "circle"
+            ? "circle" : "square";
+          f.options = options;
+        }
+        toast(t("اتعدلت الخانة ✓", "Field updated ✓"));
+      } else {
+        page.fields.push({
+          id:newCustomId("f-"), type:customBuilder.type,
+          label:label,
+          shape:customBuilder.shape === "circle"
+            ? "circle" : "square",
+          options:options
+        });
+        toast(t("اتضافت خانة «", "Added the field “")
+          + label + "» ✓");
+      }
+      customBuilder = null;
+      persistSoon();
+      renderCustomPage(page);
+      return;
+    }
+    if(el.hasAttribute("data-custom-edit")){
+      if(!requireBuilder()) return;
+      var ef = page.fields.filter(function(x){
+        return x.id === el.getAttribute("data-custom-edit");
+      })[0];
+      if(!ef) return;
+      customBuilder = {pageId:page.id, editingFieldId:ef.id,
+        type:ef.type, label:ef.label, shape:ef.shape,
+        optionsText:(ef.options || []).join("\n")};
+      renderCustomPage(page);
+      window.scrollTo(0, 0);
+      return;
+    }
+    if(el.hasAttribute("data-custom-move")){
+      if(!requireBuilder()) return;
+      var parts = el.getAttribute("data-custom-move").split("|");
+      var idx = page.fields.findIndex(function(x){
+        return x.id === parts[0];
+      });
+      var to = idx + (+parts[1]);
+      if(idx < 0 || to < 0 || to >= page.fields.length) return;
+      var tmp = page.fields[idx];
+      page.fields[idx] = page.fields[to];
+      page.fields[to] = tmp;
+      persistSoon();
+      renderCustomPage(page);
+      return;
+    }
+    if(el.hasAttribute("data-custom-del-field")){
+      if(!requireBuilder()) return;
+      var df = page.fields.filter(function(x){
+        return x.id === el.getAttribute("data-custom-del-field");
+      })[0];
+      if(!df) return;
+      confirmAction(
+        t("حذف خانة «", "Delete the field “") + df.label
+          + t("» من «", "” from “") + page.name + t("»؟", "”?"),
+        t("🗑️ احذف الخانة", "🗑️ Delete field"),
+        function(){
+          page.fields = page.fields.filter(function(x){
+            return x.id !== df.id;
+          });
+          if(customDrafts[page.id])
+            delete customDrafts[page.id][df.id];
+          if(customBuilder
+              && customBuilder.editingFieldId === df.id)
+            customBuilder = null;
+          persistSoon();
+          renderCustomPage(page);
+          toast(t("اتحذفت الخانة ✓", "Field deleted ✓"));
+        });
+      return;
+    }
+    if(el.hasAttribute("data-custom-rename")){
+      if(!requireBuilder()) return;
+      openRenameCustomPage(page);
+      return;
+    }
+    if(el.hasAttribute("data-custom-link")){
+      if(!requireBuilder()) return;
+      openCustomLink(page);
+      return;
+    }
+    if(el.hasAttribute("data-custom-order")){
+      if(!requireBuilder()) return;
+      showPage("accounts");
+      setTimeout(function(){
+        var card = document.getElementById("navOrderCard");
+        if(card) card.scrollIntoView(
+          {behavior:"smooth", block:"start"});
+      }, 60);
+      return;
+    }
+    if(el.hasAttribute("data-custom-del-page")){
+      if(!requireBuilder()) return;
+      confirmAction(
+        t("حذف خانة «", "Delete the section “") + page.name
+          + t("» كلها من القائمة، بالخانات والمحفوظ اللي جواها؟",
+              "” completely from the menu, with its fields and "
+              + "saved records?"),
+        t("🗑️ احذف الخانة", "🗑️ Delete section"),
+        function(){
+          customPages = customPages.filter(function(p){
+            return p.id !== page.id;
+          });
+          navOrder = navOrder.filter(function(k){
+            return k !== page.id;
+          });
+          delete customDrafts[page.id];
+          if(customBuilder && customBuilder.pageId === page.id)
+            customBuilder = null;
+          persistSoon();
+          renderCustomNav();
+          renderHome();
+          renderNavOrderList();
+          showPage(firstAllowedPage());
+          toast(t("اتحذفت خانة «", "Deleted the section “")
+            + page.name + "» ✓");
+        });
+      return;
+    }
+  }
+  function customLinkLabel(link){
+    return link === "defects"
+      ? t("مع العيوب", "With defects")
+      : link === "analysis"
+        ? t("مع التحليل", "With analysis")
+        : t("لوحدها", "Standalone");
+  }
+  function customLinkOptionsHTML(selected){
+    return [["", t("لوحدها — خانة مستقلة",
+                   "Standalone — independent section")],
+            ["defects", t("تتفاعل مع العيوب — أسماء العيوب تظهر "
+                          + "في الفحص",
+                          "Interact with defects — defect names "
+                          + "appear in Inspection")],
+            ["analysis", t("تتفاعل مع التحليل — أعدادها تظهر في "
+                           + "صفحة التحليل",
+                           "Interact with analysis — its counts "
+                           + "appear on the Analysis page")]]
+      .map(function(o){
+        return '<option value="' + o[0] + '"'
+          + (o[0] === selected ? " selected" : "") + '>'
+          + esc(o[1]) + '</option>';
+      }).join("");
+  }
+  function openCustomLink(page){
+    openModal(t("التفاعل مع النظام", "System link"), "#i-layers",
+      '<p class="perm-note">'
+      + esc(t("خانة «", "The section “") + page.name
+          + t("» تتفاعل مع النظام ولا لوحدها؟ مع العيوب: أسماء "
+              + "العيوب المسجلة جواها تظهر في اختيارات نوع العيب "
+              + "في الفحص. مع التحليل: أعدادها تظهر في التحليل.",
+              "” — interact with the system or stand alone? With "
+              + "defects: defect names registered inside it appear "
+              + "in the defect-type choices in Inspection. With "
+              + "analysis: its counts appear in Analysis."))
+      + '</p>'
+      + '<select class="custom-input" id="customLinkSel">'
+      + customLinkOptionsHTML(page.link || "") + '</select>'
+      + '<div class="acct-save-row">'
+      + '<button type="button" class="save-btn" '
+      + 'id="customLinkBtn"><svg class="ic">'
+      + '<use href="#i-save"/></svg><span>'
+      + esc(t("حفظ", "Save")) + '</span></button>'
+      + '<button type="button" class="acct-cancel" '
+      + 'id="customLinkCancel">'
+      + esc(t("إلغاء", "Cancel")) + '</button></div>');
+    document.getElementById("customLinkCancel")
+      .addEventListener("click", closeModal);
+    document.getElementById("customLinkBtn")
+      .addEventListener("click", function(){
+        if(!requireBuilder()) return;
+        page.link =
+          document.getElementById("customLinkSel").value;
+        persistSoon();
+        closeModal();
+        renderCustomPage(page);
+        renderCustomAnalysis();
+        renderInspect();
+        toast(t("بقت خانة «", "The section “") + page.name
+          + t("» ", "” is now ") + customLinkLabel(page.link)
+          + " ✓");
+      });
+  }
+  /* أسماء العيوب من الخانات اللي بتتفاعل مع العيوب: اختيارات
+     كتبها مدير التطبيق، وأسماء اتسجلت في خانات كتابة، ومربعات
+     بأسماء العيوب — كلها تظهر في اختيارات نوع العيب في الفحص. */
+  function customDefectNames(){
+    var seen = {}, out = [];
+    function add(name){
+      var n = String(name || "").trim();
+      if(!n) return;
+      var k = n.toLowerCase();
+      if(seen[k]) return;
+      seen[k] = true;
+      out.push(n);
+    }
+    (customPages || []).forEach(function(p){
+      if(p.link !== "defects") return;
+      p.fields.forEach(function(f){
+        if(f.type === "choice")
+          (f.options || []).forEach(add);
+        if(f.type === "check") add(f.label);
+      });
+      p.records.forEach(function(r){
+        p.fields.forEach(function(f){
+          if(f.type === "text" || f.type === "choice")
+            add(r.values[f.id]);
+        });
+      });
+    });
+    return out;
+  }
+  function defectSuggestHTML(d, pi, di){
+    var names = customDefectNames();
+    var list = document.getElementById("defectNameList");
+    if(list) list.innerHTML = names.map(function(n){
+      return '<option value="' + esc(n) + '"></option>';
+    }).join("");
+    if(!names.length) return "";
+    return '<div class="defect-suggest">'
+      + '<span class="ds-label"><svg class="ic">'
+      + '<use href="#i-alert"/></svg>'
+      + esc(t("اختيارات العيوب:", "Defect choices:"))
+      + '</span>'
+      + names.map(function(n){
+          return '<button type="button" '
+            + 'class="defect-suggest-chip'
+            + (d.name === n ? " sel" : "") + '" '
+            + 'data-defect-suggest="' + pi + ":" + di + '" '
+            + 'data-name="' + esc(n) + '">'
+            + esc(n) + '</button>';
+        }).join("")
+      + '</div>';
+  }
+  /* الخانات اللي بتتفاعل مع التحليل: عدد المحفوظ ومجاميع
+     خانات الأرقام بتظهر في صفحة التحليل. */
+  function renderCustomAnalysis(){
+    var wrap = document.getElementById("customAnalysisWrap");
+    if(!wrap) return;
+    var pages = (customPages || []).filter(function(p){
+      return p.link === "analysis"
+        && canSeeSection(currentUser, p.id);
+    });
+    if(!pages.length){ wrap.innerHTML = ""; return; }
+    wrap.innerHTML = '<h2 class="section-title"><svg class="ic">'
+      + '<use href="#i-layers"/></svg>'
+      + esc(t("خانات بتتفاعل مع التحليل",
+              "Sections linked to analysis")) + '</h2>'
+      + pages.map(function(p){
+          var recs = visibleCustomRecords(p);
+          var sums = p.fields.filter(function(f){
+            return f.type === "number";
+          }).map(function(f){
+            var total = recs.reduce(function(acc, r){
+              var v = parseFloat(String(r.values[f.id] || "")
+                .replace(",", "."));
+              return acc + (isFinite(v) ? v : 0);
+            }, 0);
+            return '<div class="custom-rec-row"><b>'
+              + esc(f.label) + ':</b> '
+              + esc(parseFloat(total.toFixed(2))) + '</div>';
+          }).join("");
+          return '<div class="entry-item"><div class="entry-head">'
+            + '<span class="e-icon"><svg class="ic">'
+            + '<use href="#i-layers"/></svg></span>'
+            + '<span class="e-title">' + esc(p.name)
+            + '<span class="e-meta">'
+            + esc(t("محفوظ: ", "Saved: ")) + recs.length
+            + '</span></span>'
+            + '<button type="button" class="small-btn" '
+            + 'data-custom-analysis-go="' + p.id + '">'
+            + esc(t("افتح الخانة", "Open section"))
+            + '</button></div>'
+            + (sums ? '<div class="entry-body">' + sums
+                      + '</div>' : "")
+            + '</div>';
+        }).join("");
+    wrap.querySelectorAll("[data-custom-analysis-go]")
+      .forEach(function(b){
+        b.addEventListener("click", function(){
+          showPage(b.getAttribute("data-custom-analysis-go"));
+        });
+      });
+  }
+  function positionOptionsHTML(selectedAfter){
+    var opts = '<option value="__start">'
+      + esc(t("في أول القائمة خالص", "At the very start of the menu"))
+      + '</option>';
+    (navOrder || []).forEach(function(k){
+      opts += '<option value="' + esc(k) + '"'
+        + (k === selectedAfter ? " selected" : "") + '>'
+        + esc(t("بعد ", "After ") + navLabelFor(k)) + '</option>';
+    });
+    return opts;
+  }
+  function openAddCustomPage(){
+    if(!requireBuilder()) return;
+    var after = (navOrder || []).indexOf(currentPage) !== -1
+      ? currentPage : "reports";
+    openModal(t("إضافة خانة في القائمة", "Add a section to the menu"),
+      "#i-plus",
+      '<label class="custom-label"><svg class="ic">'
+      + '<use href="#i-tag"/></svg>'
+      + esc(t("اسم الخانة الجديدة", "Name of the new section"))
+      + '</label>'
+      + '<input type="text" class="custom-input" '
+      + 'id="customNewName" placeholder="'
+      + esc(t("اكتب الاسم… زي: معايرة، سلامة، متابعة",
+              "Write the name… e.g. Calibration, Safety"))
+      + '">'
+      + '<label class="custom-label"><svg class="ic">'
+      + '<use href="#i-sort"/></svg>'
+      + esc(t("مكانها في القائمة اللي تحت",
+              "Its place in the bottom menu")) + '</label>'
+      + '<select class="custom-input" id="customNewPos">'
+      + positionOptionsHTML(after) + '</select>'
+      + '<label class="custom-label"><svg class="ic">'
+      + '<use href="#i-layers"/></svg>'
+      + esc(t("تتفاعل مع النظام ولا لوحدها؟",
+              "Interact with the system, or stand alone?"))
+      + '</label>'
+      + '<select class="custom-input" id="customNewLink">'
+      + customLinkOptionsHTML("") + '</select>'
+      + '<p class="perm-note">'
+      + esc(t("لوحدها: خانة مستقلة. مع العيوب: أسماء العيوب اللي "
+              + "تسجلها جواها (اختيارات أو كتابة) تظهر في اختيارات "
+              + "نوع العيب في الفحص. مع التحليل: عدد المحفوظ فيها "
+              + "ومجاميع خانات الأرقام تظهر في صفحة التحليل. وتقدر "
+              + "تغيّر ده بعدين من جوّه الخانة.",
+              "Alone: an independent section. With defects: defect "
+              + "names you register inside it (choices or writing) "
+              + "appear in the defect-type choices in Inspection. "
+              + "With analysis: its saved count and number-field "
+              + "totals appear on the Analysis page. You can change "
+              + "this later from inside the section."))
+      + '</p>'
+      + '<p class="perm-note">'
+      + esc(t("الخانة هتبان في القائمة اللي تحت لكل الناس، وجواها "
+              + "إنت بس اللي تزوّد خانات ومربعات. وتقدر تقفلها على "
+              + "حد من تحديد في صفحة الحسابات، وتعيد ترتيب القائمة "
+              + "كلها من هناك.",
+              "The section will show in the bottom menu for "
+              + "everyone, and inside it only you add fields and "
+              + "boxes. You can switch it off for someone from "
+              + "Custom in Accounts, and reorder the whole menu "
+              + "from there."))
+      + '</p>'
+      + '<div class="acct-save-row">'
+      + '<button type="button" class="save-btn" '
+      + 'id="customCreateBtn"><svg class="ic">'
+      + '<use href="#i-plus"/></svg><span>'
+      + esc(t("إضافة الخانة", "Add the section"))
+      + '</span></button>'
+      + '<button type="button" class="acct-cancel" '
+      + 'id="customCreateCancel">'
+      + esc(t("إلغاء", "Cancel")) + '</button></div>');
+    var nameEl = document.getElementById("customNewName");
+    if(nameEl) nameEl.focus();
+    document.getElementById("customCreateCancel")
+      .addEventListener("click", closeModal);
+    document.getElementById("customCreateBtn")
+      .addEventListener("click", function(){
+        if(!requireBuilder()) return;
+        var name = nameEl.value.trim();
+        if(!name){
+          toast(t("اكتب اسم الخانة الأول",
+                  "Write the section name first"));
+          nameEl.focus();
+          return;
+        }
+        var pos = document.getElementById("customNewPos").value;
+        var page = {id:newCustomId("custom-"), name:name,
+                    fields:[], records:[],
+                    link:document.getElementById("customNewLink").value};
+        customPages.push(page);
+        if(pos === "__start"){
+          navOrder.unshift(page.id);
+        } else {
+          var i = navOrder.indexOf(pos);
+          if(i === -1) navOrder.push(page.id);
+          else navOrder.splice(i + 1, 0, page.id);
+        }
+        persistSoon();
+        closeModal();
+        renderCustomNav();
+        renderHome();
+        renderNavOrderList();
+        showPage(page.id);
+        toast(t("اتضافت خانة «", "Added the section “") + name
+          + t("» في القائمة ✓ — زوّد جواها خانات ومربعات",
+              "” to the menu ✓ — add fields and boxes inside it"));
+      });
+  }
+  function openRenameCustomPage(page){
+    openModal(t("تعديل اسم الخانة", "Rename the section"),
+      "#i-pencil",
+      '<label class="custom-label"><svg class="ic">'
+      + '<use href="#i-tag"/></svg>'
+      + esc(t("الاسم الجديد", "New name")) + '</label>'
+      + '<input type="text" class="custom-input" '
+      + 'id="customRenameName" value="' + esc(page.name) + '">'
+      + '<div class="acct-save-row">'
+      + '<button type="button" class="save-btn" '
+      + 'id="customRenameBtn"><svg class="ic">'
+      + '<use href="#i-save"/></svg><span>'
+      + esc(t("حفظ الاسم", "Save the name")) + '</span></button>'
+      + '<button type="button" class="acct-cancel" '
+      + 'id="customRenameCancel">'
+      + esc(t("إلغاء", "Cancel")) + '</button></div>');
+    var nameEl = document.getElementById("customRenameName");
+    if(nameEl){ nameEl.focus(); nameEl.select(); }
+    document.getElementById("customRenameCancel")
+      .addEventListener("click", closeModal);
+    document.getElementById("customRenameBtn")
+      .addEventListener("click", function(){
+        if(!requireBuilder()) return;
+        var name = nameEl.value.trim();
+        if(!name){
+          toast(t("اكتب الاسم الأول", "Write the name first"));
+          nameEl.focus();
+          return;
+        }
+        page.name = name;
+        persistSoon();
+        closeModal();
+        renderCustomNav();
+        renderHome();
+        renderNavOrderList();
+        showPage(page.id);
+        toast(t("بقى اسمها «", "It is now called “") + name + "» ✓");
+      });
+  }
+  /* ترتيب القائمة اللي تحت من الأول وجديد — مدير التطبيق بس،
+     من كارت في صفحة الحسابات. الحسابات بتفضل لمدير التطبيق
+     بس مهما كان مكانها. */
+  function renderNavOrderList(){
+    var card = document.getElementById("navOrderCard");
+    var list = document.getElementById("navOrderList");
+    if(!card || !list) return;
+    card.hidden = !canBuildCustom(currentUser);
+    if(card.hidden) return;
+    var order = normalizeNavOrder(navOrder);
+    navOrder = order;
+    list.innerHTML = order.map(function(k, i){
+      return '<div class="nav-order-row">'
+        + '<span class="nor-num">' + (i + 1) + '</span>'
+        + '<svg class="ic"><use href="' + navIconFor(k)
+        + '"/></svg>'
+        + '<span class="nor-name">' + esc(navLabelFor(k))
+        + (k === "accounts"
+            ? ' <span class="acct-chip">'
+              + esc(t("مدير التطبيق بس", "App Manager only"))
+              + '</span>' : "")
+        + (customPageByKey(k)
+            ? ' <span class="acct-chip ok">'
+              + esc(t("خانة إنت ضايفها", "Added by you"))
+              + '</span>' : "")
+        + '</span>'
+        + '<button type="button" class="cft-btn" '
+        + 'data-nav-move="' + k + '|-1"'
+        + (i === 0 ? " disabled" : "") + ' aria-label="'
+        + esc(t("طلّع ", "Move up ") + navLabelFor(k))
+        + '">↑</button>'
+        + '<button type="button" class="cft-btn" '
+        + 'data-nav-move="' + k + '|1"'
+        + (i === order.length - 1 ? " disabled" : "")
+        + ' aria-label="'
+        + esc(t("نزّل ", "Move down ") + navLabelFor(k))
+        + '">↓</button></div>';
+    }).join("");
+  }
+  (function initCustomSections(){
+    var addBtn = document.getElementById("navAddCustom");
+    if(addBtn) addBtn.addEventListener("click", openAddCustomPage);
+    var card = document.getElementById("navOrderCard");
+    if(card) card.addEventListener("click", function(ev){
+      var el = ev.target.closest ? ev.target.closest("button") : null;
+      if(!el || el.disabled
+          || !el.hasAttribute("data-nav-move")) return;
+      if(!requireBuilder()) return;
+      var parts = el.getAttribute("data-nav-move").split("|");
+      var idx = navOrder.indexOf(parts[0]);
+      var to = idx + (+parts[1]);
+      if(idx < 0 || to < 0 || to >= navOrder.length) return;
+      var tmp = navOrder[idx];
+      navOrder[idx] = navOrder[to];
+      navOrder[to] = tmp;
+      persistSoon();
+      applyNavOrder();
+      renderNavOrderList();
+      renderHome();
+      toast(t("بقى «", "“") + navLabelFor(parts[0])
+        + t("» رقم ", "” is now number ") + (to + 1)
+        + t(" في القائمة ✓", " in the menu ✓"));
+    });
+  })();
+
   /* ---------- Permanent on-device storage ----------
      Everything Karim records or leaves open — inspection records,
      NCR cases, return requests, complaints, audits, calibration
@@ -9689,6 +10967,7 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
         ? returnsList.indexOf(pendingReturnForNcr) : -1,
       selectedRetNcrNumber:selectedRetNcrNumber,
       selectedPriority:selectedPriority, auditState:auditState,
+      customPages:customPages, navOrder:navOrder,
       ncrFormOpen:ncrFormOpen,
       inputs:inputs, freeMeta:freeMeta
     };
@@ -9802,6 +11081,8 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
     complaintsList = objs(s.complaintsList);
     auditsList = objs(s.auditsList);
     calTools = objs(s.calTools);
+    customPages = normalizeCustomPages(s.customPages);
+    navOrder = normalizeNavOrder(s.navOrder);
     notifications = arr(s.notifications).filter(function(n){
       return n && typeof n === "object";
     }).slice(0, 50);
@@ -9915,6 +11196,8 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
     renderNcrPhotos();
     if(canManageAccounts(currentUser)) renderAccounts();
     applyPermissionUI();
+    renderCustomNav();
+    renderNavOrderList();
     syncStaticValues();
     showPage(firstAllowedPage());
   }
