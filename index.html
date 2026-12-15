@@ -24,7 +24,24 @@
 <title>Smart QC — نظام ضبط الجودة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&display=swap" rel="stylesheet"></noscript>
+<style>
+/* شاشة الفتح: الشعار يبان على طول بدل صفحة بيضا فاضية
+   لحد ما التطبيق يجهز، وبعدين تختفي لوحدها. */
+html{background:#f6f7f9}
+html[data-theme="dark"]{background:#0d1622}
+#splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#f6f7f9;transition:opacity .3s ease}
+html[data-theme="dark"] #splash{background:#0d1622}
+#splash.hide{opacity:0;pointer-events:none}
+#splash svg{width:92px;height:92px}
+#splash .s-name{font-family:"Cairo",system-ui,sans-serif;font-size:24px;font-weight:900;color:#0e2a3f;line-height:1}
+html[data-theme="dark"] #splash .s-name{color:#e8f0f8}
+#splash .s-name span{color:#386da6}
+#splash .s-spin{width:30px;height:30px;border-radius:50%;border:3.5px solid #d2e0ee;border-top-color:#386da6;animation:sSpin .8s linear infinite}
+@keyframes sSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#splash .s-spin{animation:none}#splash{transition:none}}
+</style>
 <style>
 :root{
   --teal-900:#0e2a3f; --teal-800:#386da6; --teal-700:#4378ae; --green:#4378ae; --green-2:#527fae;
@@ -2019,6 +2036,18 @@ html[data-theme="dark"] .pn-label{color:var(--ink)}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <svg viewBox="0 0 100 100"><defs><linearGradient id="splashBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b63e5"/><stop offset="1" stop-color="#073f9e"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#splashBlue)"/><path d="M50 10 79 27v31L50 74 21 58V27z" fill="#fff"/><path d="m35 43 10 10 21-23" fill="none" stroke="#0b4fd6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><text x="50" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#fff">QC</text></svg>
+  <div class="s-name">Smart <span>QC</span></div>
+  <div class="s-spin"></div>
+</div>
+<script>
+/* لو حصل أي عطل في التحميل، شاشة الفتح ما تحجبش التطبيق */
+window.__splashFailsafe = setTimeout(function(){
+  var sp = document.getElementById("splash");
+  if(sp) sp.remove();
+}, 6000);
+</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8V11c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V5.8z"/><path d="m9 11.6 2.1 2.1L15.4 9.4"/></symbol>
@@ -3759,9 +3788,19 @@ html[data-theme="dark"] .pn-label{color:var(--ink)}
       cp = customPageByKey(page);
     }
     if(!PAGES[page] && !cp){ page = "home"; }
-    if(page === "accounts") renderAccounts();
-    if(page === "inspect") renderInspect();
-    if(page === "analysis") renderAnalysis();
+    /* كل صفحة بتترسم أول ما تتفتح بس، مش كل الصفحات والرسوم
+       مرة واحدة عند فتح التطبيق — كده الفتح يبقى سريع،
+       وكل صفحة تلاقي بياناتها طازة لما تدخلها. */
+    if(page === "home") renderHome();
+    else if(page === "inspect") renderInspect();
+    else if(page === "records") renderRecords();
+    else if(page === "ncr"){ renderWhys(); renderNcrRecords(); renderNcrPhotos(); }
+    else if(page === "analysis") renderAnalysis();
+    else if(page === "returns") renderReturns();
+    else if(page === "complaints") renderComplaints();
+    else if(page === "audit"){ renderAudit(); renderCal(); }
+    else if(page === "reports") renderReports();
+    else if(page === "accounts"){ renderAccounts(); renderNavOrderList(); }
     if(cp) renderCustomPage(cp);
     var prevPage = currentPage;
     currentPage = page;
@@ -6105,8 +6144,10 @@ html[data-theme="dark"] .pn-label{color:var(--ink)}
     toast(t("اتمسحت الدايرة — المساعد موجود في الصفحة الرئيسية، دوس عليه هناك وهيرجع لك تاني",
             "The circle is removed — the assistant is on the home page; tap it there and it will come back"));
   }
+  var chatRendered = false;
   function setAiPanel(open){
     if(open && !aiSummoned) return;
+    if(open && !chatRendered){ chatRendered = true; renderChat(); }
     aiOpen = open;
     var panel = document.getElementById("aiPanel");
     var fab = document.getElementById("aiFab");
@@ -8574,24 +8615,12 @@ html[data-theme="dark"] .pn-label{color:var(--ink)}
       el.textContent = lang==="en" ? el.getAttribute("data-en") : el.getAttribute("data-ar");
     });
     var scrollY = window.scrollY || 0;
+    /* الصفحة المفتوحة بس بتترسم باللغة الجديدة، وباقي الصفحات
+       بتترسم بلغتها أول ما تتفتح (showPage) — من غير ما نرسم
+       التطبيق كله عند كل تبديل لغة. */
     showPage(currentPage);
-    renderInspect();
-    renderWhys();
-    renderRecords();
-    renderChat();
-    renderHome();
-    renderAnalysis();
-    renderReturns();
-    renderComplaints();
-    renderAudit();
-    renderCal();
-    renderReports();
-    renderNcrRecords();
-    renderNcrPhotos();
-    if(canManageAccounts(currentUser)) renderAccounts();
+    if(chatRendered) renderChat();
     applyPermissionUI();
-    renderCustomNav();
-    renderNavOrderList();
     syncStaticValues();
     translateAriaLabels();
     var toastEl = document.getElementById("toast");
@@ -11222,8 +11251,19 @@ html[data-theme="dark"] .pn-label{color:var(--ink)}
     return true;
   }
   var restoredData = loadPersisted();
-  try{ persistHash = JSON.stringify(collectState()); }
-  catch(e){ persistHash = ""; }
+  /* بصمة الحالة المحفوظة بتتحسب في وقت فاضي بعد الفتح، مش
+     وهي بتحجب أول رسمة — مع صور كتير الحساب ده تقيل. */
+  persistHash = "";
+  (function schedulePersistHash(){
+    function compute(){
+      if(persistDirty) return;
+      try{ persistHash = JSON.stringify(collectState()); }
+      catch(e){ persistHash = ""; }
+    }
+    if(window.requestIdleCallback)
+      window.requestIdleCallback(compute, {timeout: 2500});
+    else setTimeout(compute, 1200);
+  })();
   /* Save after every tap and keystroke (debounced), catch async
      changes like a photo finishing loading with a slow check,
      and flush the moment the app is hidden or closed. */
@@ -11245,29 +11285,28 @@ html[data-theme="dark"] .pn-label{color:var(--ink)}
   window.addEventListener("pagehide", persistNow);
   window.addEventListener("beforeunload", persistNow);
 
+  /* الفتح السريع: الصفحة الأولى (أو شاشة الدخول) بس بتترسم
+     دلوقتي، وكل صفحة تانية بتترسم أول ما تتفتح من showPage،
+     والمحادثة أول ما لوحة المساعد تتفتح. */
   if(restoredData && lang === "en"){
     applyLang();
+    showPage(firstAllowedPage());
   } else {
-    renderInspect();
-    renderWhys();
-    renderRecords();
-    renderChat();
-    renderHome();
-    renderAnalysis();
-    renderReturns();
-    renderComplaints();
-    renderAudit();
-    renderCal();
-    renderReports();
-    renderNcrRecords();
-    renderNcrPhotos();
-    if(canManageAccounts(currentUser)) renderAccounts();
     applyPermissionUI();
-    renderCustomNav();
-    renderNavOrderList();
     syncStaticValues();
     showPage(firstAllowedPage());
   }
+  (function hideSplash(){
+    clearTimeout(window.__splashFailsafe);
+    var sp = document.getElementById("splash");
+    if(!sp) return;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        sp.classList.add("hide");
+        setTimeout(function(){ sp.remove(); }, 350);
+      });
+    });
+  })();
 })();
 </script>
 </body>
