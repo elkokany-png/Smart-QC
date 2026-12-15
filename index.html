@@ -8853,7 +8853,9 @@ html[data-theme="dark"] .pn-label{color:var(--ink)}
   }
   function refreshAllDataViews(){
     applyPermissionUI();
+    updateUserBar();
     renderHome();
+    renderInspect();
     renderRecords();
     renderAnalysis();
     renderNcrRecords();
@@ -8861,11 +8863,50 @@ html[data-theme="dark"] .pn-label{color:var(--ink)}
     renderComplaints();
     renderAudit();
     renderReports();
-    if(canManageAccounts(currentUser)) renderAccounts();
+    renderAccounts();
     renderCustomNav();
     renderNavOrderList();
     var openCustom = customPageByKey(currentPage);
     if(openCustom) renderCustomPage(openCustom);
+    updateUserBar();
+  }
+  /* أي تعديل في الحسابات (مسمى / صلاحيات / أقسام) بيبان على
+     طول في البرنامج كله من غير خروج ولا إعادة تحميل: الجلسة
+     الحالية بتتقرأ من جديد من الحسابات المحفوظة نفسها، فالشريط
+     اللي تحت في الرئيسية والقائمة وكل الصفحات ياخدوا المسمى
+     والصلاحيات الجداد في نفس اللحظة، ويفضلوا كده بعد إعادة
+     التحميل لأنهم جايين من المحفوظ أصلاً. ولو التعديل شال
+     من صاحب الجلسة الصفحة اللي هو واقف عليها، بيتنقل لأول
+     صفحة مسموحة له بدل ما يفضل واقف في صفحة اتقفلت عليه. */
+  function syncCurrentUserFromAccounts(prevTitle){
+    if(!currentUser){ updateUserBar(); return false; }
+    var email = currentUser.email;
+    var fresh = loadUsers().filter(function(u){
+      return u.email === email;
+    })[0];
+    if(!fresh || !fresh.hash){
+      currentUser = null;
+      storeRemove(SESSION_STORE);
+      updateUserBar();
+      applyPermissionUI();
+      return false;
+    }
+    currentUser = fresh;
+    /* خانة منشئ الحالة في NCR: لو كانت مليانة بالمسمى القديم
+       واسم صاحب الجلسة، تاخد المسمى الجديد على طول */
+    var roleEl = document.getElementById("ncrCreator");
+    var nameEl = document.getElementById("ncrCreatorName");
+    if(roleEl && nameEl && prevTitle && roleEl.value === prevTitle
+        && nameEl.value.trim() === String(currentUser.name || "").trim()){
+      roleEl.value = ["مدير الجودة","مشرف الجودة","مفتش الجودة"]
+        .indexOf(currentUser.title) !== -1 ? currentUser.title : "";
+      syncNcrWhoFromCreator();
+    }
+    refreshAllDataViews();
+    if(currentPage && !canSeeSection(currentUser, currentPage))
+      showPage(firstAllowedPage());
+    updateUserBar();
+    return true;
   }
 
   /* ---------- صفحة الحسابات (مدير التطبيق) ---------- */
@@ -9175,16 +9216,14 @@ html[data-theme="dark"] .pn-label{color:var(--ink)}
     user.depts = acctDraft.depts.slice();
     user.enteredBy = currentUser.email;
     if(!existing) users.push(user);
+    var prevTitle = currentUser.title || currentUser.role || "";
     saveUsers(users);
-    var isSelf = currentUser && email === currentUser.email;
     acctDraft = newAcctDraft();
     acctError("");
-    if(isSelf){
-      currentUser = normalizeUser(JSON.parse(JSON.stringify(user)));
-    }
-    renderAccounts();
-    applyPermissionUI();
-    updateUserBar();
+    /* سواء التعديل على حساب صاحب الجلسة نفسه أو على حساب
+       حد تاني: الجلسة والشريط اللي تحت وكل الصفحات بيتزامنوا
+       من الحسابات المحفوظة على طول */
+    syncCurrentUserFromAccounts(prevTitle);
     toast(existing
       ? t("اتحفظ تعديل حساب ", "Saved the changes to ") + email + " ✓"
       : t("اتضاف الإيميل ", "Added the email ") + email
@@ -9228,8 +9267,8 @@ html[data-theme="dark"] .pn-label{color:var(--ink)}
         }));
         if(acctDraft && acctDraft.editingEmail === email)
           acctDraft = newAcctDraft();
-        renderAccounts();
-        applyPermissionUI();
+        syncCurrentUserFromAccounts(
+          currentUser ? (currentUser.title || currentUser.role || "") : "");
         toast(t("اتحذف حساب ", "Deleted the account of ") + email + " ✓");
       });
   }
