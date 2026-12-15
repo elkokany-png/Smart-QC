@@ -3,7 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>
+/* الدارك واللايت: الاختيار المحفوظ على الجهاز بيشتغل من أول
+   لحظة قبل ما الصفحة ترسم، ولو مفيش اختيار محفوظ بيتبع وضع
+   الجهاز نفسه. الزرار اللي فوق بيبدّل بينهم في أي وقت. */
+(function(){
+  var theme = "";
+  try{ theme = window.localStorage.getItem("smartqc-theme-v1") || ""; }catch(e){}
+  if(theme !== "dark" && theme !== "light"){
+    try{
+      theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark" : "light";
+    }catch(e){ theme = "light"; }
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230b4fd6%27/%3E%3Cpath d=%27M50 12 78 28v30L50 74 22 58V28z%27 fill=%27white%27/%3E%3Cpath d=%27m36 43 10 10 20-22%27 fill=%27none%27 stroke=%27%230b4fd6%27 stroke-width=%279%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Ctext x=%2750%27 y=%2794%27 text-anchor=%27middle%27 font-family=%27Arial%27 font-size=%2724%27 font-weight=%27900%27 fill=%27white%27%3EQC%3C/text%3E%3C/svg%3E">
 <title>Smart QC — نظام ضبط الجودة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1614,6 +1630,224 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
   font-size:11.5px;font-weight:900;border-radius:999px;padding:5px 10px;min-height:30px;
 }
 .user-bar .ub-logout svg{width:14px;height:14px}
+
+/* ===== الدارك واللايت =====
+   زرار واحد فوق جنب زرار English (ونفس الزرار في صفحة
+   تسجيل الدخول) بيبدّل الصفحة كلها بين اللايت والدارك:
+   نفس الأزرق بتاع التطبيق، بس في الدارك الخلفية كحلي
+   غامق والكروت أفتح منها حاجة بسيطة والكلام أبيض مزرق.
+   الاختيار بيتحفظ على الجهاز وبيفضل زي ما هو بعد القفل. */
+.top-actions{display:flex;align-items:center;gap:7px;flex:none}
+.theme-btn{
+  display:flex;align-items:center;gap:6px;background:#fff;color:var(--green-ink);
+  font-weight:800;font-size:12.5px;padding:6px 11px;border-radius:999px;
+  min-height:34px;box-shadow:var(--shadow);
+}
+.theme-btn svg{width:17px;height:17px}
+.auth-actions{display:flex;align-items:center;gap:7px;margin-inline-start:auto;flex:none}
+.auth-actions .auth-lang{margin-inline-start:0}
+.auth-theme{
+  display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);color:#fff;
+  border:1px solid rgba(255,255,255,.45);font-weight:800;font-size:13px;
+  padding:7px 13px;border-radius:999px;min-height:36px;
+}
+.auth-theme svg{width:16px;height:16px}
+@media (max-width:380px){
+  .theme-btn{padding:6px 9px}
+  .brand .sub{display:none}
+}
+
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --teal-900:#0a1420; --teal-800:#7fb0dd; --teal-700:#6ea3d6;
+  --green:#7fb0dd; --green-2:#527fae;
+  --ink:#e9f0f8; --muted:#a3b4c7; --bg:#0d1622; --card:#17263a; --line:#2b3e57;
+  --blue-bg:#17263a; --blue:#e9f0f8; --green-bg:#1e3552; --green-ink:#a9cdf2;
+  --red-bg:#402127; --red:#ff9a8a; --amber-bg:#3d3117; --amber:#f4c95d;
+  --shadow:0 3px 14px rgba(0,0,0,.38);
+}
+html[data-theme="dark"] body{background:#08111c}
+html[data-theme="dark"] .phone{background:#0d1622;box-shadow:0 0 40px rgba(0,0,0,.55)}
+html[data-theme="dark"] .bell,
+html[data-theme="dark"] .lang-btn,
+html[data-theme="dark"] .theme-btn{background:var(--card);color:var(--green-ink)}
+html[data-theme="dark"] .bell .dot{border-color:var(--card)}
+html[data-theme="dark"] .counter{background:var(--card)}
+html[data-theme="dark"] .c-inspected{background:var(--card)}
+html[data-theme="dark"] .c-accepted{background:var(--green-bg)}
+html[data-theme="dark"] .c-rejected{background:var(--red-bg)}
+html[data-theme="dark"] .counter.neutral{background:var(--card)}
+html[data-theme="dark"] .counter.neutral.high-reject{background:var(--red-bg)}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .chart-card,
+html[data-theme="dark"] .rec-item,
+html[data-theme="dark"] .entry-item,
+html[data-theme="dark"] .audit-item,
+html[data-theme="dark"] .report-row,
+html[data-theme="dark"] .report-result-card,
+html[data-theme="dark"] .report-summary .rs-box,
+html[data-theme="dark"] .quick-item,
+html[data-theme="dark"] .product-card,
+html[data-theme="dark"] .defect-card,
+html[data-theme="dark"] .fishbone-card,
+html[data-theme="dark"] .case-desc-frame,
+html[data-theme="dark"] .approval-card,
+html[data-theme="dark"] .user-bar,
+html[data-theme="dark"] .ncr-filter,
+html[data-theme="dark"] .records-filter-field,
+html[data-theme="dark"] .dept-picker-frame,
+html[data-theme="dark"] .search-box,
+html[data-theme="dark"] .dept-select-wrap,
+html[data-theme="dark"] .seg{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .approval-item,
+html[data-theme="dark"] .ncr-filter-field,
+html[data-theme="dark"] .dept-picker-empty{background:#122034}
+html[data-theme="dark"] .ncr-filter-field.active,
+html[data-theme="dark"] .records-filter-field.active{background:#1c3350}
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .dept-tab,
+html[data-theme="dark"] .dept-chip,
+html[data-theme="dark"] .auth-role{background:#122034;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .seg .chip{background:transparent}
+html[data-theme="dark"] .chip.sel,
+html[data-theme="dark"] .dept-tab.sel,
+html[data-theme="dark"] .dept-chip.sel,
+html[data-theme="dark"] .auth-role.sel{background:linear-gradient(135deg,#527fae,#386da6);color:#fff;border-color:transparent}
+html[data-theme="dark"] .chip.sel-bad{background:#b3261e;border-color:#b3261e;color:#fff}
+html[data-theme="dark"] .chip.sel-na{background:#46586e;border-color:#46586e;color:#fff}
+html[data-theme="dark"] .tab-add,
+html[data-theme="dark"] .btn-add{border-color:#33506f}
+html[data-theme="dark"] .btn-del,
+html[data-theme="dark"] .reject-btn,
+html[data-theme="dark"] .user-bar .ub-logout{background:var(--red-bg);border-color:#6e3540}
+html[data-theme="dark"] .small-btn,
+html[data-theme="dark"] .quick-btn,
+html[data-theme="dark"] .add-product-btn,
+html[data-theme="dark"] .export-bar .save-btn.secondary,
+html[data-theme="dark"] .ncr-save-row .save-btn.secondary,
+html[data-theme="dark"] .ret-save-row .save-btn.secondary,
+html[data-theme="dark"] .pdf-action.secondary{background:#122034;color:var(--green-ink);border-color:#33506f}
+html[data-theme="dark"] .small-btn.plain,
+html[data-theme="dark"] .confirm-actions .confirm-no,
+html[data-theme="dark"] .export-btn,
+html[data-theme="dark"] .report-action-btn{background:var(--card);color:var(--green-ink);border-color:var(--line)}
+html[data-theme="dark"] .report-action-btn.primary{background:linear-gradient(135deg,#527fae,#386da6);color:#fff;border-color:transparent}
+html[data-theme="dark"] .defect-select{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .defect-select.sel{background:#1c3350}
+html[data-theme="dark"] .defect-select .ds-check{border-color:#4a607c}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea{color:var(--ink)}
+html[data-theme="dark"] .ncr-row input[type="text"],
+html[data-theme="dark"] .ncr-row input[type="number"],
+html[data-theme="dark"] .ncr-row input[type="date"],
+html[data-theme="dark"] .ncr-row select,
+html[data-theme="dark"] .ncr-row textarea,
+html[data-theme="dark"] .ncr-bottom input,
+html[data-theme="dark"] .ncr-bottom select,
+html[data-theme="dark"] .why-row input,
+html[data-theme="dark"] .why-row textarea,
+html[data-theme="dark"] .affected-row input,
+html[data-theme="dark"] .defect-name,
+html[data-theme="dark"] .treatment textarea,
+html[data-theme="dark"] .barcode-row input,
+html[data-theme="dark"] .product-name-frame input[type="text"],
+html[data-theme="dark"] .auth-input-wrap input,
+html[data-theme="dark"] .ai-set-field input,
+html[data-theme="dark"] .shift-select,
+html[data-theme="dark"] .chat-input-wrap{background:#0f1d30;border-color:var(--line)}
+html[data-theme="dark"] .field-card input[type="text"],
+html[data-theme="dark"] .field-card select,
+html[data-theme="dark"] .search-box input,
+html[data-theme="dark"] .chat-input-wrap input,
+html[data-theme="dark"] .counter input,
+html[data-theme="dark"] .case-desc-row input,
+html[data-theme="dark"] .case-desc-row textarea,
+html[data-theme="dark"] .dept-select-wrap select,
+html[data-theme="dark"] .ncr-filter-control select,
+html[data-theme="dark"] .records-filter-control select,
+html[data-theme="dark"] .records-filter-control input[type="date"]{background:transparent}
+html[data-theme="dark"] .case-desc-row input:focus,
+html[data-theme="dark"] .case-desc-row textarea:focus{background:#12253d}
+html[data-theme="dark"] .case-desc-row .cd-label{background:#122034}
+html[data-theme="dark"] .product-name-frame{background:#101f33;border-color:#386da6}
+html[data-theme="dark"] .product-name-frame input[type="text"]{border-color:#33506f}
+html[data-theme="dark"] .defect-name{border-color:#6e3540}
+html[data-theme="dark"] .defect-block{border-top-color:#5a343c}
+html[data-theme="dark"] .why-q{background:#122034;border-color:var(--line)}
+html[data-theme="dark"] .why-cols span{background:#2c4f78}
+html[data-theme="dark"] .shift-select.open,
+html[data-theme="dark"] .shift-option:active,
+html[data-theme="dark"] .shift-option.sel,
+html[data-theme="dark"] .dept-picker-option:active,
+html[data-theme="dark"] .dept-picker-option.sel,
+html[data-theme="dark"] .ncr-record:active,
+html[data-theme="dark"] .export-btn:active{background:#1c3350}
+html[data-theme="dark"] .shift-options,
+html[data-theme="dark"] .shift-option,
+html[data-theme="dark"] .dept-picker-list,
+html[data-theme="dark"] .dept-picker-option{background:var(--card)}
+html[data-theme="dark"] .dept-picker-btn{background:#122034}
+html[data-theme="dark"] .dept-picker-btn .dp-chev{background:#0f1d30;border-color:#33506f}
+html[data-theme="dark"] .shift-ic.morning{background:#3d3117;color:#f4c95d}
+html[data-theme="dark"] .shift-ic.evening{background:#402a17;color:#ffb37a}
+html[data-theme="dark"] .shift-ic.night{background:#26264d;color:#b9bcff}
+html[data-theme="dark"] .rec-detail{background:#122034}
+html[data-theme="dark"] .entry-body,
+html[data-theme="dark"] .rr-stats{color:#c3d2e3}
+html[data-theme="dark"] .rec-chev{color:#7d90a8}
+html[data-theme="dark"] .defect-bar-track,
+html[data-theme="dark"] .score-track{background:#243850}
+html[data-theme="dark"] .bottom-nav{background:#101d2e;border-top-color:var(--line);box-shadow:0 -6px 22px rgba(0,0,0,.45)}
+html[data-theme="dark"] .nav-item{color:#93a7bd}
+html[data-theme="dark"] .nav-item.active{background:var(--green-bg);color:var(--green-ink)}
+html[data-theme="dark"] .toast{background:#243850;color:#fff}
+html[data-theme="dark"] .chat-input-bar{background:#0d1622}
+html[data-theme="dark"] .msg.bot .bubble{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .mic-btn.listening{background:var(--red-bg)}
+html[data-theme="dark"] .ai-panel{background:#0f1d30;border-color:var(--line)}
+html[data-theme="dark"] .ai-foot{background:#0f1d30}
+html[data-theme="dark"] .ai-settings{background:var(--card)}
+html[data-theme="dark"] .ai-provider-btn,
+html[data-theme="dark"] .ai-voice-row{background:#122034;border-color:var(--line)}
+html[data-theme="dark"] .ai-provider-btn.sel,
+html[data-theme="dark"] .ai-voice-row[aria-checked="true"]{background:#1c3350}
+html[data-theme="dark"] .ai-set-btn{background:var(--green-bg);color:var(--green-ink);border-color:#33506f}
+html[data-theme="dark"] .ai-set-btn.primary{background:linear-gradient(135deg,#527fae,#386da6);color:#fff;border-color:transparent}
+html[data-theme="dark"] .ai-set-btn.danger{background:var(--red-bg);color:var(--red);border-color:#6e3540}
+html[data-theme="dark"] .ai-switch{background:#3a4f6a}
+html[data-theme="dark"] .modal-sheet{background:#101d2e}
+html[data-theme="dark"] .modal-close{background:#1c3350;color:var(--ink)}
+html[data-theme="dark"] .report-table th{background:#2c4f78}
+html[data-theme="dark"] .pdf-ready-note{background:#1c3350;border-color:#33506f;color:var(--green-ink)}
+html[data-theme="dark"] .pdf-status{background:#17301f;border-color:#2c5a3a;color:#9adfae}
+html[data-theme="dark"] .print-view-note{background:#3d3117;border-color:#6e5a24;color:#f4c95d}
+html[data-theme="dark"] .rr-ncr.open,
+html[data-theme="dark"] .ncr-record .ncr-record-code,
+html[data-theme="dark"] .ret-ncr-link{background:#1c3350;border-color:#33506f;color:var(--green-ink)}
+html[data-theme="dark"] .rr-ncr-none{background:#122034}
+html[data-theme="dark"] .qty-wrap .unit-select{background:var(--green-bg);color:var(--green-ink)}
+html[data-theme="dark"] .records-date-clear{background:#1c3350}
+html[data-theme="dark"] .auth-overlay{background:linear-gradient(160deg,#1d3a5c 0%,#274b73 45%,#0d1622 45.2%,#0d1622 100%)}
+html[data-theme="dark"] .auth-card{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .auth-tabs{background:#0f1d30}
+html[data-theme="dark"] .auth-pass-toggle{background:#1c3350;color:var(--green-ink)}
+html[data-theme="dark"] .creator-fields input::placeholder,
+html[data-theme="dark"] .why-row textarea::placeholder,
+html[data-theme="dark"] .auth-input-wrap input::placeholder{color:#7d90a8}
+html[data-theme="dark"] svg.chart line{stroke:#2b3e57}
+html[data-theme="dark"] svg.chart text{fill:#a3b4c7}
+html[data-theme="dark"] svg.chart circle{fill:#17263a}
+html[data-theme="dark"] .fishbone-card circle{fill:#17263a}
+html[data-theme="dark"] .fishbone-card text{fill:#a9cdf2}
+html[data-theme="dark"] .fishbone-card #fishHeadText{fill:#fff}
+html[data-theme="dark"] .rec-cube{background:var(--green-bg) !important;color:var(--green-ink) !important}
+html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !important;color:var(--green-ink) !important}
+@media print{
+  html[data-theme="dark"] .modal-sheet{background:#fff}
+  html[data-theme="dark"] .report-table th{background:#386da6}
+  html[data-theme="dark"] .report-table td{color:#0e2a3f}
+}
 </style>
 </head>
 <body>
@@ -1695,9 +1929,14 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
           <svg class="ic"><use href="#i-bell"/></svg><span class="dot" id="bellDot" style="display:none"></span>
         </button>
       </div>
-      <button class="lang-btn" id="langBtn">
-        <svg class="ic"><use href="#i-globe"/></svg><span id="langLabel">English</span>
-      </button>
+      <div class="top-actions">
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="الدارك">
+          <svg class="ic"><use id="themeIcon" href="#i-moon"/></svg><span id="themeLabel">دارك</span>
+        </button>
+        <button class="lang-btn" id="langBtn">
+          <svg class="ic"><use href="#i-globe"/></svg><span id="langLabel">English</span>
+        </button>
+      </div>
     </div>
     <div class="title-row">
       <svg class="ic t-icon"><use id="pageIcon" href="#i-clipboard"/></svg>
@@ -2485,7 +2724,12 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
         <div class="ab-name">Smart QC</div>
         <div class="ab-sub" data-ar="نظام ضبط الجودة" data-en="Quality Control System">نظام ضبط الجودة</div>
       </div>
-      <button type="button" class="auth-lang" id="authLangBtn">English</button>
+      <div class="auth-actions">
+        <button type="button" class="auth-theme" id="authThemeBtn" aria-label="الدارك">
+          <svg class="ic"><use id="authThemeIcon" href="#i-moon"/></svg><span id="authThemeLabel">دارك</span>
+        </button>
+        <button type="button" class="auth-lang" id="authLangBtn">English</button>
+      </div>
     </div>
     <div class="auth-card">
       <div class="auth-tabs" role="tablist" aria-label="تسجيل الدخول أو إنشاء حساب">
@@ -2675,6 +2919,62 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
       }catch(e){}
     }
   }
+
+  /* ============================================================
+     الدارك واللايت: زرار فوق جنب English (ونفسه في صفحة
+     تسجيل الدخول) بيبدّل الصفحة كلها. الاختيار بيتحفظ على
+     الجهاز بنفس طريقة باقي البيانات، ولو لسه ما اخترتش
+     حاجة بيتبع وضع الجهاز نفسه وبيتغيّر معاه.
+     ============================================================ */
+  var THEME_STORE = "smartqc-theme-v1";
+  var theme = document.documentElement.getAttribute("data-theme") === "dark"
+    ? "dark" : "light";
+  function syncThemeButtons(){
+    var toDark = theme !== "dark";
+    var label = toDark ? t("دارك", "Dark") : t("لايت", "Light");
+    var icon = toDark ? "#i-moon" : "#i-sun";
+    [["themeBtn","themeIcon","themeLabel"],
+     ["authThemeBtn","authThemeIcon","authThemeLabel"]].forEach(function(ids){
+      var btn = document.getElementById(ids[0]);
+      var ic = document.getElementById(ids[1]);
+      var lb = document.getElementById(ids[2]);
+      if(ic) ic.setAttribute("href", icon);
+      if(lb) lb.textContent = label;
+      if(btn) btn.setAttribute("aria-label", label);
+    });
+  }
+  function applyTheme(next, save){
+    theme = next === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", theme);
+    syncThemeButtons();
+    if(save) storeSet(THEME_STORE, theme);
+  }
+  function toggleTheme(){
+    applyTheme(theme === "dark" ? "light" : "dark", true);
+  }
+  (function initTheme(){
+    var saved = storeGet(THEME_STORE);
+    if(saved === "dark" || saved === "light"){
+      applyTheme(saved, false);
+    } else {
+      syncThemeButtons();
+      try{
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        var onSystemTheme = function(){
+          if(storeGet(THEME_STORE) !== "dark"
+              && storeGet(THEME_STORE) !== "light"){
+            applyTheme(mq.matches ? "dark" : "light", false);
+          }
+        };
+        if(mq.addEventListener) mq.addEventListener("change", onSystemTheme);
+        else if(mq.addListener) mq.addListener(onSystemTheme);
+      }catch(e){}
+    }
+    document.getElementById("themeBtn")
+      .addEventListener("click", toggleTheme);
+    document.getElementById("authThemeBtn")
+      .addEventListener("click", toggleTheme);
+  })();
 
   /* ============================================================
      Free-text translation: everything the inspectors write.
@@ -7893,6 +8193,7 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
     document.documentElement.lang = lang;
     document.documentElement.dir = lang==="en" ? "ltr" : "rtl";
     document.getElementById("langLabel").textContent = lang==="en" ? "عربي" : "English";
+    syncThemeButtons();
     document.title = lang==="en" ? "Smart QC — Quality Control System" : "Smart QC — نظام ضبط الجودة";
     document.getElementById("aiFab").setAttribute("aria-label", aiOpen
       ? t("إغلاق المساعد الذكي","Close the Smart Assistant")
