@@ -8667,6 +8667,35 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
         return;
       }
       if(existing){
+        /* حساب قديم (مفتش/مشرف) ولسه مفيش مدير جودة معتمد:
+           صاحب الحساب نفسه يقدر يبقى أول مدير بنفس إيميله
+           وكلمة سره، بدل ما يتقفل عليه عشان الإيميل مسجل. */
+        if(!hasApprovedManager(users) &&
+           userStatus(existing) === "approved"){
+          hashPassword(password, existing.salt,
+            String(existing.hash).charAt(0)).then(function(hash){
+            if(hash !== existing.hash){
+              authError(t("الإيميل ده مسجل قبل كده، ولو عاوز تبقى مدير الجودة بنفس الحساب اكتب كلمة سر حسابك القديم صح",
+                          "This email is already registered — to become the Quality Manager with the same account, write your old account password correctly"));
+              document.getElementById("authPassword").focus();
+              return;
+            }
+            existing.role = MANAGER_ROLE;
+            existing.status = "approved";
+            existing.decidedBy = email;
+            existing.decidedAt = Date.now();
+            if(!saveUsers(users)){
+              authError(t("الحساب ما اتحفظش على الجهاز — مساحة الحفظ مقفولة أو ممتلئة، فعّل الحفظ في المتصفح وجرّب تاني",
+                          "The account could not be saved on this device — storage is blocked or full; enable storage in the browser and try again"));
+              return;
+            }
+            authRole = "مفتش الجودة";
+            enterApp(existing, true);
+            toast(t("بقيت مدير الجودة بنفس حسابك ✓",
+                    "You are now the Quality Manager with the same account ✓"));
+          });
+          return;
+        }
         setAuthMode("login");
         document.getElementById("authEmail").value = email;
         if(userStatus(existing) === "pending"){
