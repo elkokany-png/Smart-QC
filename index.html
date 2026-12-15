@@ -1992,6 +1992,30 @@ html[data-theme="dark"] .nav-add-custom{border-color:#33506f}
 .defect-suggest-chip{border:1.5px solid #bdd2e6;background:#f4f8fb;color:var(--green-ink);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:900;min-height:36px}
 .defect-suggest-chip.sel{background:linear-gradient(135deg,#527fae,#386da6);color:#fff;border-color:transparent}
 html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33506f}
+
+/* ===== Product frame: اسم المنتج on top with the barcode
+   mark beside it exactly as before, كود المنتج right under
+   it, both inside the same frame. Tapping the barcode mark
+   opens the camera scanner and fills كود المنتج; the code
+   box itself stays open for typing by hand. ===== */
+.product-name-frame{padding:12px 11px 11px}
+.product-card .product-name-frame{margin-top:2px}
+.pn-field + .pn-field{margin-top:11px;padding-top:11px;border-top:1px dashed #c9d9ea}
+.pn-label{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:900;color:var(--ink);margin-bottom:7px}
+.pn-label svg{width:19px;height:19px;color:var(--green)}
+.product-name-frame .pn-row{display:flex;align-items:stretch;gap:9px}
+.product-name-frame .pn-row input[type="text"]{flex:1;min-width:0}
+.product-name-frame input[type="text"]::placeholder{color:#9aa7b4;font-weight:600}
+.pn-code-hint{display:block;font-size:11.5px;font-weight:700;color:var(--green-ink);margin-top:7px;line-height:1.6}
+.barcode-btn{
+  width:52px;height:auto;min-height:44px;border-radius:12px;flex:none;
+  background:linear-gradient(135deg,#527fae,#386da6);color:#fff;
+  box-shadow:0 5px 13px rgba(56,109,166,.3);
+}
+.barcode-btn svg{width:29px;height:29px}
+.barcode-btn:active{transform:scale(.96)}
+html[data-theme="dark"] .pn-field + .pn-field{border-top-color:#33506f}
+html[data-theme="dark"] .pn-label{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -3796,7 +3820,7 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
     return '<span class="shift-ic ' + m.cls + '"><svg class="ic"><use href="' + m.icon + '"/></svg></span>';
   }
   function blankDefect(){ return {name:"", affected:"", affectedTouched:false, cls:"", treatment:"", photo:""}; }
-  function blankProduct(){ return {name:"", code:"", showCode:false, inspected:"", accepted:"", defects:[blankDefect()]}; }
+  function blankProduct(){ return {name:"", code:"", inspected:"", accepted:"", defects:[blankDefect()]}; }
   function todaySlash(){
     var d = new Date();
     return d.getFullYear() + "/" + String(d.getMonth()+1).padStart(2,"0") + "/" + String(d.getDate()).padStart(2,"0");
@@ -3846,15 +3870,23 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
     reader.readAsDataURL(file);
   }
 
-  /* Barcode / QR: open the camera and read the code with the
-     device's own BarcodeDetector where it exists (Chrome on
-     Android). Where it does not, the code box stays open for
-     typing / a handheld scanner, and Karim is told so plainly. */
-  function scanBarcode(prod){
+  /* Barcode / QR: tapping the barcode mark beside اسم المنتج
+     opens the camera and reads the code with the device's own
+     BarcodeDetector where it exists (Chrome on Android), then
+     fills كود المنتج only — اسم المنتج above it is left as
+     written. Where the camera reader does not exist, or the
+     camera is refused, the code box (always visible under the
+     name) takes the code typed by hand / a handheld scanner. */
+  function focusProductCode(pi){
+    var inp = document.querySelector('[data-barcode-input="'+pi+'"]');
+    if(inp) inp.focus();
+  }
+  function scanBarcode(prod, pi){
     if(!window.BarcodeDetector || !navigator.mediaDevices
         || !navigator.mediaDevices.getUserMedia){
-      toast(t("اكتب الكود أو امسحه بجهاز قراءة في الخانة المفتوحة، وبعدين دوس تطبيق الكود",
-              "Type the code, or scan it with a reader into the open box, then tap Apply code"));
+      focusProductCode(pi);
+      toast(t("الكاميرا مش متاحة للقراءة هنا — اكتب كود المنتج بنفسك في خانته تحت اسم المنتج",
+              "Camera scanning is not available here — type the product code yourself in its box under the product name"));
       return;
     }
     var detector;
@@ -3862,8 +3894,9 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
       detector = new BarcodeDetector({formats:[
         "qr_code","ean_13","ean_8","code_128","code_39","upc_a","upc_e","itf"]});
     }catch(e){
-      toast(t("اكتب الكود في الخانة المفتوحة وبعدين دوس تطبيق الكود",
-              "Type the code in the open box, then tap Apply code"));
+      focusProductCode(pi);
+      toast(t("اكتب كود المنتج بنفسك في خانته تحت اسم المنتج",
+              "Type the product code yourself in its box under the product name"));
       return;
     }
     openModal(t("قراءة باركود أو QR","Scan barcode or QR"), "#i-barcode",
@@ -3884,19 +3917,19 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
         detector.detect(video).then(function(codes){
           if(!codes || !codes.length || !codes[0].rawValue) return;
           var code = String(codes[0].rawValue).trim();
+          if(!code) return;
           stopScanner();
           closeModal();
           prod.code = code;
-          prod.name = code;
-          prod.showCode = false;
           renderInspect();
-          toast(t("تم قراءة الكود ✓ ","Code read ✓ ") + code);
+          toast(t("تم قراءة كود المنتج ✓ ","Product code read ✓ ") + code);
         }).catch(function(){});
       }, 350);
     }).catch(function(){
       closeModal();
-      toast(t("مش قادر أفتح الكاميرا — اسمح باستخدامها، أو اكتب الكود بنفسك في الخانة المفتوحة",
-              "Could not open the camera — allow camera access, or type the code yourself in the open box"));
+      focusProductCode(pi);
+      toast(t("مش قادر أفتح الكاميرا — اسمح باستخدامها، أو اكتب كود المنتج بنفسك في خانته",
+              "Could not open the camera — allow camera access, or type the product code yourself in its box"));
     });
   }
 
@@ -3993,17 +4026,19 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
         + (productLinked ? '<span class="ncr-check" aria-hidden="true">✓</span>' : '')
         + '</button></div>'
         + '<div class="product-name-frame">'
-        + '<div class="pn-tag-row">'
-        + '<span class="pn-tag"><svg class="ic"><use href="#i-box"/></svg>'+esc(t("اسم المنتج","Product name"))+'</span>'
-        + '</div>'
-        + '<span class="pn-hint">'+esc(t("ده إطار اسم المنتج: اكتب اسم / كود المنتج في الخانة اللي تحت دي","This is the product name frame: write the product name / code in the box below"))+'</span>'
+        + '<div class="pn-field">'
+        + '<label class="pn-label" for="productName-'+pi+'"><svg class="ic"><use href="#i-box"/></svg>'+esc(t("اسم المنتج","Product name"))+'</label>'
         + '<div class="pn-row">'
-        + '<input type="text" data-product-name="'+pi+'" value="'+esc(term(prod.name))+'" aria-label="'+esc(t("اسم المنتج","Product name"))+'">'
-        + '<button type="button" class="barcode-btn'+(prod.showCode?" open":"")+'" data-barcode-btn="'+pi+'" aria-expanded="'+(prod.showCode?"true":"false")+'" aria-label="'+esc(t("قراءة باركود أو QR","Scan barcode or QR"))+'"><svg class="ic"><use href="#i-barcode"/></svg></button>'
+        + '<input type="text" id="productName-'+pi+'" data-product-name="'+pi+'" value="'+esc(term(prod.name))+'" placeholder="'+esc(t("اكتب اسم المنتج","Write the product name"))+'" aria-label="'+esc(t("اسم المنتج","Product name"))+'">'
+        + '<button type="button" class="barcode-btn" data-barcode-btn="'+pi+'" aria-label="'+esc(t("فتح الكاميرا لقراءة الباركود","Open the camera to scan the barcode"))+'" title="'+esc(t("فتح الكاميرا لقراءة الباركود","Open the camera to scan the barcode"))+'"><svg class="ic"><use href="#i-barcode"/></svg></button>'
+        + '</div></div>'
+        + '<div class="pn-field">'
+        + '<label class="pn-label" for="productCode-'+pi+'"><svg class="ic"><use href="#i-barcode"/></svg>'+esc(t("كود المنتج","Product code"))+'</label>'
+        + '<div class="pn-row">'
+        + '<input type="text" id="productCode-'+pi+'" data-barcode-input="'+pi+'" value="'+esc(prod.code || "")+'" placeholder="'+esc(t("اكتب كود المنتج","Write the product code"))+'" autocomplete="off" aria-label="'+esc(t("كود المنتج","Product code"))+'">'
         + '</div>'
-        + '<div class="barcode-row'+(prod.showCode?" show":"")+'">'
-        + '<input type="text" data-barcode-input="'+pi+'" value="'+esc(prod.code)+'" aria-label="'+esc(t("كود المنتج","Product code"))+'">'
-        + '<button type="button" class="small-btn" data-barcode-apply="'+pi+'"><svg class="ic"><use href="#i-check"/></svg>'+esc(t("تطبيق الكود","Apply code"))+'</button></div>'
+        + '<span class="pn-code-hint">'+esc(t("دوس علامة الباركود اللي جنب اسم المنتج عشان تفتح الكاميرا وتقرأ الكود هنا، أو اكتبه بنفسك","Tap the barcode mark beside the product name to open the camera and read the code into this box, or type it yourself"))+'</span>'
+        + '</div>'
         + '</div>'
         + '<div class="counters">'
         + '<div class="counter neutral"><svg class="ic"><use href="#i-clipboard"/></svg>'
@@ -4043,7 +4078,7 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
         renderInspect(); renderRecords();
       }
       var hasContent = f.dept.trim() || f.shift || f.products.some(function(pr){
-        return pr.name.trim() || pr.inspected || pr.accepted
+        return pr.name.trim() || (pr.code || "").trim() || pr.inspected || pr.accepted
           || pr.defects.some(function(d){ return d.name.trim() || d.photo; });
       });
       if(hasContent)
@@ -4078,7 +4113,7 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
         var pi = +b.getAttribute("data-del-product");
         var prod = f.products[pi];
         function doDelete(){ f.products.splice(pi,1); renderInspect(); }
-        var hasContent = prod.name.trim() || prod.inspected || prod.accepted
+        var hasContent = prod.name.trim() || (prod.code || "").trim() || prod.inspected || prod.accepted
           || prod.defects.some(function(d){ return d.name.trim() || d.photo; });
         if(hasContent)
           confirmAction(t("المنتج ده فيه بيانات وعيوب مكتوبة، حذفه هيمسحها. تحذفه؟",
@@ -4093,24 +4128,11 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
     wrap.querySelectorAll("[data-barcode-btn]").forEach(function(b){
       b.addEventListener("click", function(){
         var pi = +b.getAttribute("data-barcode-btn");
-        var prod = f.products[pi];
-        if(prod.showCode){ prod.showCode = false; renderInspect(); return; }
-        prod.showCode = true; renderInspect();
-        var inp = wrap.querySelector('[data-barcode-input="'+pi+'"]');
-        if(inp) inp.focus();
-        scanBarcode(prod);
+        scanBarcode(f.products[pi], pi);
       });
     });
     wrap.querySelectorAll("[data-barcode-input]").forEach(function(inp){
       inp.addEventListener("input", function(){ f.products[+inp.getAttribute("data-barcode-input")].code = inp.value; });
-    });
-    wrap.querySelectorAll("[data-barcode-apply]").forEach(function(b){
-      b.addEventListener("click", function(){
-        var prod = f.products[+b.getAttribute("data-barcode-apply")];
-        if(!prod.code.trim()){ toast(t("امسح أو اكتب الكود أولاً","Scan or type the code first")); return; }
-        prod.name = prod.code.trim(); prod.showCode = false; renderInspect();
-        toast(t("تم قراءة الكود ✓","Code read ✓"));
-      });
     });
     function qtyChanged(pi){
       var prod = f.products[pi];
@@ -4322,6 +4344,9 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
     list.innerHTML = shown.map(function(x){
       var r = x.r, st = STATUS[r.status], col = CUBE_COLORS[x.i % CUBE_COLORS.length];
       var detail = '<div><b>'+esc(t("الحالة","Status"))+':</b> '+esc(lang==="en"?st.en:st.ar) + '</div>';
+      if(r.code){
+        detail += '<div><b>'+esc(t("كود المنتج","Product code"))+':</b> '+esc(r.code)+'</div>';
+      }
       if(r.inspected != null){
         detail += '<div><b>'+esc(t("مفحوص","Inspected"))+':</b> '+r.inspected
                + ' &nbsp; <b>'+esc(t("مقبول","Accepted"))+':</b> '+r.accepted
@@ -4374,6 +4399,7 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
         fm.dept = r.dept; fm.shift = r.shift; fm.date = r.date; fm.editing = i;
         var prod = blankProduct();
         prod.name = r.product;
+        prod.code = r.code || "";
         prod.inspected = r.inspected == null ? "" : r.inspected;
         prod.accepted = r.accepted == null ? "" : r.accepted;
         prod.defects = (r.defects && r.defects.length)
@@ -4416,7 +4442,7 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
       var rejected  = Math.max(0, inspected - accepted);
       var original = (idx === 0 && f.editing >= 0) ? records[f.editing] : null;
       var rec = {
-        product:prod.name.trim(), dept:dept, shift:f.shift,
+        product:prod.name.trim(), code:(prod.code || "").trim(), dept:dept, shift:f.shift,
         date:f.date || todaySlash(),
         /* اسم المفتش اللي سجّل الفحص (اللي مسجل دخوله)،
            وتعديل فحص قديم بيخلي اسم صاحبه الأصلي زي ما هو */
@@ -4944,7 +4970,7 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
         cls:d.cls, treatment:d.treatment.trim(), photo:d.photo || ""};
     });
     pendingNcrLink = {fromInspection:true,
-      dept:dept, product:product, code:prod.code.trim(),
+      dept:dept, product:product, code:(prod.code || "").trim(),
       inspected:countOf(prod.inspected),
       accepted:countOf(prod.accepted), rejected:rejectedOf(prod),
       defect:combined,
@@ -11104,6 +11130,8 @@ html[data-theme="dark"] .defect-suggest-chip{background:#1c3350;border-color:#33
       });
       if(!f.products.length) f.products = [blankProduct()];
       f.products.forEach(function(p){
+        if(typeof p.name !== "string") p.name = "";
+        if(typeof p.code !== "string") p.code = "";
         p.defects = arr(p.defects).filter(function(d){
           return d && typeof d === "object";
         });
