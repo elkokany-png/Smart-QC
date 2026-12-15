@@ -1906,21 +1906,6 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
   .entrance-btn .en-title{font-size:14px}
 }
 
-/* ===== زرار الكرة الأرضية 🌐: رابط الويب الثابت =====
-   زرار صغير فوق جنب علامة الدارك واللايت وEnglish، في
-   شاشة تسجيل الدخول وجوه التطبيق. دوس عليه تنزل تحته
-   لوحة صغيرة فيها رابط الويب الثابت (Qc.web على GitHub،
-   مش رابط الصفحة الحالية) وزرارين: نسخ، وفتح — وتحتهم
-   زرار تسطيب البرنامج على الموبايل. */
-.web-btn{
-  display:flex;align-items:center;justify-content:center;background:#fff;
-  padding:0;border-radius:999px;width:34px;height:34px;
-  box-shadow:var(--shadow);font-size:17px;line-height:1;flex:none;
-}
-.web-btn.auth-web{
-  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);
-  box-shadow:none;width:36px;height:36px;padding:0;
-}
 .auth-theme{width:36px;height:36px;padding:0;flex:none}
 @media (max-width:520px){
   .auth-brand{gap:8px}
@@ -1928,61 +1913,12 @@ html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
   .auth-brand .ab-name{font-size:21px;white-space:nowrap}
   .auth-brand .ab-sub{white-space:nowrap}
 }
-.web-panel{
-  position:fixed;z-index:94;width:min(340px,calc(100vw - 24px));
-  background:#fff;border:1px solid var(--line);border-radius:16px;
-  box-shadow:0 16px 40px rgba(14,42,63,.24);padding:13px;
-  display:none;
-}
-.web-panel.show{display:block}
-.web-panel-title{
-  display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:900;
-  color:var(--ink);margin-bottom:9px;
-}
-.web-link{
-  width:100%;direction:ltr;text-align:left;background:#f4f8fb;
-  border:1.5px solid #d2e0ee;border-radius:11px;padding:9px 11px;
-  font-size:12.5px;font-weight:700;color:var(--ink);outline:none;
-}
-.web-link:focus{border-color:var(--green)}
-.web-note{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.65;margin:8px 2px 11px}
-.web-actions{display:flex;gap:9px}
-.web-action{
-  flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
-  min-height:44px;border-radius:12px;font-size:14.5px;font-weight:900;
-  text-decoration:none;
-}
-.web-action svg{width:18px;height:18px}
-.web-copy{background:linear-gradient(135deg,#527fae,#386da6);color:#fff;box-shadow:0 6px 16px rgba(56,109,166,.28)}
-.web-open{background:#f4f8fb;color:var(--green-ink);border:1.5px solid #bdd2e6}
-.web-install{
-  width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
-  min-height:46px;border-radius:12px;font-size:14.5px;font-weight:900;margin-top:9px;
-  background:var(--green-bg);color:var(--green-ink);border:1.5px solid #bdd2e6;
-}
-.web-install svg{width:19px;height:19px}
-.web-install:active{background:#dcebf7}
-.web-install-note{
-  display:none;font-size:12.5px;font-weight:700;color:var(--muted);
-  line-height:1.7;margin:9px 2px 0;text-align:center;
-}
-.web-install-note.show{display:block}
-html[data-theme="dark"] .web-btn{background:var(--card)}
-html[data-theme="dark"] .web-btn.auth-web{background:rgba(255,255,255,.16)}
-html[data-theme="dark"] .web-panel{background:var(--card);border-color:var(--line)}
-html[data-theme="dark"] .web-link{background:#0f1d30;border-color:var(--line)}
-html[data-theme="dark"] .web-open{background:#122034;border-color:#33506f}
-html[data-theme="dark"] .web-install{background:#122034;border-color:#33506f}
-html[data-theme="dark"] .web-install:active{background:#1a2f47}
 @media (max-width:380px){
   .top-actions{gap:5px}
-  .web-btn{width:32px;height:32px}
-  .web-btn.auth-web{width:34px;height:34px}
   .auth-theme{width:34px;height:34px}
   .auth-actions{gap:5px}
   .auth-brand .auth-lang{padding:7px 10px}
 }
-@media print{.web-panel{display:none !important}}
 
 </style>
 </head>
@@ -2068,7 +2004,6 @@ html[data-theme="dark"] .web-install:active{background:#1a2f47}
         </button>
       </div>
       <div class="top-actions">
-        <button type="button" class="web-btn" id="webBtn" aria-label="رابط الويب" aria-haspopup="true" aria-expanded="false" aria-controls="webPanel"><span aria-hidden="true">🌐</span></button>
         <button type="button" class="theme-btn" id="themeBtn" aria-label="🌙">
           <svg class="ic"><use id="themeIcon" href="#i-moon"/></svg>
         </button>
@@ -2940,7 +2875,6 @@ html[data-theme="dark"] .web-install:active{background:#1a2f47}
         <div class="ab-sub" data-ar="نظام ضبط الجودة" data-en="Quality Control System">نظام ضبط الجودة</div>
       </div>
       <div class="auth-actions">
-        <button type="button" class="web-btn auth-web" id="authWebBtn" aria-label="رابط الويب" aria-haspopup="true" aria-expanded="false" aria-controls="webPanel"><span aria-hidden="true">🌐</span></button>
         <button type="button" class="auth-theme" id="authThemeBtn" aria-label="🌙">
           <svg class="ic"><use id="authThemeIcon" href="#i-moon"/></svg>
         </button>
@@ -3008,27 +2942,6 @@ html[data-theme="dark"] .web-install:active{background:#1a2f47}
       <p class="auth-note" id="authNote">اللي مدير التطبيق دخّل إيميله في الحسابات يعمل حسابه ويدخل على طول، واللي مش متدخّل ما يقدرش يعمل حساب.</p>
     </div>
   </div>
-</div>
-
-<!-- لوحة رابط الويب: بتنزل تحت زرار الكرة الأرضية 🌐 وفيها
-     رابط الويب الثابت (Qc.web)، ونسخ، وفتح، وتسطيب
-     البرنامج على الموبايل. -->
-<div class="web-panel" id="webPanel" role="dialog" aria-label="رابط الويب">
-  <div class="web-panel-title"><span aria-hidden="true">🌐</span><span data-ar="رابط التطبيق على الويب" data-en="App web link">رابط التطبيق على الويب</span></div>
-  <input type="text" class="web-link" id="webLink" readonly dir="ltr" aria-label="الرابط" value="https://elkokany-png.github.io/Qc.web/">
-  <p class="web-note" data-ar="ده رابط الويب الثابت، ابعته للمفتشين يسجلوا بيه ويفتح على الكمبيوتر والموبايل." data-en="This is the fixed web link — send it to the inspectors to register with it; it opens on computer and mobile.">ده رابط الويب الثابت، ابعته للمفتشين يسجلوا بيه ويفتح على الكمبيوتر والموبايل.</p>
-  <div class="web-actions">
-    <button type="button" class="web-action web-copy" id="webCopyBtn">
-      <svg class="ic"><use href="#i-copy"/></svg><span data-ar="نسخ" data-en="Copy">نسخ</span>
-    </button>
-    <a class="web-action web-open" id="webOpenBtn" href="https://elkokany-png.github.io/Qc.web/">
-      <svg class="ic"><use href="#i-external"/></svg><span data-ar="فتح" data-en="Open">فتح</span>
-    </a>
-  </div>
-  <button type="button" class="web-install" id="webInstallBtn">
-    <svg class="ic"><use href="#i-download"/></svg><span data-ar="سطّب البرنامج على الموبايل" data-en="Install the app on your phone">سطّب البرنامج على الموبايل</span>
-  </button>
-  <p class="web-install-note" id="webInstallNote" data-ar="من كروم دوس ⋮ وبعدين تثبيت التطبيق / إضافة إلى الشاشة الرئيسية" data-en="In Chrome, tap ⋮ then Install app / Add to Home screen">من كروم دوس ⋮ وبعدين تثبيت التطبيق / إضافة إلى الشاشة الرئيسية</p>
 </div>
 
 <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
@@ -8477,11 +8390,6 @@ html[data-theme="dark"] .web-install:active{background:#1a2f47}
     document.documentElement.lang = lang;
     document.documentElement.dir = lang==="en" ? "ltr" : "rtl";
     document.getElementById("langLabel").textContent = lang==="en" ? "عربي" : "English";
-    ["webBtn","authWebBtn"].forEach(function(id){
-      document.getElementById(id).setAttribute("aria-label", t("رابط الويب","Web link"));
-    });
-    document.getElementById("webPanel").setAttribute("aria-label", t("رابط الويب","Web link"));
-    document.getElementById("webLink").setAttribute("aria-label", t("الرابط","The link"));
     syncThemeButtons();
     document.title = lang==="en" ? "Smart QC — Quality Control System" : "Smart QC — نظام ضبط الجودة";
     document.getElementById("aiFab").setAttribute("aria-label", aiOpen
@@ -8535,128 +8443,6 @@ html[data-theme="dark"] .web-install:active{background:#1a2f47}
     lang = lang==="ar" ? "en" : "ar";
     applyLang();
   });
-
-  /* ===== زرار الكرة الأرضية 🌐 — رابط الويب الثابت =====
-     نفس الزرار فوق في شاشة تسجيل الدخول وجوه التطبيق،
-     جنب علامة الدارك واللايت وEnglish. دوس عليه تنزل
-     تحته لوحة صغيرة فيها رابط الويب الثابت على GitHub
-     (Qc.web — مش رابط الصفحة الحالية، عشان يتبعت
-     للمفتشين يسجلوا بيه وما يتغيرش) وزرارين: نسخ (ينسخ
-     الرابط الثابت ويأكد برسالة) وفتح (يفتح الرابط الثابت
-     هنا في نفس المتصفح ونفس التاب بالشكل اللي على الويب
-     — التاب الجديد target=_blank بيتحجب في متصفح واتساب
-     الداخلي فكان دوس «فتح» ما يعملش حاجة)، وتحتهم زرار
-     تسطيب البرنامج على الموبايل. دوس على الزرار تاني أو
-     بره اللوحة أو Escape تقفل. */
-  var WEB_FIXED_URL = "https://elkokany-png.github.io/Qc.web/";
-  var webPanelEl = document.getElementById("webPanel");
-  var webLinkEl = document.getElementById("webLink");
-  var webOpenEl = document.getElementById("webOpenBtn");
-  var webBtns = [document.getElementById("webBtn"),
-                 document.getElementById("authWebBtn")];
-  var webPanelFor = null;
-  webLinkEl.value = WEB_FIXED_URL;
-  webOpenEl.href = WEB_FIXED_URL;
-  function closeWebPanel(){
-    webPanelEl.classList.remove("show");
-    webPanelFor = null;
-    webBtns.forEach(function(b){ b.setAttribute("aria-expanded","false"); });
-  }
-  function positionWebPanel(btn){
-    var r = btn.getBoundingClientRect();
-    var w = webPanelEl.offsetWidth || Math.min(340, window.innerWidth - 24);
-    var left = r.left + r.width / 2 - w / 2;
-    left = Math.max(12, Math.min(left, window.innerWidth - w - 12));
-    webPanelEl.style.left = left + "px";
-    webPanelEl.style.top = (r.bottom + 8) + "px";
-  }
-  function toggleWebPanel(btn){
-    if(webPanelFor === btn){ closeWebPanel(); return; }
-    webLinkEl.value = WEB_FIXED_URL;
-    webOpenEl.href = WEB_FIXED_URL;
-    webPanelEl.classList.add("show");
-    webPanelFor = btn;
-    webBtns.forEach(function(b){
-      b.setAttribute("aria-expanded", b === btn ? "true" : "false");
-    });
-    positionWebPanel(btn);
-  }
-  webBtns.forEach(function(btn){
-    btn.addEventListener("click", function(){ toggleWebPanel(btn); });
-  });
-  document.addEventListener("click", function(e){
-    if(!webPanelFor) return;
-    if(webPanelEl.contains(e.target)) return;
-    if(webBtns.some(function(b){ return b.contains(e.target); })) return;
-    closeWebPanel();
-  });
-  document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && webPanelFor) closeWebPanel();
-  });
-  window.addEventListener("resize", function(){
-    if(webPanelFor) positionWebPanel(webPanelFor);
-  });
-  document.addEventListener("scroll", function(e){
-    if(webPanelFor && !webPanelEl.contains(e.target)) closeWebPanel();
-  }, true);
-  webLinkEl.addEventListener("click", function(){ webLinkEl.select(); });
-  document.getElementById("webCopyBtn").addEventListener("click", function(){
-    var url = WEB_FIXED_URL;
-    function copied(){ toast(t("اتنسخ الرابط ✅","Link copied ✅")); }
-    function manual(){
-      webLinkEl.focus();
-      webLinkEl.select();
-      toast(t("انسخ الرابط المحدد يدوي","Copy the selected link manually"));
-    }
-    function fallback(){
-      try{
-        webLinkEl.focus();
-        webLinkEl.select();
-        webLinkEl.setSelectionRange(0, url.length);
-        if(document.execCommand("copy")) copied(); else manual();
-      }catch(e){ manual(); }
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(copied, fallback);
-    } else {
-      fallback();
-    }
-  });
-  webOpenEl.addEventListener("click", function(e){
-    /* فتح في نفس التاب ونفس المتصفح: التنقل المباشر
-       بيشتغل في كروم وفي متصفح واتساب الداخلي، على عكس
-       target=_blank اللي واتساب بيحجبه فما يفتحش حاجة. */
-    e.preventDefault();
-    closeWebPanel();
-    window.location.assign(WEB_FIXED_URL);
-  });
-
-  /* تسطيب البرنامج على الموبايل: لو المتصفح جهّز رسالة
-     التسطيب (beforeinstallprompt) الزرار يطلّعها على طول،
-     ولو مش جاهزة يوري الطريقة اليدوية من كروم. */
-  var deferredInstallPrompt = null;
-  window.addEventListener("beforeinstallprompt", function(e){
-    e.preventDefault();
-    deferredInstallPrompt = e;
-  });
-  window.addEventListener("appinstalled", function(){
-    deferredInstallPrompt = null;
-  });
-  document.getElementById("webInstallBtn").addEventListener("click", function(){
-    var note = document.getElementById("webInstallNote");
-    if(deferredInstallPrompt){
-      var installEvent = deferredInstallPrompt;
-      deferredInstallPrompt = null;
-      var showInstall = installEvent.prompt.bind(installEvent);
-      showInstall();
-      if(installEvent.userChoice){
-        installEvent.userChoice.then(function(){}, function(){});
-      }
-    } else {
-      note.classList.add("show");
-    }
-  });
-
 
   /* ============================================================
      الحسابات والصلاحيات — التصميم المتفق عليه 2026-12-15:
