@@ -3809,7 +3809,7 @@ window.__splashFailsafe = setTimeout(function(){
       else if(prevPage !== "ncr" && !ncrFormHasContent())
         setNcrFormOpen(false);
     }
-    var p = PAGES[page] || {icon:"#i-layers", ar:cp.name, en:cp.name,
+    var p = PAGES[page] || {icon:"#i-layers", ar:cp.name, en:term(cp.name),
       subAr:"خانة ضافها مدير التطبيق — املأ واحفظ",
       subEn:"A section added by the App Manager — fill and save"};
     document.getElementById("pageTitle").textContent = lang==="en" ? p.en : p.ar;
@@ -4382,6 +4382,8 @@ window.__splashFailsafe = setTimeout(function(){
     }
     list.innerHTML = shown.map(function(x){
       var r = x.r, st = STATUS[r.status], col = CUBE_COLORS[x.i % CUBE_COLORS.length];
+      var inspectorTitle = currentTitleForEmail(
+        r.inspectorEmail, r.inspectorRole);
       var detail = '<div><b>'+esc(t("الحالة","Status"))+':</b> '+esc(lang==="en"?st.en:st.ar) + '</div>';
       if(r.code){
         detail += '<div><b>'+esc(t("كود المنتج","Product code"))+':</b> '+esc(r.code)+'</div>';
@@ -4406,7 +4408,9 @@ window.__splashFailsafe = setTimeout(function(){
              + ' &nbsp; <b>'+esc(t("التاريخ","Date"))+':</b> '+esc(r.date)+'</div>'
              + (r.inspector
                ? '<div><b>'+esc(t("المفتش","Inspector"))+':</b> '+esc(term(r.inspector))
-                 + (r.inspectorRole ? ' ('+esc(term(r.inspectorRole))+')' : '')+'</div>'
+                 + (inspectorTitle
+                     ? ' ('+esc(term(inspectorTitle))+')' : '')
+                 +'</div>'
                : '')
              + ((canEditRecord(r))
                ? '<div style="margin-top:9px"><button type="button" class="small-btn" data-edit-rec="'+x.i+'"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-pencil"/></svg> '
@@ -6115,10 +6119,31 @@ window.__splashFailsafe = setTimeout(function(){
   var aiOpen = false;
   var aiSummoned = false;
   function syncAiEntry(){
-    document.getElementById("aiHomeEntry").hidden = aiSummoned;
-    document.getElementById("aiFab").hidden = !aiSummoned;
+    /* صلاحية المساعد من الحسابات بتتطبق على طول: لو اتقفلت
+       على صاحب الجلسة (أو خرج) الدايرة واللوحة يختفوا، ولو
+       اتفتحت له تاني ترجع الدايرة لو كانت معاه أو زرار
+       الرئيسية لو ما كانتش. */
+    var allowed = !!currentUser
+      && canSeeSection(currentUser, "assistant");
+    var entry = document.getElementById("aiHomeEntry");
+    if(entry) entry.hidden = aiSummoned || !allowed;
+    var fab = document.getElementById("aiFab");
+    if(fab) fab.hidden = !aiSummoned || !allowed;
+    if(!allowed){
+      aiOpen = false;
+      var panel = document.getElementById("aiPanel");
+      if(panel){ panel.hidden = true; panel.classList.remove("open"); }
+      if(fab){
+        fab.classList.remove("open");
+        fab.setAttribute("aria-expanded", "false");
+      }
+    }
   }
   function summonAi(){
+    if(!currentUser || !canSeeSection(currentUser, "assistant")){
+      syncAiEntry();
+      return;
+    }
     var fab = document.getElementById("aiFab");
     aiSummoned = true;
     syncAiEntry();
@@ -6146,7 +6171,11 @@ window.__splashFailsafe = setTimeout(function(){
   }
   var chatRendered = false;
   function setAiPanel(open){
-    if(open && !aiSummoned) return;
+    if(open && (!aiSummoned || !currentUser
+        || !canSeeSection(currentUser, "assistant"))){
+      syncAiEntry();
+      return;
+    }
     if(open && !chatRendered){ chatRendered = true; renderChat(); }
     aiOpen = open;
     var panel = document.getElementById("aiPanel");
@@ -6584,7 +6613,11 @@ window.__splashFailsafe = setTimeout(function(){
     {ai:true,          icon:"#i-bot",       ar:"المساعد الذكي", en:"Smart Assistant"}
   ];
   function renderHome(){
-    var homeRecords = visibleRecords("home");
+    /* لو الرئيسية نفسها مقفولة عليه (أو كل حاجة مقفولة)
+       ما تبانش أرقامها ولا آخر فحوصاتها */
+    var homeRecords = (currentUser
+        && !canSeeSection(currentUser, "home"))
+      ? [] : visibleRecords("home");
     var o = totalsOf(homeRecords);
     document.getElementById("homeInspected").textContent = o.inspected;
     document.getElementById("homeAccepted").textContent = o.accepted;
@@ -6601,7 +6634,7 @@ window.__splashFailsafe = setTimeout(function(){
     (customPages || []).forEach(function(cp){
       if(canSeeSection(currentUser, cp.id))
         quickItems.push({page:cp.id, icon:"#i-layers", ai:false,
-                         label:cp.name});
+                         label:term(cp.name)});
     });
     quickItems.sort(function(a, b){
       if(a.ai) return 1;
@@ -8096,14 +8129,18 @@ window.__splashFailsafe = setTimeout(function(){
     });
   }
   /* NCRs linked to this report row's problem: same department +
-     defect, and the same product as one of the row's products. */
+     defect, and the same product as one of the row's products.
+     An NCR written by hand has no product on it — it still
+     links by its department + defect, or its N would never
+     show in reports. */
   function linkedNcrsForGroup(g){
     var productKeys = Object.keys(g.products).map(function(x){
       return defectKey(x);
     });
     return ncrEntries.filter(function(e){
-      if(deptKey(e.dept) !== deptKey(g.dept)
-          || productKeys.indexOf(defectKey(e.product)) === -1)
+      if(deptKey(e.dept) !== deptKey(g.dept)) return false;
+      if(String(e.product || "").trim()
+          && productKeys.indexOf(defectKey(e.product)) === -1)
         return false;
       if(defectKey(e.defect) === defectKey(g.defect)) return true;
       return (e.defects || []).some(function(d){
@@ -8873,12 +8910,7 @@ window.__splashFailsafe = setTimeout(function(){
     document.querySelectorAll(".nav-item[data-page]").forEach(function(b){
       b.hidden = !canSeeSection(currentUser, b.getAttribute("data-page"));
     });
-    if(currentUser && !canSeeSection(currentUser, "assistant")){
-      var fab = document.getElementById("aiFab");
-      if(fab) fab.hidden = true;
-      var panel = document.getElementById("aiPanel");
-      if(panel) panel.hidden = true;
-    }
+    syncAiEntry();
   }
   function refreshAllDataViews(){
     applyPermissionUI();
@@ -8907,6 +8939,25 @@ window.__splashFailsafe = setTimeout(function(){
      التحميل لأنهم جايين من المحفوظ أصلاً. ولو التعديل شال
      من صاحب الجلسة الصفحة اللي هو واقف عليها، بيتنقل لأول
      صفحة مسموحة له بدل ما يفضل واقف في صفحة اتقفلت عليه. */
+  /* مسمى الشخص دلوقتي من الحسابات، مش المسمى المتخزن مع
+     تسجيل قديم: لو مدير التطبيق غيّر مفتش لمشرف، السجل
+     يوريه مشرف على طول. */
+  var titleCacheRaw = null, titleCache = {};
+  function currentTitleForEmail(email, fallback){
+    if(email){
+      var raw = storeGet(USERS_STORE) || "";
+      if(raw !== titleCacheRaw){
+        titleCacheRaw = raw;
+        titleCache = {};
+        loadUsers().forEach(function(x){
+          if(x.email && x.title) titleCache[x.email] = x.title;
+        });
+      }
+      var title = titleCache[String(email).trim().toLowerCase()];
+      if(title) return title;
+    }
+    return fallback || "";
+  }
   function syncCurrentUserFromAccounts(prevTitle){
     if(!currentUser){ updateUserBar(); return false; }
     var email = currentUser.email;
@@ -8914,10 +8965,19 @@ window.__splashFailsafe = setTimeout(function(){
       return u.email === email;
     })[0];
     if(!fresh || !fresh.hash){
+      /* الحساب اتحذف (أو لسه ما سجلش): الجلسة تقفل وترجع
+         شاشة الدخول على طول، مش يفضل البرنامج مفتوح له */
       currentUser = null;
       storeRemove(SESSION_STORE);
       updateUserBar();
       applyPermissionUI();
+      refreshAllDataViews();
+      setAuthMode("login");
+      setAuthEntrance(fresh ? entranceForUser(fresh) : "users");
+      document.getElementById("authEmail").value = email;
+      document.getElementById("authPassword").value = "";
+      document.getElementById("authOverlay").classList.add("show");
+      renderAuthTexts();
       return false;
     }
     currentUser = fresh;
@@ -8937,6 +8997,41 @@ window.__splashFailsafe = setTimeout(function(){
     updateUserBar();
     return true;
   }
+  /* تغيير الحسابات من تاب تانية على نفس الجهاز، أو رجوع
+     البرنامج للواجهة بعد ما الحسابات اتغيرت برّه الجلسة دي:
+     الجلسة تتزامن على طول من غير خروج ولا إعادة تحميل. */
+  function syncAccountsFromOutside(raw){
+    if(typeof raw === "string"){
+      if(memStore[USERS_STORE] === raw) return;
+      memStore[USERS_STORE] = raw;
+    }
+    if(currentUser){
+      var prevTitle = currentUser.title || currentUser.role || "";
+      var fresh = loadUsers().filter(function(u){
+        return u.email === currentUser.email;
+      })[0];
+      if(fresh && JSON.stringify(fresh)
+          === JSON.stringify(currentUser)) return;
+      syncCurrentUserFromAccounts(prevTitle);
+    } else {
+      renderAuthTexts();
+    }
+  }
+  window.addEventListener("storage", function(ev){
+    if(ev.key === USERS_STORE && typeof ev.newValue === "string")
+      syncAccountsFromOutside(ev.newValue);
+  });
+  function rereadAccountsFromDevice(){
+    if(!deviceStore) return;
+    try{
+      var raw = deviceStore.getItem(USERS_STORE);
+      if(typeof raw === "string") syncAccountsFromOutside(raw);
+    }catch(e){}
+  }
+  window.addEventListener("focus", rereadAccountsFromDevice);
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden) rereadAccountsFromDevice();
+  });
 
   /* ---------- صفحة الحسابات (مدير التطبيق) ---------- */
   var acctDraft = null;
@@ -8973,12 +9068,24 @@ window.__splashFailsafe = setTimeout(function(){
       b.classList.toggle("sel",
         b.getAttribute("data-perm-mode") === acctDraft.permMode);
     });
+    /* مدير التطبيق / «يدير التطبيق» يشوف كل حاجة، ومدير
+       الجودة كامل في شغل الجودة: نقطهم مقفولة على الشغال
+       (ما عدا نقطة الحسابات لمدير الجودة) عشان ما تتقلبش
+       على الفاضي وتوهم إنها اتقفلت وهي لسه باينة له */
+    var draftTitle = String(acctDraft.title || "");
+    var fullAccess = !!acctDraft.manageApp
+      || draftTitle.indexOf(APP_MANAGER_TITLE) !== -1;
+    var qualityFull = draftTitle.indexOf(MANAGER_ROLE) !== -1;
     wrap.innerHTML = allSections().map(function(sec){
       if(!acctDraft.perms[sec.key])
         acctDraft.perms[sec.key] = {see:true, scope:sec.defScope};
       var p = acctDraft.perms[sec.key];
-      var on = sec.key === "accounts" ? !!p.see : (allMode || !!p.see);
-      var locked = allMode && sec.key !== "accounts";
+      var on = sec.key === "accounts"
+        ? (fullAccess || !!p.see)
+        : (allMode || fullAccess || qualityFull || !!p.see);
+      var locked = sec.key === "accounts"
+        ? fullAccess
+        : (allMode || fullAccess || qualityFull);
       var scopeSel = sec.data
         ? '<select data-perm-scope="' + sec.key + '"'
           + (locked || !on ? " disabled" : "")
@@ -8986,7 +9093,8 @@ window.__splashFailsafe = setTimeout(function(){
               + t(sec.ar, sec.en)) + '">'
           + ["own","dept","all"].map(function(sc){
               return '<option value="' + sc + '"'
-                + ((allMode ? "all" : p.scope) === sc ? " selected" : "")
+                + (((allMode || fullAccess || qualityFull)
+                    ? "all" : p.scope) === sc ? " selected" : "")
                 + '>' + esc(scopeLabel(sc)) + '</option>';
             }).join("")
           + '</select>'
@@ -9005,13 +9113,20 @@ window.__splashFailsafe = setTimeout(function(){
   function renderAcctDeptList(){
     var wrap = document.getElementById("acctDeptList");
     if(!wrap || !acctDraft) return;
+    var draftTitle = String(acctDraft.title || "");
+    var fullAccess = !!acctDraft.manageApp
+      || draftTitle.indexOf(APP_MANAGER_TITLE) !== -1
+      || draftTitle.indexOf(MANAGER_ROLE) !== -1;
     document.querySelectorAll("#acctDeptModeSeg .chip").forEach(function(b){
-      b.classList.toggle("sel",
-        b.getAttribute("data-dept-mode") === acctDraft.deptMode);
+      b.classList.toggle("sel", fullAccess
+        ? b.getAttribute("data-dept-mode") === "all"
+        : b.getAttribute("data-dept-mode") === acctDraft.deptMode);
+      b.disabled = fullAccess;
     });
     var addRow = document.getElementById("acctDeptAddRow");
-    if(addRow) addRow.hidden = acctDraft.deptMode !== "custom";
-    if(acctDraft.deptMode !== "custom"){
+    if(addRow) addRow.hidden = fullAccess
+      || acctDraft.deptMode !== "custom";
+    if(fullAccess || acctDraft.deptMode !== "custom"){
       wrap.innerHTML = '<div class="perm-row"><span class="perm-dot on"></span>'
         + '<span class="pr-name"><svg class="ic"><use href="#i-layers"/></svg>'
         + esc(t("كل الأقسام", "All departments")) + '</span></div>';
@@ -9162,7 +9277,13 @@ window.__splashFailsafe = setTimeout(function(){
        })},
       {key:"invited", icon:"#i-mail",
        title:t("إيميلات مستنية التسجيل", "Emails waiting to register"),
-       users:users.filter(function(u){ return !u.hash; })}
+       /* اللي لسه ما سجلش بيبان مرة واحدة بس في مجموعته
+          (مدير تطبيق / مدير جودة / مستني التسجيل)، وحالته
+          «مستني التسجيل» باينة على الكارت نفسه */
+       users:users.filter(function(u){
+         return !u.hash && !u.appManager && !u.manageApp
+           && !u.qualityManager;
+       })}
     ];
     list.innerHTML = groups.filter(function(g){ return g.users.length; })
       .map(function(g){
@@ -9934,7 +10055,7 @@ window.__splashFailsafe = setTimeout(function(){
   }
   function allSections(){
     return SECTIONS.concat((customPages || []).map(function(p){
-      return {key:p.id, ar:p.name, en:p.name, icon:"#i-layers",
+      return {key:p.id, ar:p.name, en:term(p.name), icon:"#i-layers",
               data:true, defScope:"own", custom:true};
     }));
   }
@@ -9994,7 +10115,7 @@ window.__splashFailsafe = setTimeout(function(){
   function navLabelFor(key){
     if(PAGES[key]) return lang === "en" ? PAGES[key].en : PAGES[key].ar;
     var p = customPageByKey(key);
-    return p ? p.name : key;
+    return p ? term(p.name) : key;
   }
   function navIconFor(key){
     if(PAGES[key]) return PAGES[key].icon;
@@ -10056,8 +10177,8 @@ window.__splashFailsafe = setTimeout(function(){
         });
         nav.insertBefore(btn, addBtn || null);
       }
-      btn.querySelector("span").textContent = p.name;
-      btn.title = p.name;
+      btn.querySelector("span").textContent = term(p.name);
+      btn.title = term(p.name);
       btn.hidden = !canSeeSection(currentUser, p.id);
       btn.classList.toggle("active", currentPage === p.id);
     });
@@ -10339,7 +10460,7 @@ window.__splashFailsafe = setTimeout(function(){
         return '<div class="entry-item"><div class="entry-head">'
           + '<span class="e-icon"><svg class="ic">'
           + '<use href="#i-layers"/></svg></span>'
-          + '<span class="e-title">' + esc(page.name)
+           + '<span class="e-title">' + esc(term(page.name))
           + '<span class="e-meta">'
           + esc(r.ownerName ? term(r.ownerName) + " · " : "")
           + esc(customStamp(r.createdAt)) + '</span></span>'
@@ -10770,7 +10891,7 @@ window.__splashFailsafe = setTimeout(function(){
           return '<div class="entry-item"><div class="entry-head">'
             + '<span class="e-icon"><svg class="ic">'
             + '<use href="#i-layers"/></svg></span>'
-            + '<span class="e-title">' + esc(p.name)
+             + '<span class="e-title">' + esc(term(p.name))
             + '<span class="e-meta">'
             + esc(t("محفوظ: ", "Saved: ")) + recs.length
             + '</span></span>'
