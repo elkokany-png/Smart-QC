@@ -1570,43 +1570,6 @@ html[dir="ltr"] #authPassword{padding-right:78px}
 }
 .auth-info.show{display:block}
 .auth-role:disabled{opacity:.38;cursor:not-allowed}
-/* اعتماد الحسابات الجديدة: مدير الجودة بس هو اللي يعتمد أو
-   يرفض، واللوحة دي ما بتظهرش غير له هو في الصفحة الرئيسية */
-.approval-card{
-  background:#fff;border:2px solid #d2e0ee;border-radius:20px;box-shadow:var(--shadow);
-  padding:13px 14px;margin-bottom:12px;
-}
-.approval-head{display:flex;align-items:center;gap:9px;margin-bottom:4px}
-.approval-head>svg{width:24px;height:24px;color:var(--green-ink)}
-.approval-head .ap-title{flex:1;font-size:16px;font-weight:900}
-.approval-count{
-  background:var(--amber-bg);color:var(--amber);font-size:12.5px;font-weight:900;
-  padding:4px 11px;border-radius:999px;white-space:nowrap;
-}
-.approval-note{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.65;margin:0 0 10px}
-.approval-item{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  border:1.5px solid var(--line);border-radius:15px;padding:11px 12px;margin-bottom:9px;background:#fcfdfe;
-}
-.approval-item .ap-avatar{
-  width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
-  background:var(--green-bg);color:var(--green-ink);
-}
-.approval-item .ap-avatar svg{width:22px;height:22px}
-.approval-item .ap-body{flex:1;min-width:150px}
-.approval-item .ap-name{display:block;font-size:15px;font-weight:900;line-height:1.3}
-.approval-item .ap-meta{display:block;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
-.approval-actions{display:flex;gap:8px;flex:none}
-.approve-btn,.reject-btn{
-  display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:900;
-  border-radius:11px;padding:9px 14px;min-height:42px;
-}
-.approve-btn{background:linear-gradient(135deg,#527fae,#386da6);color:#fff;box-shadow:0 5px 14px rgba(56,109,166,.28)}
-.reject-btn{background:#fff1f0;color:var(--red);border:1.5px solid #f3c2bd}
-.approve-btn svg,.reject-btn svg{width:17px;height:17px}
-.approval-sub{font-size:13.5px;font-weight:900;margin:13px 0 8px}
-.approval-team{display:flex;flex-wrap:wrap;gap:7px}
-.approval-team .team-chip{margin:0}
 /* تسجيل الخروج واسمه في آخر حاجة في الصفحة الرئيسية تحت خالص،
    بحاجة بسيطة وصغيرة — ومش بيظهر في باقي الصفحات خالص */
 .user-bar{
@@ -1639,19 +1602,19 @@ html[dir="ltr"] .user-bar{padding:5px 12px 5px 6px}
    الاختيار بيتحفظ على الجهاز وبيفضل زي ما هو بعد القفل. */
 .top-actions{display:flex;align-items:center;gap:7px;flex:none}
 .theme-btn{
-  display:flex;align-items:center;gap:6px;background:#fff;color:var(--green-ink);
-  font-weight:800;font-size:12.5px;padding:6px 11px;border-radius:999px;
-  min-height:34px;box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;background:#fff;color:var(--green-ink);
+  padding:6px 9px;border-radius:999px;
+  min-width:34px;min-height:34px;box-shadow:var(--shadow);
 }
-.theme-btn svg{width:17px;height:17px}
+.theme-btn svg{width:18px;height:18px}
 .auth-actions{display:flex;align-items:center;gap:7px;margin-inline-start:auto;flex:none}
 .auth-actions .auth-lang{margin-inline-start:0}
 .auth-theme{
-  display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);color:#fff;
-  border:1px solid rgba(255,255,255,.45);font-weight:800;font-size:13px;
-  padding:7px 13px;border-radius:999px;min-height:36px;
+  display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);color:#fff;
+  border:1px solid rgba(255,255,255,.45);
+  padding:7px 10px;border-radius:999px;min-width:36px;min-height:36px;
 }
-.auth-theme svg{width:16px;height:16px}
+.auth-theme svg{width:17px;height:17px}
 @media (max-width:380px){
   .theme-btn{padding:6px 9px}
   .brand .sub{display:none}
@@ -1691,7 +1654,6 @@ html[data-theme="dark"] .product-card,
 html[data-theme="dark"] .defect-card,
 html[data-theme="dark"] .fishbone-card,
 html[data-theme="dark"] .case-desc-frame,
-html[data-theme="dark"] .approval-card,
 html[data-theme="dark"] .user-bar,
 html[data-theme="dark"] .ncr-filter,
 html[data-theme="dark"] .records-filter-field,
@@ -1699,7 +1661,6 @@ html[data-theme="dark"] .dept-picker-frame,
 html[data-theme="dark"] .search-box,
 html[data-theme="dark"] .dept-select-wrap,
 html[data-theme="dark"] .seg{background:var(--card);border-color:var(--line)}
-html[data-theme="dark"] .approval-item,
 html[data-theme="dark"] .ncr-filter-field,
 html[data-theme="dark"] .dept-picker-empty{background:#122034}
 html[data-theme="dark"] .ncr-filter-field.active,
@@ -1718,7 +1679,6 @@ html[data-theme="dark"] .chip.sel-na{background:#46586e;border-color:#46586e;col
 html[data-theme="dark"] .tab-add,
 html[data-theme="dark"] .btn-add{border-color:#33506f}
 html[data-theme="dark"] .btn-del,
-html[data-theme="dark"] .reject-btn,
 html[data-theme="dark"] .user-bar .ub-logout{background:var(--red-bg);border-color:#6e3540}
 html[data-theme="dark"] .small-btn,
 html[data-theme="dark"] .quick-btn,
@@ -1848,6 +1808,182 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
   html[data-theme="dark"] .report-table th{background:#386da6}
   html[data-theme="dark"] .report-table td{color:#0e2a3f}
 }
+
+/* ===== الحسابات والصلاحيات: مدير التطبيق، الدخلتين،
+   الكل / تحديد بالنقط، والأقسام ===== */
+.entrance-label{font-size:13.5px;font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.entrance-label svg{width:18px;height:18px;color:var(--green)}
+.entrance-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.entrance-btn{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:13px 8px 11px;text-align:center;min-height:96px}
+.entrance-btn svg{width:27px;height:27px;color:var(--green)}
+.entrance-btn .en-title{font-size:15px;font-weight:900;line-height:1.3}
+.entrance-btn .en-sub{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.45}
+.entrance-btn.sel{background:linear-gradient(135deg,#527fae,#386da6);border-color:transparent;color:#fff;box-shadow:0 7px 18px rgba(56,109,166,.3)}
+.entrance-btn.sel svg{color:#fff}
+.entrance-btn.sel .en-sub{color:rgba(255,255,255,.9)}
+/* المسمى مش خانة في حساب جديد: سطر تأكيد صغير تحت الإيميل
+   بيبان بس لما الإيميل يطابق اللي مدير التطبيق دخّله */
+.auth-preset-note{display:flex;align-items:center;gap:7px;margin:-4px 2px 12px;font-size:13px;font-weight:800;color:var(--green-ink);line-height:1.6}
+.auth-preset-note svg{width:17px;height:17px;flex:none}
+.acct-intro{display:flex;gap:11px;align-items:flex-start}
+.acct-intro>svg{width:27px;height:27px;color:var(--green-ink);flex:none;margin-top:2px}
+.acct-intro .ai-title{font-size:15.5px;font-weight:900;line-height:1.4}
+.acct-intro .ai-note{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.7;margin-top:2px}
+.acct-form-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:900;margin-bottom:12px}
+.acct-form-title svg{width:22px;height:22px;color:var(--green)}
+.acct-field{margin-bottom:11px}
+.acct-field label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:900;margin-bottom:6px}
+.acct-field label svg{width:17px;height:17px;color:var(--green)}
+.acct-field input[type="text"],.acct-field input[type="email"]{width:100%;border:1.5px solid var(--line);background:#fcfdfe;border-radius:13px;font-size:15px;font-weight:700;padding:10px 13px;min-height:47px;outline:none}
+.acct-field input:focus{border-color:var(--green);background:#fff}
+.acct-toggle{display:flex;align-items:center;gap:10px;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 13px;text-align:start;margin-bottom:12px;min-height:54px}
+.acct-toggle .at-body{flex:1;min-width:0}
+.acct-toggle .at-title{display:block;font-size:14.5px;font-weight:900;line-height:1.35}
+.acct-toggle .at-sub{display:block;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5}
+.acct-toggle.sel{border-color:var(--green);background:#f4f8fb}
+.perm-dot{width:27px;height:27px;border-radius:50%;border:2px solid #b9cfc7;background:#fff;display:grid;place-items:center;flex:none;color:#fff}
+.perm-dot::after{content:"";width:11px;height:11px;border-radius:50%;background:transparent}
+.perm-dot.on{background:var(--green);border-color:var(--green)}
+.perm-dot.on::after{background:#fff}
+.perm-head{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;margin:14px 0 8px}
+.perm-head svg{width:19px;height:19px;color:var(--green)}
+.perm-note{font-size:12px;font-weight:700;color:var(--muted);line-height:1.65;margin:0 2px 9px}
+.perm-list{border:1.5px solid var(--line);border-radius:15px;overflow:hidden;background:#fff;margin-bottom:4px}
+.perm-row{display:flex;align-items:center;gap:10px;padding:9px 12px;min-height:52px}
+.perm-row + .perm-row{border-top:1px solid var(--line)}
+.perm-row .pr-name{flex:1;min-width:0;font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px}
+.perm-row .pr-name svg{width:19px;height:19px;color:var(--green);flex:none}
+.perm-row.off .pr-name{color:var(--muted)}
+.perm-row select{border:1.5px solid var(--line);background:#fcfdfe;border-radius:10px;font-size:12.5px;font-weight:800;padding:7px 8px;min-height:39px;max-width:128px;outline:none}
+.perm-row select:disabled{opacity:.45}
+.dept-add-row{display:flex;gap:8px;margin-top:9px}
+.dept-add-row input{flex:1;min-width:0;border:1.5px solid var(--line);background:#fcfdfe;border-radius:12px;font-size:14px;font-weight:700;padding:9px 12px;min-height:44px;outline:none}
+.acct-error{display:none;background:var(--red-bg);color:var(--red);border-radius:12px;font-size:13px;font-weight:800;line-height:1.6;padding:10px 13px;margin:11px 0 0}
+.acct-error.show{display:block}
+.acct-save-row{display:flex;gap:9px;margin-top:13px}
+.acct-save-row .save-btn{margin-top:0;flex:1}
+.acct-cancel{border:1.5px solid var(--line);background:#fff;border-radius:15px;padding:0 18px;font-size:14px;font-weight:900;min-height:48px}
+.acct-group-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:900;margin:18px 2px 10px}
+.acct-group-title svg{width:21px;height:21px;color:var(--green)}
+.acct-group-title .ag-count{margin-inline-start:auto;background:var(--green-bg);color:var(--green-ink);font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px}
+.acct-card{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:12px 13px;margin-bottom:10px}
+.acct-head{display:flex;align-items:center;gap:10px}
+.acct-avatar{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--green-bg);color:var(--green-ink)}
+.acct-avatar svg{width:23px;height:23px}
+.acct-body{flex:1;min-width:0}
+.acct-name{display:block;font-size:15px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}
+.acct-email{display:block;font-size:12.5px;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
+.acct-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.acct-chip{display:inline-flex;align-items:center;gap:5px;background:#eef3f8;color:var(--green-ink);font-size:12px;font-weight:900;border-radius:9px;padding:5px 10px;line-height:1.4}
+.acct-chip svg{width:14px;height:14px}
+.acct-chip.warn{background:var(--amber-bg);color:var(--amber)}
+.acct-chip.bad{background:var(--red-bg);color:var(--red)}
+.acct-chip.ok{background:var(--green-bg);color:var(--green-ink)}
+.acct-meta{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.75;margin-top:8px;overflow-wrap:anywhere}
+.acct-meta b{color:var(--ink);font-weight:900}
+.acct-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.acct-actions .small-btn{min-height:40px}
+.acct-del{display:inline-flex;align-items:center;gap:6px;background:#fff1f0;color:var(--red);border:1.5px solid #f3c2bd;font-size:13px;font-weight:900;border-radius:10px;padding:8px 13px;min-height:40px}
+.acct-del svg{width:17px;height:17px}
+html[data-theme="dark"] .entrance-btn,
+html[data-theme="dark"] .acct-card,
+html[data-theme="dark"] .perm-list,
+html[data-theme="dark"] .acct-toggle,
+html[data-theme="dark"] .acct-cancel{background:var(--card);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .entrance-btn.sel{background:linear-gradient(135deg,#527fae,#386da6);color:#fff}
+html[data-theme="dark"] .auth-preset-note{color:#9fc3e8}
+html[data-theme="dark"] .acct-field input[type="text"],
+html[data-theme="dark"] .acct-field input[type="email"],
+html[data-theme="dark"] .dept-add-row input,
+html[data-theme="dark"] .perm-row select{background:#0f1d30;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .acct-toggle.sel{background:#1c3350;border-color:#386da6}
+html[data-theme="dark"] .perm-dot{background:#122034;border-color:#4a607c}
+html[data-theme="dark"] .perm-dot.on{background:#386da6;border-color:#386da6}
+html[data-theme="dark"] .acct-chip{background:#1c3350;color:var(--green-ink)}
+html[data-theme="dark"] .acct-del{background:var(--red-bg);border-color:#6e3540}
+@media (max-width:380px){
+  .perm-row select{max-width:108px;font-size:12px}
+  .entrance-btn .en-title{font-size:14px}
+}
+
+/* ===== زرار الكرة الأرضية 🌐: رابط الويب الثابت =====
+   زرار صغير فوق جنب علامة الدارك واللايت وEnglish، في
+   شاشة تسجيل الدخول وجوه التطبيق. دوس عليه تنزل تحته
+   لوحة صغيرة فيها رابط الويب الثابت (Qc.web على GitHub،
+   مش رابط الصفحة الحالية) وزرارين: نسخ، وفتح — وتحتهم
+   زرار تسطيب البرنامج على الموبايل. */
+.web-btn{
+  display:flex;align-items:center;justify-content:center;background:#fff;
+  padding:0;border-radius:999px;width:34px;height:34px;
+  box-shadow:var(--shadow);font-size:17px;line-height:1;flex:none;
+}
+.web-btn.auth-web{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);
+  box-shadow:none;width:36px;height:36px;padding:0;
+}
+.auth-theme{width:36px;height:36px;padding:0;flex:none}
+@media (max-width:520px){
+  .auth-brand{gap:8px}
+  .auth-brand .brand-logo{width:46px;height:46px;border-radius:13px}
+  .auth-brand .ab-name{font-size:21px;white-space:nowrap}
+  .auth-brand .ab-sub{white-space:nowrap}
+}
+.web-panel{
+  position:fixed;z-index:94;width:min(340px,calc(100vw - 24px));
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 16px 40px rgba(14,42,63,.24);padding:13px;
+  display:none;
+}
+.web-panel.show{display:block}
+.web-panel-title{
+  display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:900;
+  color:var(--ink);margin-bottom:9px;
+}
+.web-link{
+  width:100%;direction:ltr;text-align:left;background:#f4f8fb;
+  border:1.5px solid #d2e0ee;border-radius:11px;padding:9px 11px;
+  font-size:12.5px;font-weight:700;color:var(--ink);outline:none;
+}
+.web-link:focus{border-color:var(--green)}
+.web-note{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.65;margin:8px 2px 11px}
+.web-actions{display:flex;gap:9px}
+.web-action{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;border-radius:12px;font-size:14.5px;font-weight:900;
+  text-decoration:none;
+}
+.web-action svg{width:18px;height:18px}
+.web-copy{background:linear-gradient(135deg,#527fae,#386da6);color:#fff;box-shadow:0 6px 16px rgba(56,109,166,.28)}
+.web-open{background:#f4f8fb;color:var(--green-ink);border:1.5px solid #bdd2e6}
+.web-install{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;border-radius:12px;font-size:14.5px;font-weight:900;margin-top:9px;
+  background:var(--green-bg);color:var(--green-ink);border:1.5px solid #bdd2e6;
+}
+.web-install svg{width:19px;height:19px}
+.web-install:active{background:#dcebf7}
+.web-install-note{
+  display:none;font-size:12.5px;font-weight:700;color:var(--muted);
+  line-height:1.7;margin:9px 2px 0;text-align:center;
+}
+.web-install-note.show{display:block}
+html[data-theme="dark"] .web-btn{background:var(--card)}
+html[data-theme="dark"] .web-btn.auth-web{background:rgba(255,255,255,.16)}
+html[data-theme="dark"] .web-panel{background:var(--card);border-color:var(--line)}
+html[data-theme="dark"] .web-link{background:#0f1d30;border-color:var(--line)}
+html[data-theme="dark"] .web-open{background:#122034;border-color:#33506f}
+html[data-theme="dark"] .web-install{background:#122034;border-color:#33506f}
+html[data-theme="dark"] .web-install:active{background:#1a2f47}
+@media (max-width:380px){
+  .top-actions{gap:5px}
+  .web-btn{width:32px;height:32px}
+  .web-btn.auth-web{width:34px;height:34px}
+  .auth-theme{width:34px;height:34px}
+  .auth-actions{gap:5px}
+  .auth-brand .auth-lang{padding:7px 10px}
+}
+@media print{.web-panel{display:none !important}}
+
 </style>
 </head>
 <body>
@@ -1884,6 +2020,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
   <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M17 6.5l2.8 2.8M14.2 9.3l2.3 2.3"/></symbol>
@@ -1904,6 +2041,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
   <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/></symbol>
   <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 15a8 8 0 1 1 16 0"/><path d="m12 15 4.5-5.5"/><circle cx="12" cy="15" r="1.6"/><path d="M3 19h18"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.6M18.5 15.4c1.7.7 2.7 2.2 3 4.6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4c4-2 8 2 12 0v10c-4 2-8-2-12 0"/></symbol>
   <symbol id="i-trend-down" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
   <symbol id="i-trend-up" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
@@ -1930,8 +2068,9 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
         </button>
       </div>
       <div class="top-actions">
-        <button type="button" class="theme-btn" id="themeBtn" aria-label="الدارك">
-          <svg class="ic"><use id="themeIcon" href="#i-moon"/></svg><span id="themeLabel">دارك</span>
+        <button type="button" class="web-btn" id="webBtn" aria-label="رابط الويب" aria-haspopup="true" aria-expanded="false" aria-controls="webPanel"><span aria-hidden="true">🌐</span></button>
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="🌙">
+          <svg class="ic"><use id="themeIcon" href="#i-moon"/></svg>
         </button>
         <button class="lang-btn" id="langBtn">
           <svg class="ic"><use href="#i-globe"/></svg><span id="langLabel">English</span>
@@ -1948,9 +2087,6 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
 
   <main>
     <section class="page active" id="page-home">
-      <!-- طلبات اعتماد الحسابات الجديدة: بتظهر لمدير الجودة بس،
-           وهو وحده اللي يعتمد أو يرفض أي حساب جديد -->
-      <div id="approvalPanel" hidden></div>
       <div class="counters">
         <div class="counter c-inspected">
           <svg class="ic"><use href="#i-clipboard"/></svg>
@@ -2414,6 +2550,10 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
         <input type="text" id="compProduct" aria-label="المنتج">
       </div>
       <div class="ncr-row">
+        <div class="n-label"><svg class="ic"><use href="#i-factory"/></svg><span data-ar="القسم" data-en="Department">القسم</span></div>
+        <input type="text" id="compDept" aria-label="القسم">
+      </div>
+      <div class="ncr-row">
         <div class="n-label"><svg class="ic"><use href="#i-complaint"/></svg><span data-ar="نوع الشكوى" data-en="Complaint type">نوع الشكوى</span></div>
         <input type="text" id="compType" aria-label="نوع الشكوى">
       </div>
@@ -2538,6 +2678,77 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
       </div>
     </section>
 
+    <section class="page" id="page-accounts">
+      <div class="card acct-intro">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <div>
+          <div class="ai-title" data-ar="الحسابات عند مدير التطبيق بس" data-en="Accounts belong to the App Manager only">الحسابات عند مدير التطبيق بس</div>
+          <div class="ai-note" data-ar="دخّل الإيميل واكتب المسمى جنبه، وحدد له يشوف إيه: الكل، أو تحديد بالنقطة جنب كل حاجة في التطبيق، والأقسام اللي يبص عليها. الإيميل اللي تدخّله بس هو اللي يقدر يعمل حساب، وصاحبه يكتب اسمه وكلمة سره ويلاقي مسماه جاهز. الحسابات محفوظة على الجهاز ده في نسخة المتصفح دي لحد خطوة السيرفر." data-en="Enter the email, write the title beside it, and choose what he sees: All, or Custom with a dot beside everything in the app, plus the departments he can look at. Only an email you enter can create an account; its owner writes his name and password and finds his title ready. Accounts are saved on this device in this browser version until the server step.">دخّل الإيميل واكتب المسمى جنبه، وحدد له يشوف إيه: الكل، أو تحديد بالنقطة جنب كل حاجة في التطبيق، والأقسام اللي يبص عليها. الإيميل اللي تدخّله بس هو اللي يقدر يعمل حساب، وصاحبه يكتب اسمه وكلمة سره ويلاقي مسماه جاهز. الحسابات محفوظة على الجهاز ده في نسخة المتصفح دي لحد خطوة السيرفر.</div>
+        </div>
+      </div>
+
+      <div class="card" id="acctFormCard">
+        <div class="acct-form-title"><svg class="ic"><use href="#i-users"/></svg><span id="acctFormTitle" data-ar="إضافة إيميل جديد" data-en="Add a new email">إضافة إيميل جديد</span></div>
+        <div class="acct-field">
+          <label for="acctEmail"><svg class="ic"><use href="#i-mail"/></svg><span data-ar="الإيميل" data-en="Email">الإيميل</span></label>
+          <input type="email" id="acctEmail" dir="ltr" autocomplete="off" placeholder="name@example.com">
+        </div>
+        <div class="acct-field">
+          <label for="acctTitle"><svg class="ic"><use href="#i-tag"/></svg><span data-ar="المسمى جنب الإيميل" data-en="Title beside the email">المسمى جنب الإيميل</span></label>
+          <input type="text" id="acctTitle" list="acctTitleList" autocomplete="off" placeholder="مفتش الجودة / مدير الإنتاج / رئيس قسم الصب…">
+          <datalist id="acctTitleList">
+            <option value="مدير التطبيق ومدير الجودة"></option>
+            <option value="مدير الجودة"></option>
+            <option value="مشرف الجودة"></option>
+            <option value="مفتش الجودة"></option>
+            <option value="رئيس قسم"></option>
+            <option value="مدير الإنتاج"></option>
+            <option value="مدير الإدارة"></option>
+            <option value="مدير مصنع"></option>
+            <option value="مدير عام"></option>
+          </datalist>
+        </div>
+        <button type="button" class="acct-toggle" id="acctManageApp" aria-pressed="false">
+          <span class="perm-dot" id="acctManageAppDot"></span>
+          <span class="at-body">
+            <span class="at-title" data-ar="يدير التطبيق" data-en="Manages the app">يدير التطبيق</span>
+            <span class="at-sub" data-ar="يدخل لوحة التحكم ويتحكم في الحسابات والصلاحيات زي مدير التطبيق بالظبط" data-en="Enters the control panel and controls accounts and permissions exactly like the App Manager">يدخل لوحة التحكم ويتحكم في الحسابات والصلاحيات زي مدير التطبيق بالظبط</span>
+          </span>
+        </button>
+
+        <div class="perm-head"><svg class="ic"><use href="#i-eye"/></svg><span data-ar="هيشوف إيه في التطبيق؟" data-en="What will he see in the app?">هيشوف إيه في التطبيق؟</span></div>
+        <div class="seg" id="acctPermModeSeg">
+          <button type="button" class="chip" data-perm-mode="all"><span data-ar="الكل" data-en="All">الكل</span></button>
+          <button type="button" class="chip sel" data-perm-mode="custom"><span data-ar="تحديد" data-en="Custom">تحديد</span></button>
+        </div>
+        <p class="perm-note" data-ar="الكل: يشوف كل حاجة في التطبيق. تحديد: النقطة شغالة يشوفها، النقطة مطفية ما يشوفهاش. وجنب كل قسم بيانات اختر: بتاعه بس، أو قسمه بس، أو الكل. صفحة الحسابات ما بتظهرش غير لمدير التطبيق، أو للي تفتح له نقطتها هنا بنفسك." data-en="All: he sees everything in the app. Custom: dot on = he sees it, dot off = he does not. Beside each data section choose: his own only, his department only, or everyone's. The Accounts page shows only to the App Manager, or to whoever you switch its dot on for here.">الكل: يشوف كل حاجة في التطبيق. تحديد: النقطة شغالة يشوفها، النقطة مطفية ما يشوفهاش. وجنب كل قسم بيانات اختر: بتاعه بس، أو قسمه بس، أو الكل. صفحة الحسابات ما بتظهرش غير لمدير التطبيق، أو للي تفتح له نقطتها هنا بنفسك.</p>
+        <div class="perm-list" id="acctPermList"></div>
+
+        <div class="perm-head"><svg class="ic"><use href="#i-factory"/></svg><span data-ar="هيبص على أقسام إيه؟" data-en="Which departments will he look at?">هيبص على أقسام إيه؟</span></div>
+        <div class="seg" id="acctDeptModeSeg">
+          <button type="button" class="chip sel" data-dept-mode="all"><span data-ar="كل الأقسام" data-en="All departments">كل الأقسام</span></button>
+          <button type="button" class="chip" data-dept-mode="custom"><span data-ar="تحديد الأقسام" data-en="Choose departments">تحديد الأقسام</span></button>
+        </div>
+        <p class="perm-note" data-ar="مسميات الأقسام بتتسجل هنا لوحدها من الأقسام اللي تتكتب في النماذج والسجلات. دوس على النقطة جنب القسم: ممكن تختار قسم واحد أو قسمين أو تلاتة، وكل حاجة مسجلة للأقسام دي هتبان له في السجلات والتحليل وNCR والارتجاع والشكاوى." data-en="Department names are recorded here on their own from the departments written in forms and records. Tap the dot beside a department: you can choose one, two or three departments, and everything recorded for them will show to him in records, analysis, NCR, returns and complaints.">مسميات الأقسام بتتسجل هنا لوحدها من الأقسام اللي تتكتب في النماذج والسجلات. دوس على النقطة جنب القسم: ممكن تختار قسم واحد أو قسمين أو تلاتة، وكل حاجة مسجلة للأقسام دي هتبان له في السجلات والتحليل وNCR والارتجاع والشكاوى.</p>
+        <div class="perm-list" id="acctDeptList"></div>
+        <div class="dept-add-row" id="acctDeptAddRow" hidden>
+          <input type="text" id="acctNewDept" placeholder="قسم لسه ما اتسجلش؟ اكتبه هنا">
+          <button type="button" class="small-btn" id="acctAddDeptBtn"><svg class="ic"><use href="#i-plus"/></svg><span data-ar="إضافة قسم" data-en="Add department">إضافة قسم</span></button>
+        </div>
+
+        <div class="acct-error" id="acctError" role="alert"></div>
+        <div class="acct-save-row">
+          <button type="button" class="save-btn" id="acctSaveBtn">
+            <svg class="ic"><use href="#i-save"/></svg>
+            <span id="acctSaveLabel" data-ar="إضافة الإيميل" data-en="Add the email">إضافة الإيميل</span>
+          </button>
+          <button type="button" class="acct-cancel" id="acctCancelBtn" hidden><span data-ar="إلغاء التعديل" data-en="Cancel editing">إلغاء التعديل</span></button>
+        </div>
+      </div>
+
+      <div id="accountsList"></div>
+    </section>
+
   </main>
 
   <nav class="bottom-nav" id="bottomNav" aria-label="التنقل">
@@ -2576,6 +2787,10 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     <button class="nav-item" data-page="reports">
       <svg class="ic"><use href="#i-file"/></svg>
       <span data-ar="تقارير" data-en="Reports">تقارير</span>
+    </button>
+    <button class="nav-item" data-page="accounts" id="navAccounts" hidden>
+      <svg class="ic"><use href="#i-users"/></svg>
+      <span data-ar="الحسابات" data-en="Accounts">الحسابات</span>
     </button>
   </nav>
 
@@ -2711,11 +2926,11 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
   <div class="toast" id="toast" role="status"></div>
 </div>
 
-<!-- سجل الدخول: التطبيق بيفتح على الشاشة دي، وكل مفتش
-     يدخل ببريده وكلمة سره بعد ما مدير الجودة يعتمد حسابه،
-     أو يعمل حساب جديد باسمه وبريده ويستنى اعتماد المدير
-     وكلمة سره ودوره. بعد الدخول اسمه بيظهر فوق، وبيتكتب
-     على كل فحص يسجّله. -->
+<!-- سجل الدخول: التطبيق بيفتح على الشاشة دي. اللي مدير
+     التطبيق دخّل إيميله في الحسابات يعمل حسابه باسمه وكلمة
+     سره ويدخل على طول بمسماه وصلاحياته الجاهزين، واللي مش
+     متدخّل ما يقدرش يعمل حساب. بعد الدخول اسمه بيظهر،
+     وبيتكتب على كل فحص يسجّله. -->
 <div class="auth-overlay show" id="authOverlay" role="dialog" aria-modal="true" aria-label="تسجيل الدخول">
   <div class="auth-wrap">
     <div class="auth-brand">
@@ -2725,13 +2940,27 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
         <div class="ab-sub" data-ar="نظام ضبط الجودة" data-en="Quality Control System">نظام ضبط الجودة</div>
       </div>
       <div class="auth-actions">
-        <button type="button" class="auth-theme" id="authThemeBtn" aria-label="الدارك">
-          <svg class="ic"><use id="authThemeIcon" href="#i-moon"/></svg><span id="authThemeLabel">دارك</span>
+        <button type="button" class="web-btn auth-web" id="authWebBtn" aria-label="رابط الويب" aria-haspopup="true" aria-expanded="false" aria-controls="webPanel"><span aria-hidden="true">🌐</span></button>
+        <button type="button" class="auth-theme" id="authThemeBtn" aria-label="🌙">
+          <svg class="ic"><use id="authThemeIcon" href="#i-moon"/></svg>
         </button>
         <button type="button" class="auth-lang" id="authLangBtn">English</button>
       </div>
     </div>
     <div class="auth-card">
+      <div class="entrance-label"><svg class="ic"><use href="#i-login"/></svg><span data-ar="اختر نوع الحساب الأول" data-en="Choose the account type first">اختر نوع الحساب الأول</span></div>
+      <div class="entrance-grid" role="group" aria-label="نوع الحساب">
+        <button type="button" class="entrance-btn sel" data-entrance="control" aria-pressed="true">
+          <svg class="ic"><use href="#i-shield"/></svg>
+          <span class="en-title" data-ar="لوحة التحكم" data-en="Control Panel">لوحة التحكم</span>
+          <span class="en-sub" data-ar="مدير التطبيق ومدير الجودة" data-en="App Manager & Quality Manager">مدير التطبيق ومدير الجودة</span>
+        </button>
+        <button type="button" class="entrance-btn" data-entrance="users" aria-pressed="false">
+          <svg class="ic"><use href="#i-users"/></svg>
+          <span class="en-title" data-ar="المستخدمون والإدارات" data-en="Users & Departments">المستخدمون والإدارات</span>
+          <span class="en-sub" data-ar="باقي المستخدمين والإدارات" data-en="Everyone else">باقي المستخدمين والإدارات</span>
+        </button>
+      </div>
       <div class="auth-tabs" role="tablist" aria-label="تسجيل الدخول أو إنشاء حساب">
         <button type="button" class="auth-tab sel" id="authTabLogin" role="tab" aria-selected="true">
           <svg class="ic"><use href="#i-login"/></svg>
@@ -2751,20 +2980,13 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
             <input type="text" id="authName" autocomplete="name" placeholder="اكتب اسمك">
           </div>
         </div>
-        <div class="auth-field" id="authRoleField" hidden>
-          <label><svg class="ic"><use href="#i-shield-alert"/></svg><span data-ar="الدور" data-en="Role">الدور</span></label>
-          <div class="auth-roles" id="authRoles">
-            <button type="button" class="auth-role sel" data-auth-role="مفتش الجودة"><svg class="ic"><use href="#i-clipboard"/></svg><span data-ar="مفتش الجودة" data-en="Quality Inspector">مفتش الجودة</span></button>
-            <button type="button" class="auth-role" data-auth-role="مشرف الجودة"><svg class="ic"><use href="#i-users"/></svg><span data-ar="مشرف الجودة" data-en="Quality Supervisor">مشرف الجودة</span></button>
-            <button type="button" class="auth-role" data-auth-role="مدير الجودة"><svg class="ic"><use href="#i-target"/></svg><span data-ar="مدير الجودة" data-en="Quality Manager">مدير الجودة</span></button>
-          </div>
-        </div>
         <div class="auth-field">
           <label for="authEmail"><svg class="ic"><use href="#i-mail"/></svg><span data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span></label>
           <div class="auth-input-wrap">
             <input type="email" id="authEmail" autocomplete="email" dir="ltr" placeholder="name@example.com">
           </div>
         </div>
+        <p class="auth-preset-note" id="authPresetNote" hidden><svg class="ic"><use href="#i-shield"/></svg><span id="authPresetTitle"></span></p>
         <div class="auth-field">
           <label for="authPassword"><svg class="ic"><use href="#i-key"/></svg><span data-ar="كلمة السر" data-en="Password">كلمة السر</span></label>
           <div class="auth-input-wrap">
@@ -2783,9 +3005,30 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
           <span id="authSubmitLabel" data-ar="دخول" data-en="Log in">دخول</span>
         </button>
       </form>
-      <p class="auth-note" id="authNote">أي حساب جديد ما يدخلش على طول: بيستنى اعتماد مدير الجودة، وهو وحده اللي يقبله أو يرفضه.</p>
+      <p class="auth-note" id="authNote">اللي مدير التطبيق دخّل إيميله في الحسابات يعمل حسابه ويدخل على طول، واللي مش متدخّل ما يقدرش يعمل حساب.</p>
     </div>
   </div>
+</div>
+
+<!-- لوحة رابط الويب: بتنزل تحت زرار الكرة الأرضية 🌐 وفيها
+     رابط الويب الثابت (Qc.web)، ونسخ، وفتح، وتسطيب
+     البرنامج على الموبايل. -->
+<div class="web-panel" id="webPanel" role="dialog" aria-label="رابط الويب">
+  <div class="web-panel-title"><span aria-hidden="true">🌐</span><span data-ar="رابط التطبيق على الويب" data-en="App web link">رابط التطبيق على الويب</span></div>
+  <input type="text" class="web-link" id="webLink" readonly dir="ltr" aria-label="الرابط" value="https://elkokany-png.github.io/Qc.web/">
+  <p class="web-note" data-ar="ده رابط الويب الثابت، ابعته للمفتشين يسجلوا بيه ويفتح على الكمبيوتر والموبايل." data-en="This is the fixed web link — send it to the inspectors to register with it; it opens on computer and mobile.">ده رابط الويب الثابت، ابعته للمفتشين يسجلوا بيه ويفتح على الكمبيوتر والموبايل.</p>
+  <div class="web-actions">
+    <button type="button" class="web-action web-copy" id="webCopyBtn">
+      <svg class="ic"><use href="#i-copy"/></svg><span data-ar="نسخ" data-en="Copy">نسخ</span>
+    </button>
+    <a class="web-action web-open" id="webOpenBtn" href="https://elkokany-png.github.io/Qc.web/">
+      <svg class="ic"><use href="#i-external"/></svg><span data-ar="فتح" data-en="Open">فتح</span>
+    </a>
+  </div>
+  <button type="button" class="web-install" id="webInstallBtn">
+    <svg class="ic"><use href="#i-download"/></svg><span data-ar="سطّب البرنامج على الموبايل" data-en="Install the app on your phone">سطّب البرنامج على الموبايل</span>
+  </button>
+  <p class="web-install-note" id="webInstallNote" data-ar="من كروم دوس ⋮ وبعدين تثبيت التطبيق / إضافة إلى الشاشة الرئيسية" data-en="In Chrome, tap ⋮ then Install app / Add to Home screen">من كروم دوس ⋮ وبعدين تثبيت التطبيق / إضافة إلى الشاشة الرئيسية</p>
 </div>
 
 <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
@@ -2806,7 +3049,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
   "use strict";
   var lang = "ar";
   var currentPage = "home";
-  var PAGE_KEYS = ["home","inspect","ncr","records","analysis","returns","complaints","audit","reports"];
+  var PAGE_KEYS = ["home","inspect","ncr","records","analysis","returns","complaints","audit","reports","accounts"];
 
   var PAGES = {
     home:      {icon:"#i-home",       ar:"الرئيسية",       en:"Home",              subAr:"نظرة عامة على جودة الإنتاج",            subEn:"Production quality overview"},
@@ -2817,7 +3060,8 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     returns:   {icon:"#i-return",     ar:"رد وارتجاع",     en:"Returns",           subAr:"أول حاجة اسم الصنف / الموديل — والبيانات بتتنقل من NCR بزرار فتح طلب رد وارتجاع", subEn:"Item name / model first — data transfers from the NCR via the Open a return request button"},
     complaints:{icon:"#i-complaint",  ar:"شكاوى العملاء",  en:"Customer Complaints",subAr:"تسجيل ومتابعة شكاوى العملاء",          subEn:"Register and follow up complaints"},
     audit:     {icon:"#i-audit",      ar:"التدقيق الداخلي",en:"Internal Audit",    subAr:"تدقيق الأقسام ومعايرة أدوات القياس",      subEn:"Department audit & tool calibration"},
-    reports:   {icon:"#i-file",       ar:"التقارير",       en:"Reports",           subAr:"اختر القسم واختر العيب — Excel وطباعة / PDF", subEn:"Choose the department and choose the defect — Excel & Print / PDF"}
+    reports:   {icon:"#i-file",       ar:"التقارير",       en:"Reports",           subAr:"اختر القسم واختر العيب — Excel وطباعة / PDF", subEn:"Choose the department and choose the defect — Excel & Print / PDF"},
+    accounts:  {icon:"#i-users",      ar:"الحسابات",       en:"Accounts",          subAr:"الإيميلات متقسمة جواها — المسمى والصلاحيات والأقسام لكل واحد", subEn:"All emails divided inside — title, permissions and departments for each person"}
   };
 
   /* ============================================================
@@ -2931,16 +3175,13 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     ? "dark" : "light";
   function syncThemeButtons(){
     var toDark = theme !== "dark";
-    var label = toDark ? t("دارك", "Dark") : t("لايت", "Light");
     var icon = toDark ? "#i-moon" : "#i-sun";
-    [["themeBtn","themeIcon","themeLabel"],
-     ["authThemeBtn","authThemeIcon","authThemeLabel"]].forEach(function(ids){
+    [["themeBtn","themeIcon"],
+     ["authThemeBtn","authThemeIcon"]].forEach(function(ids){
       var btn = document.getElementById(ids[0]);
       var ic = document.getElementById(ids[1]);
-      var lb = document.getElementById(ids[2]);
       if(ic) ic.setAttribute("href", icon);
-      if(lb) lb.textContent = label;
-      if(btn) btn.setAttribute("aria-label", label);
+      if(btn) btn.setAttribute("aria-label", toDark ? "🌙" : "☀️");
     });
   }
   function applyTheme(next, save){
@@ -3006,6 +3247,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     "الكمية غير المطابقة|nonconforming quantity;كمية مرتجعة|returned quantity;الكمية المرتجعة|returned quantity;" +
     "مرتجع من العميل|returned from customer;قيد الفحص|under inspection;قيد المعالجة|in progress;" +
     "قيد المراجعة|under review;مقبول نهائي|finally accepted;مرفوض نهائي|finally rejected;" +
+    "مدير التطبيق ومدير الجودة|app manager and quality manager;مدير التطبيق|app manager;لوحة التحكم|control panel;المستخدمون والإدارات|users and departments;رئيس قسم|head of department;مدير الإنتاج|production manager;مدير الإدارة|administration manager;مدير مصنع|plant manager;مدير عام|general manager;يدير التطبيق|manages the app;التطبيق|app;الحسابات|accounts;الصلاحيات|permissions;" +
     "مدير الجودة|quality manager;مشرف الجودة|quality supervisor;مفتش الجودة|quality inspector;" +
     "مفتشين الجودة|quality inspectors;مفاتشين الجودة|quality inspectors;مراقب جودة|quality controller;" +
     "رئيس القسم|department head;مشرف القسم|department supervisor;منشئ الحالة|case creator;" +
@@ -3486,6 +3728,9 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
   }
 
   function showPage(page, openNcrForm){
+    if(currentUser && PAGES[page] && !canSeeSection(currentUser, page))
+      page = firstAllowedPage();
+    if(page === "accounts") renderAccounts();
     var prevPage = currentPage;
     currentPage = page;
     if(page === "ncr"){
@@ -4008,9 +4253,19 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     });
     return list;
   }
+  function canEditRecord(r){
+    if(!currentUser) return true;
+    if(currentUser.appManager || currentUser.manageApp
+        || currentUser.qualityManager) return true;
+    var owner = String((r && r.inspectorEmail) || "");
+    return !owner || owner === currentUser.email;
+  }
   function renderRecords(){
     var sel = document.getElementById("deptSelect");
-    var depts = deptList();
+    var depts = [];
+    visibleRecords("records").forEach(function(r){
+      if(r.dept && depts.indexOf(r.dept) === -1) depts.push(r.dept);
+    });
     if(filterDept && depts.indexOf(filterDept)===-1) filterDept = "";
     sel.innerHTML = '<option value="">'+esc(t("كل الأقسام","All departments"))+'</option>'
       + depts.map(function(d){
@@ -4031,6 +4286,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     var dateClear = document.getElementById("recordDateClear");
     if(dateClear) dateClear.hidden = !dateVal;
     var shown = records.map(function(r,i){ return {r:r,i:i}; }).filter(function(x){
+      if(!itemVisible("records", x.r)) return false;
       if(filterDept && x.r.dept !== filterDept) return false;
       if(q && x.r.date !== q) return false;
       return true;
@@ -4066,14 +4322,18 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
                ? '<div><b>'+esc(t("المفتش","Inspector"))+':</b> '+esc(term(r.inspector))
                  + (r.inspectorRole ? ' ('+esc(term(r.inspectorRole))+')' : '')+'</div>'
                : '')
-             + '<div style="margin-top:9px"><button type="button" class="small-btn" data-edit-rec="'+x.i+'"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-pencil"/></svg> '
-             + esc(t("تعديل","Edit"))+'</button></div>';
+             + ((canEditRecord(r))
+               ? '<div style="margin-top:9px"><button type="button" class="small-btn" data-edit-rec="'+x.i+'"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-pencil"/></svg> '
+                 + esc(t("تعديل","Edit"))+'</button></div>'
+               : '');
       return '<div class="rec-item">'
         + '<button type="button" class="rec-main" data-rec="'+x.i+'">'
         + '<span class="rec-cube" style="background:'+col[0]+';color:'+col[1]+'"><svg class="ic"><use href="#i-box"/></svg></span>'
         + '<span class="rec-body"><span class="rec-name">'+esc(term(r.product))+'</span></span>'
         + '<svg class="ic rec-chev"><use href="#i-chev"/></svg></button>'
-        + '<button type="button" class="rec-edit" data-edit-rec="'+x.i+'" aria-label="'+esc(t("تعديل","Edit"))+'"><svg class="ic"><use href="#i-pencil"/></svg></button>'
+        + (canEditRecord(r)
+          ? '<button type="button" class="rec-edit" data-edit-rec="'+x.i+'" aria-label="'+esc(t("تعديل","Edit"))+'"><svg class="ic"><use href="#i-pencil"/></svg></button>'
+          : '')
         + '</div>'
         + '<div class="rec-detail'+(openRecord===x.i?" open":"")+'">'+detail+'</div>';
     }).join("");
@@ -4495,7 +4755,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     var list = document.getElementById("ncrRecordsList");
     var count = document.getElementById("ncrRecordsCount");
     if(!list) return;
-    var entries = ncrEntries || [];
+    var entries = visibleList("ncr", ncrEntries || []);
     syncNcrFilterControls(entries);
     var shown = entries.filter(function(e){
       return (!ncrFilters.dept    || String(e.dept    || "").trim() === ncrFilters.dept)
@@ -4823,6 +5083,10 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
       existingEntry.date = ncrDate;
       existingEntry.number = number;
       existingEntry.linkKey = key;
+      if(!existingEntry.ownerEmail && currentUser){
+        existingEntry.ownerEmail = currentUser.email;
+        existingEntry.ownerName = currentUser.name;
+      }
       existingEntry.linked = !!existingEntry.linked || fromInspection;
       ncrEntries.unshift(existingEntry);
     } else {
@@ -4832,6 +5096,8 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
         creatorRole:creatorParts.role, creatorName:creatorParts.name,
         caseDesc:caseDesc, form:formExtras,
         qty:qty, unit:caseDesc.unit, date:ncrDate, number:number,
+        ownerEmail:currentUser ? currentUser.email : "",
+        ownerName:currentUser ? currentUser.name : "",
         linkKey:key, linked:fromInspection
       });
     }
@@ -6117,9 +6383,9 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     });
     return o;
   }
-  function defectAggregate(){
+  function defectAggregate(list){
     var map = {}, order = [];
-    records.forEach(function(r){
+    (list || records).forEach(function(r){
       (r.defects || []).forEach(function(d){
         if(!d.name) return;
         var key = translateArEn(d.name).trim().toLowerCase();
@@ -6225,16 +6491,21 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     {page:"complaints",icon:"#i-complaint", ar:"شكاوى",     en:"Complaints"},
     {page:"audit",     icon:"#i-audit",     ar:"تدقيق",     en:"Audit"},
     {page:"reports",   icon:"#i-file",      ar:"تقارير",    en:"Reports"},
+    {page:"accounts",  icon:"#i-users",     ar:"الحسابات",  en:"Accounts"},
     {ai:true,          icon:"#i-bot",       ar:"المساعد الذكي", en:"Smart Assistant"}
   ];
   function renderHome(){
-    var o = totalsOf(records);
+    var homeRecords = visibleRecords("home");
+    var o = totalsOf(homeRecords);
     document.getElementById("homeInspected").textContent = o.inspected;
     document.getElementById("homeAccepted").textContent = o.accepted;
     document.getElementById("homeRejected").textContent = o.rejected;
 
     var qg = document.getElementById("quickGrid");
-    qg.innerHTML = QUICK.map(function(q){
+    qg.innerHTML = QUICK.filter(function(q){
+      return q.ai ? canSeeSection(currentUser, "assistant")
+        : canSeeSection(currentUser, q.page);
+    }).map(function(q){
       if(q.ai){
         return '<button type="button" class="quick-item" id="aiHomeEntry"'
           + (aiSummoned ? " hidden" : "")
@@ -6250,9 +6521,10 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     qg.querySelectorAll("[data-go]").forEach(function(b){
       b.addEventListener("click", function(){ showPage(b.getAttribute("data-go")); });
     });
-    document.getElementById("aiHomeEntry").addEventListener("click", summonAi);
+    var aiEntry = document.getElementById("aiHomeEntry");
+    if(aiEntry) aiEntry.addEventListener("click", summonAi);
 
-    var agg = defectAggregate();
+    var agg = defectAggregate(homeRecords);
     var hd = document.getElementById("homeDefects");
     if(!agg.length){
       hd.innerHTML = '<div class="empty-note">' + esc(t("لا توجد عيوب مسجلة بعد","No defects recorded yet")) + '</div>';
@@ -6268,11 +6540,11 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     }
 
     var hr = document.getElementById("homeRecent");
-    if(!records.length){
+    if(!homeRecords.length){
       hr.innerHTML = '<div class="card empty-note">' + esc(t("لا توجد فحوصات مسجلة بعد","No inspections recorded yet")) + '</div>';
-    } else hr.innerHTML = records.slice(0,3).map(function(r,i){
+    } else hr.innerHTML = homeRecords.slice(0,3).map(function(r,i){
       var st = STATUS[r.status], col = CUBE_COLORS[i % CUBE_COLORS.length];
-      return '<button type="button" class="rec-item" data-home-rec="' + i + '">'
+      return '<button type="button" class="rec-item" data-home-rec="' + records.indexOf(r) + '">'
         + '<span class="rec-cube" style="background:' + col[0] + ';color:' + col[1] + '"><svg class="ic"><use href="#i-box"/></svg></span>'
         + '<span class="rec-body"><span class="rec-name">' + esc(term(r.product)) + '</span>'
         + '<span class="rec-meta">' + esc(r.date) + ' - ' + esc(term(r.shift)) + ' - ' + esc(term(r.dept))
@@ -6527,7 +6799,8 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
   }
 
   function renderAnalysis(){
-    var options = deptOptions(records.map(function(r){ return r.dept; }));
+    var analysisRecords = visibleRecords("analysis");
+    var options = deptOptions(analysisRecords.map(function(r){ return r.dept; }));
     if(analysisDeptFilter && !options.some(function(o){ return o.key === analysisDeptFilter; })){
       analysisDeptFilter = "";
     }
@@ -6544,7 +6817,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
       var d = parseRecDate(r.date);
       return d && d >= b.start && d <= b.end;
     }
-    var deptRecords = records.filter(function(r){
+    var deptRecords = analysisRecords.filter(function(r){
       return !analysisDeptFilter || deptKey(r.dept) === analysisDeptFilter;
     });
     var inPeriod = deptRecords.filter(function(r){
@@ -6637,7 +6910,8 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     return translateArEn(String(s || "")).trim().replace(/\s+/g, " ").toLowerCase();
   }
   function renderNcrAnalysis(){
-    var options = deptOptions(ncrEntries.map(function(e){ return e.dept; }));
+    var analysisNcrs = visibleList("analysis", ncrEntries);
+    var options = deptOptions(analysisNcrs.map(function(e){ return e.dept; }));
     if(ncrDeptFilter && !options.some(function(o){ return o.key === ncrDeptFilter; })){
       ncrDeptFilter = "";
     }
@@ -6648,9 +6922,9 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
       t("لسه مفيش أقسام مسجلة — سجّل نموذج NCR وهيظهر القسم هنا",
         "No departments recorded yet — save an NCR form and its department will appear here"));
 
-    var info = analysisBuckets(ncrPeriod, ncrEntries);
+    var info = analysisBuckets(ncrPeriod, analysisNcrs);
     var buckets = info.buckets;
-    var inPeriod = ncrEntries.filter(function(e){
+    var inPeriod = analysisNcrs.filter(function(e){
       var d = parseRecDate(e.date);
       return d && d >= buckets[0].start && d <= buckets[buckets.length-1].end
         && (!ncrDeptFilter || deptKey(e.dept) === ncrDeptFilter);
@@ -6874,12 +7148,13 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
   }
   function renderReturns(){
     var wrap = document.getElementById("returnsList");
-    if(!returnsList.length){
+    var shownReturns = visibleList("returns", returnsList);
+    if(!shownReturns.length){
       wrap.innerHTML = '<div class="card empty-note">'
         + esc(t("لا توجد طلبات ارتجاع مسجلة بعد","No return requests recorded yet")) + '</div>';
       return;
     }
-    wrap.innerHTML = returnsList.map(function(r, i){
+    wrap.innerHTML = shownReturns.map(function(r){ var i = returnsList.indexOf(r);
       var lines = returnFieldRows(r).slice(1).filter(function(row){
         return row[1] !== "—" && row[1] !== "";
       }).map(function(row){
@@ -6975,6 +7250,9 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
        code so the NCR created from it carries the same code. */
     var linked = selectedRetNcrNumber
       ? linkedNcrEntry(selectedRetNcrNumber) : null;
+    r.dept = linked ? (linked.dept || "") : (r.dept || "");
+    r.ownerEmail = currentUser ? currentUser.email : "";
+    r.ownerName = currentUser ? currentUser.name : "";
     r.date = linked ? (linked.date || todaySlash()) : todaySlash();
     r.ncrNumber = linked ? linked.number : "";
     r.ncrDate = linked ? (linked.date || "") : "";
@@ -7038,16 +7316,17 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
   });
   function renderComplaints(){
     var wrap = document.getElementById("complaintsList");
-    if(!complaintsList.length){
+    var shownComplaints = visibleList("complaints", complaintsList);
+    if(!shownComplaints.length){
       wrap.innerHTML = '<div class="card empty-note">'
         + esc(t("لا توجد شكاوى مسجلة بعد","No complaints recorded yet")) + '</div>';
       return;
     }
-    wrap.innerHTML = complaintsList.map(function(c, i){
+    wrap.innerHTML = shownComplaints.map(function(c){ var i = complaintsList.indexOf(c);
       return '<div class="entry-item"><div class="entry-head">'
         + '<span class="e-icon" style="background:#fde4e1;color:var(--red)"><svg class="ic"><use href="#i-complaint"/></svg></span>'
         + '<span class="e-title">' + esc(term(c.customer))
-        + '<span class="e-meta">' + esc(term(c.type)) + ' · ' + esc(term(c.product)) + ' · ' + esc(c.date) + '</span></span>'
+        + '<span class="e-meta">' + esc(term(c.type)) + ' · ' + esc(term(c.product)) + (c.dept ? ' · ' + esc(deptLabel(c.dept)) : '') + ' · ' + esc(c.date) + '</span></span>'
         + chipHTML(c.status) + '</div>'
         + '<div class="entry-body">'
         + (c.desc ? esc(term(c.desc)) + '<br>' : '')
@@ -7075,6 +7354,9 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     var type = document.getElementById("compType").value.trim() || "أخرى";
     var entry = {
       customer:customer, product:product, type:type,
+      dept:document.getElementById("compDept").value.trim(),
+      ownerEmail:currentUser ? currentUser.email : "",
+      ownerName:currentUser ? currentUser.name : "",
       desc:document.getElementById("compDesc").value.trim(),
       priority:selectedPriority || "متوسطة", status:"جديدة",
       date:isoToSlash(document.getElementById("compDate").value) || isoToSlash(todayISO())
@@ -7085,7 +7367,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
       return;
     }
     complaintsList.unshift(entry);
-    ["compCustomer","compProduct","compType","compDesc"].forEach(function(id){
+    ["compCustomer","compProduct","compType","compDesc","compDept"].forEach(function(id){
       document.getElementById(id).value = "";
     });
     renderComplaints();
@@ -7144,7 +7426,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
       (sc.pct === null ? 0 : sc.pct) + "%";
 
     var list = document.getElementById("auditsList");
-    list.innerHTML = auditsList.map(function(a){
+    list.innerHTML = visibleList("audit", auditsList).map(function(a){
       return '<div class="entry-item"><div class="entry-head">'
         + '<span class="e-icon"><svg class="ic"><use href="#i-audit"/></svg></span>'
         + '<span class="e-title">' + esc(t("تدقيق قسم","Audit of")) + ' ' + esc(term(a.dept))
@@ -7167,6 +7449,8 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     }
     auditsList.unshift({
       dept:dept,
+      ownerEmail:currentUser ? currentUser.email : "",
+      ownerName:currentUser ? currentUser.name : "",
       auditor:document.getElementById("auditAuditor").value.trim(),
       date:isoToSlash(document.getElementById("auditDate").value) || isoToSlash(todayISO()),
       ok:sc.ok, bad:sc.bad, na:sc.na, pct:sc.pct
@@ -7375,7 +7659,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
         filename:"smart-qc-complaints.csv",
         headers:[t("التاريخ","Date"), t("العميل","Customer"), t("المنتج","Product"),
           t("نوع الشكوى","Type"), t("الوصف","Details"), t("الأولوية","Priority"), t("الحالة","Status")],
-        rows:complaintsList.map(function(c){
+        rows:visibleList("complaints", complaintsList).map(function(c){
           return [c.date, term(c.customer), term(c.product), term(c.type), term(c.desc),
             term(c.priority), term(c.status)];
         })};
@@ -7387,7 +7671,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
           t("الوحدة","Unit"), t("كمية أمر الشغل","Work order qty"),
           t("الكمية المرتجعة","Returned qty"), t("أسباب الارتجاع","Return reasons"),
           t("تحويل إلى مخزن","Transfer to store")],
-        rows:returnsList.map(function(r){
+        rows:visibleList("returns", returnsList).map(function(r){
           return [term(r.item), r.serial || "—", term(r.unit),
             r.workQty, r.qty, term(r.reason), term(r.transferStore)];
         })};
@@ -7398,7 +7682,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
         headers:[t("التاريخ","Date"), t("القسم","Department"), t("المدقق","Auditor"),
           t("مطابق","Conforming"), t("غير مطابق","Nonconforming"),
           t("لا ينطبق","N/A"), t("النتيجة","Score")],
-        rows:auditsList.map(function(a){
+        rows:visibleList("audit", auditsList).map(function(a){
           return [a.date, term(a.dept), term(a.auditor), a.ok, a.bad, a.na, a.pct + "%"];
         })};
     }
@@ -7443,7 +7727,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
       }
       return map[key];
     }
-    records.forEach(function(r){
+    visibleRecords("reports").forEach(function(r){
       (r.defects || []).forEach(function(d){
         if(!d.name) return;
         var a = get(d.name);
@@ -7476,7 +7760,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
       }
       a.defects[dk].total += qty || 0;
     }
-    records.forEach(function(r){
+    visibleRecords("reports").forEach(function(r){
       if(!r.dept) return;
       var a = get(r.dept);
       a.inspections += 1;
@@ -7495,7 +7779,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
   /* Every recorded defect occurrence, from inspections only. */
   function reportOccurrences(){
     var out = [];
-    records.forEach(function(r){
+    visibleRecords("reports").forEach(function(r){
       (r.defects || []).forEach(function(d){
         if(!d.name) return;
         out.push({dept:r.dept || "", defect:d.name,
@@ -8193,6 +8477,11 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     document.documentElement.lang = lang;
     document.documentElement.dir = lang==="en" ? "ltr" : "rtl";
     document.getElementById("langLabel").textContent = lang==="en" ? "عربي" : "English";
+    ["webBtn","authWebBtn"].forEach(function(id){
+      document.getElementById(id).setAttribute("aria-label", t("رابط الويب","Web link"));
+    });
+    document.getElementById("webPanel").setAttribute("aria-label", t("رابط الويب","Web link"));
+    document.getElementById("webLink").setAttribute("aria-label", t("الرابط","The link"));
     syncThemeButtons();
     document.title = lang==="en" ? "Smart QC — Quality Control System" : "Smart QC — نظام ضبط الجودة";
     document.getElementById("aiFab").setAttribute("aria-label", aiOpen
@@ -8202,7 +8491,8 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     document.getElementById("aiFab").title = t(
       "دوس عشان تفتح المساعد، واسحب الدايرة لتحت عند علامة X عشان تمسحها",
       "Tap to open the assistant; drag the circle down to the X to remove it");
-    document.getElementById("aiHomeEntry").setAttribute("aria-label", t(
+    var aiHomeEntryEl = document.getElementById("aiHomeEntry");
+    if(aiHomeEntryEl) aiHomeEntryEl.setAttribute("aria-label", t(
       "المساعد الذكي — دوس عليه وهيتحول لدايرة تفضل معاك",
       "Smart Assistant — tap it and it becomes a circle that stays with you"));
     document.getElementById("aiClose").setAttribute("aria-label", t("إغلاق المساعد","Close the assistant"));
@@ -8231,6 +8521,8 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     renderReports();
     renderNcrRecords();
     renderNcrPhotos();
+    if(canManageAccounts(currentUser)) renderAccounts();
+    applyPermissionUI();
     syncStaticValues();
     translateAriaLabels();
     var toastEl = document.getElementById("toast");
@@ -8244,54 +8536,861 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     applyLang();
   });
 
-  /* ---------- تسجيل الدخول واعتماد الحسابات ----------
-     مش أي حد يعمل حساب ويدخل: إنشاء الحساب بيقف على إذن
-     مدير الجودة. أي حساب جديد (مفتش أو مشرف، وحتى لو اختار
-     مدير الجودة) بيبقى «مستني الاعتماد» ومش بيقدر يدخل غير
-     لما مدير الجودة نفسه يعتمده من الصفحة الرئيسية — المفتش
-     والمشرف ما يقدروش يقبلوا حد. الاستثناء الوحيد أول حساب
-     خالص: لازم يكون مدير الجودة، وبيتعتمد تلقائياً عشان يبقى
-     هو اللي يعتمد كل اللي بعده. الحسابات القديمة اللي اتعملت
-     قبل نظام الاعتماد بتفضل معتمدة زي ما هي.
-     Each account has a name, email, password and role
-     (مفتش / مشرف / مدير الجودة) plus a status: pending /
-     approved / rejected. Only an approved Quality Manager can
-     approve or reject a new account; nobody else even sees the
-     requests. The password itself is never stored — only a
-     salted SHA-256 hash of it. The session stays signed in on
-     this device until تسجيل الخروج. Accounts live on this
-     device for now; the shared server database comes later. */
+  /* ===== زرار الكرة الأرضية 🌐 — رابط الويب الثابت =====
+     نفس الزرار فوق في شاشة تسجيل الدخول وجوه التطبيق،
+     جنب علامة الدارك واللايت وEnglish. دوس عليه تنزل
+     تحته لوحة صغيرة فيها رابط الويب الثابت على GitHub
+     (Qc.web — مش رابط الصفحة الحالية، عشان يتبعت
+     للمفتشين يسجلوا بيه وما يتغيرش) وزرارين: نسخ (ينسخ
+     الرابط الثابت ويأكد برسالة) وفتح (يفتح الرابط الثابت
+     هنا في نفس المتصفح ونفس التاب بالشكل اللي على الويب
+     — التاب الجديد target=_blank بيتحجب في متصفح واتساب
+     الداخلي فكان دوس «فتح» ما يعملش حاجة)، وتحتهم زرار
+     تسطيب البرنامج على الموبايل. دوس على الزرار تاني أو
+     بره اللوحة أو Escape تقفل. */
+  var WEB_FIXED_URL = "https://elkokany-png.github.io/Qc.web/";
+  var webPanelEl = document.getElementById("webPanel");
+  var webLinkEl = document.getElementById("webLink");
+  var webOpenEl = document.getElementById("webOpenBtn");
+  var webBtns = [document.getElementById("webBtn"),
+                 document.getElementById("authWebBtn")];
+  var webPanelFor = null;
+  webLinkEl.value = WEB_FIXED_URL;
+  webOpenEl.href = WEB_FIXED_URL;
+  function closeWebPanel(){
+    webPanelEl.classList.remove("show");
+    webPanelFor = null;
+    webBtns.forEach(function(b){ b.setAttribute("aria-expanded","false"); });
+  }
+  function positionWebPanel(btn){
+    var r = btn.getBoundingClientRect();
+    var w = webPanelEl.offsetWidth || Math.min(340, window.innerWidth - 24);
+    var left = r.left + r.width / 2 - w / 2;
+    left = Math.max(12, Math.min(left, window.innerWidth - w - 12));
+    webPanelEl.style.left = left + "px";
+    webPanelEl.style.top = (r.bottom + 8) + "px";
+  }
+  function toggleWebPanel(btn){
+    if(webPanelFor === btn){ closeWebPanel(); return; }
+    webLinkEl.value = WEB_FIXED_URL;
+    webOpenEl.href = WEB_FIXED_URL;
+    webPanelEl.classList.add("show");
+    webPanelFor = btn;
+    webBtns.forEach(function(b){
+      b.setAttribute("aria-expanded", b === btn ? "true" : "false");
+    });
+    positionWebPanel(btn);
+  }
+  webBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){ toggleWebPanel(btn); });
+  });
+  document.addEventListener("click", function(e){
+    if(!webPanelFor) return;
+    if(webPanelEl.contains(e.target)) return;
+    if(webBtns.some(function(b){ return b.contains(e.target); })) return;
+    closeWebPanel();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && webPanelFor) closeWebPanel();
+  });
+  window.addEventListener("resize", function(){
+    if(webPanelFor) positionWebPanel(webPanelFor);
+  });
+  document.addEventListener("scroll", function(e){
+    if(webPanelFor && !webPanelEl.contains(e.target)) closeWebPanel();
+  }, true);
+  webLinkEl.addEventListener("click", function(){ webLinkEl.select(); });
+  document.getElementById("webCopyBtn").addEventListener("click", function(){
+    var url = WEB_FIXED_URL;
+    function copied(){ toast(t("اتنسخ الرابط ✅","Link copied ✅")); }
+    function manual(){
+      webLinkEl.focus();
+      webLinkEl.select();
+      toast(t("انسخ الرابط المحدد يدوي","Copy the selected link manually"));
+    }
+    function fallback(){
+      try{
+        webLinkEl.focus();
+        webLinkEl.select();
+        webLinkEl.setSelectionRange(0, url.length);
+        if(document.execCommand("copy")) copied(); else manual();
+      }catch(e){ manual(); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(copied, fallback);
+    } else {
+      fallback();
+    }
+  });
+  webOpenEl.addEventListener("click", function(e){
+    /* فتح في نفس التاب ونفس المتصفح: التنقل المباشر
+       بيشتغل في كروم وفي متصفح واتساب الداخلي، على عكس
+       target=_blank اللي واتساب بيحجبه فما يفتحش حاجة. */
+    e.preventDefault();
+    closeWebPanel();
+    window.location.assign(WEB_FIXED_URL);
+  });
+
+  /* تسطيب البرنامج على الموبايل: لو المتصفح جهّز رسالة
+     التسطيب (beforeinstallprompt) الزرار يطلّعها على طول،
+     ولو مش جاهزة يوري الطريقة اليدوية من كروم. */
+  var deferredInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+  window.addEventListener("appinstalled", function(){
+    deferredInstallPrompt = null;
+  });
+  document.getElementById("webInstallBtn").addEventListener("click", function(){
+    var note = document.getElementById("webInstallNote");
+    if(deferredInstallPrompt){
+      var installEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      var showInstall = installEvent.prompt.bind(installEvent);
+      showInstall();
+      if(installEvent.userChoice){
+        installEvent.userChoice.then(function(){}, function(){});
+      }
+    } else {
+      note.classList.add("show");
+    }
+  });
+
+
+  /* ============================================================
+     الحسابات والصلاحيات — التصميم المتفق عليه 2026-12-15:
+     دخلتين: لوحة التحكم (مدير التطبيق ومدير الجودة) و
+     المستخدمون والإدارات (باقي الناس، حتى أي مدير تاني زي
+     مدير الإنتاج أو مدير مصنع). مدير التطبيق وحده عنده صفحة
+     الحسابات: يدخّل الإيميل ويكتب المسمى جنبه ويحدد صلاحياته
+     (الكل، أو تحديد بنقطة جنب كل حاجة في التطبيق: النقطة
+     شغالة يشوفها، مطفية ما يشوفهاش) وجنب كل قسم بيانات:
+     بتاعه بس / قسمه بس / الكل، والأقسام اللي يبص عليها
+     (قسم أو أكتر، أو كل الأقسام) من مسميات أقسام بتتسجل
+     لوحدها من النماذج والسجلات. الإيميل اللي مدير التطبيق
+     دخّله بس هو اللي يقدر يعمل حساب؛ صاحبه يكتب اسمه وكلمة
+     سره ويلاقي مسماه جاهز ويدخل على طول.
+     مدير الجودة كامل في شغل الجودة، بس صفحة
+     الحسابات والصلاحيات مش عنده غير لو مدير التطبيق فتحها له.
+     مدير التطبيق يقدر يدي «يدير التطبيق» لأي حد يختاره.
+     سجلات الفحص خاصة بصاحبها أصلاً؛ NCR والارتجاع والشكاوى
+     والتحليل مشتركة على قد الصلاحية. الحسابات على الجهاز ده
+     في نسخة المتصفح لحد خطوة السيرفر — مفيش مزامنة بين
+     الموبايلات لسه.
+     ============================================================ */
+  var APP_MANAGER_TITLE = "مدير التطبيق";
+  var BOTH_MANAGER_TITLE = "مدير التطبيق ومدير الجودة";
+  var SECTIONS = [
+    {key:"home",      ar:"الرئيسية",      en:"Home",               icon:"#i-home",       data:true,  defScope:"own"},
+    {key:"inspect",   ar:"فحص",           en:"Inspection",         icon:"#i-clipboard",  data:false, defScope:"all"},
+    {key:"records",   ar:"السجل",         en:"Records",            icon:"#i-history",    data:true,  defScope:"own"},
+    {key:"ncr",       ar:"NCR",           en:"NCR",                icon:"#i-file-alert", data:true,  defScope:"all"},
+    {key:"returns",   ar:"رد وارتجاع",    en:"Returns",            icon:"#i-return",     data:true,  defScope:"all"},
+    {key:"analysis",  ar:"تحليل البيانات",en:"Data analysis",      icon:"#i-chart",      data:true,  defScope:"all"},
+    {key:"complaints",ar:"شكاوى العملاء", en:"Customer complaints",icon:"#i-complaint",  data:true,  defScope:"all"},
+    {key:"audit",     ar:"تدقيق",         en:"Audit",              icon:"#i-audit",      data:true,  defScope:"all"},
+    {key:"reports",   ar:"تقارير",        en:"Reports",            icon:"#i-file",       data:true,  defScope:"all"},
+    {key:"assistant", ar:"المساعد الذكي", en:"Smart Assistant",    icon:"#i-bot",        data:false, defScope:"all"},
+    {key:"accounts",  ar:"الحسابات",      en:"Accounts",           icon:"#i-users",      data:false, defScope:"all"}
+  ];
+  function sectionOf(key){
+    return SECTIONS.filter(function(x){ return x.key === key; })[0] || null;
+  }
+  function normalizeDeptName(name){
+    return String(name || "").trim().replace(/^قسم\s+/, "").trim();
+  }
+  function inferDeptFromTitle(title){
+    var m = String(title || "").trim()
+      .match(/(?:رئيس|مشرف|مهندس|مدير)\s+قسم\s+(.+)$/);
+    return m ? normalizeDeptName(m[1]) : "";
+  }
+  function isDeptHeadTitle(title){
+    return /^رئيس\s+قسم(\s|$)/.test(String(title || "").trim());
+  }
+  function defaultPermsForTitle(title){
+    var perms = {};
+    var head = isDeptHeadTitle(title);
+    SECTIONS.forEach(function(sec){
+      perms[sec.key] = {
+        see: sec.key !== "accounts",
+        scope: head && sec.data ? "dept" : sec.defScope
+      };
+    });
+    return perms;
+  }
+  function normalizeUser(u){
+    if(!u || typeof u !== "object") return u;
+    var title = String(u.title || u.role || "مفتش الجودة").trim()
+      || "مفتش الجودة";
+    u.title = title;
+    u.role = title;
+    u.name = String(u.name || "");
+    u.email = String(u.email || "").trim().toLowerCase();
+    u.appManager = !!u.appManager || title.indexOf(APP_MANAGER_TITLE) !== -1;
+    u.qualityManager = !!u.qualityManager
+      || title.indexOf(MANAGER_ROLE) !== -1;
+    u.manageApp = !!u.manageApp;
+    u.permMode = u.permMode === "all" ? "all" : "custom";
+    var defaults = defaultPermsForTitle(title);
+    var given = (u.perms && typeof u.perms === "object") ? u.perms : {};
+    u.perms = {};
+    SECTIONS.forEach(function(sec){
+      var g = given[sec.key];
+      u.perms[sec.key] = {
+        see: g && typeof g.see === "boolean" ? g.see : defaults[sec.key].see,
+        scope: g && ["own","dept","all"].indexOf(g.scope) !== -1
+          ? g.scope : defaults[sec.key].scope
+      };
+    });
+    u.deptMode = u.deptMode === "custom" ? "custom" : "all";
+    u.depts = Array.isArray(u.depts)
+      ? u.depts.map(normalizeDeptName).filter(Boolean) : [];
+    if(u.deptMode !== "custom" && isDeptHeadTitle(title)){
+      var inferred = inferDeptFromTitle(title);
+      if(inferred && !u.depts.length){
+        u.deptMode = "custom";
+        u.depts = [inferred];
+      }
+    }
+    /* الدخول على طول: اللي سجل اسمه وكلمة سره يبقى داخل على
+       طول، والحسابات القديمة اللي كانت مستنية بقت داخلة. */
+    u.status = u.hash ? "active" : "invited";
+    return u;
+  }
+  function normalizeUsers(list){
+    var users = (Array.isArray(list) ? list : [])
+      .filter(function(u){ return u && typeof u === "object" && u.email; })
+      .map(normalizeUser);
+    /* الحسابات القديمة: أول مدير جودة مسجل يبقى هو مدير
+       التطبيق كمان، عشان صفحة الحسابات تبقى عند حد. */
+    if(!users.some(function(u){ return u.appManager && u.hash; })){
+      var firstQm = users.filter(function(u){
+        return u.qualityManager && u.status === "active";
+      })[0];
+      if(firstQm) firstQm.appManager = true;
+    }
+    return users;
+  }
+  function hasAppManager(users){
+    return users.some(function(u){
+      return u.hash && (u.appManager || u.manageApp)
+        && u.status === "active";
+    });
+  }
+  function isAppManager(u){
+    return !!u && u.status === "active" && !!(u.appManager || u.manageApp);
+  }
+  function isQualityManager(u){
+    return !!u && u.status === "active" && !!u.qualityManager;
+  }
+  function canManageAccounts(u){
+    return isAppManager(u)
+      || (!!u && u.status === "active" && !!(u.perms
+          && u.perms.accounts && u.perms.accounts.see));
+  }
+  function canSeeSection(u, key){
+    if(!u) return key !== "accounts";
+    if(u.status !== "active") return false;
+    if(u.appManager || u.manageApp) return true;
+    if(key === "accounts")
+      return !!(u.perms && u.perms.accounts && u.perms.accounts.see);
+    if(u.qualityManager) return true;
+    if(u.permMode === "all") return true;
+    return !!(u.perms && u.perms[key] && u.perms[key].see);
+  }
+  function scopeFor(u, key){
+    if(!u || u.appManager || u.manageApp || u.qualityManager
+        || u.permMode === "all") return "all";
+    var p = u.perms && u.perms[key];
+    if(p && ["own","dept","all"].indexOf(p.scope) !== -1) return p.scope;
+    var sec = sectionOf(key);
+    return sec ? sec.defScope : "all";
+  }
+  function deptAllowedFor(u, dept){
+    if(!u || u.appManager || u.manageApp || u.qualityManager) return true;
+    if(u.deptMode !== "custom") return true;
+    var name = normalizeDeptName(dept);
+    if(!name) return true;
+    var key = deptKey(name);
+    return (u.depts || []).some(function(d){
+      return deptKey(normalizeDeptName(d)) === key;
+    });
+  }
+  /* اللي يبان للشخص ده من البيانات: بتاعه دايماً يبان له،
+     وبتاع غيره على قد صلاحيته (بتاعه بس / قسمه بس / الكل)
+     والأقسام المختارة له. التسجيلات القديمة من غير صاحب
+     بتفضل باينة زي ما كانت. */
+  function itemVisible(section, item){
+    var u = currentUser;
+    if(!u || u.appManager || u.manageApp || u.qualityManager) return true;
+    if(!item) return true;
+    var owner = String(item.ownerEmail || item.inspectorEmail || "");
+    if(owner && owner === u.email) return true;
+    if(!deptAllowedFor(u, item.dept)) return false;
+    var scope = scopeFor(u, section);
+    if(scope === "all") return true;
+    if(scope === "dept"){
+      if(u.deptMode === "custom")
+        return !!normalizeDeptName(item.dept)
+          && deptAllowedFor(u, item.dept);
+      return true;
+    }
+    return !owner;
+  }
+  function visibleList(section, list){
+    return (list || []).filter(function(item){
+      return itemVisible(section, item);
+    });
+  }
+  function visibleRecords(section){
+    return visibleList(section, records);
+  }
+  /* مسميات الأقسام بتتسجل لوحدها في الحسابات من الأقسام اللي
+     تتكتب في النماذج والسجلات (فحص، NCR، ارتجاع، شكاوى، تدقيق). */
+  function allDepartmentNames(){
+    var seen = {}, out = [];
+    function add(name){
+      var n = normalizeDeptName(name);
+      if(!n) return;
+      var key = deptKey(n);
+      if(seen[key]) return;
+      seen[key] = true;
+      out.push(n);
+    }
+    (records || []).forEach(function(r){ add(r.dept); });
+    (forms || []).forEach(function(f){ add(f.dept); });
+    (ncrEntries || []).forEach(function(e){ add(e.dept); });
+    (returnsList || []).forEach(function(r){ add(r.dept); });
+    (complaintsList || []).forEach(function(c){ add(c.dept); });
+    (auditsList || []).forEach(function(a){ add(a.dept); });
+    return out;
+  }
+  function firstAllowedPage(){
+    var order = ["home","inspect","records","ncr","returns","analysis",
+      "complaints","audit","reports","accounts"];
+    for(var i = 0; i < order.length; i++){
+      if(canSeeSection(currentUser, order[i])) return order[i];
+    }
+    return "home";
+  }
+  function applyPermissionUI(){
+    document.querySelectorAll(".nav-item").forEach(function(b){
+      b.hidden = !canSeeSection(currentUser, b.getAttribute("data-page"));
+    });
+    if(currentUser && !canSeeSection(currentUser, "assistant")){
+      var fab = document.getElementById("aiFab");
+      if(fab) fab.hidden = true;
+      var panel = document.getElementById("aiPanel");
+      if(panel) panel.hidden = true;
+    }
+  }
+  function refreshAllDataViews(){
+    applyPermissionUI();
+    renderHome();
+    renderRecords();
+    renderAnalysis();
+    renderNcrRecords();
+    renderReturns();
+    renderComplaints();
+    renderAudit();
+    renderReports();
+    if(canManageAccounts(currentUser)) renderAccounts();
+  }
+
+  /* ---------- صفحة الحسابات (مدير التطبيق) ---------- */
+  var acctDraft = null;
+  function newAcctDraft(){
+    return {
+      editingEmail: "",
+      email: "",
+      title: "",
+      manageApp: false,
+      permMode: "custom",
+      perms: defaultPermsForTitle("مفتش الجودة"),
+      deptMode: "all",
+      depts: [],
+      permsTouched: false,
+      deptsTouched: false
+    };
+  }
+  function acctError(msg){
+    var box = document.getElementById("acctError");
+    if(!box) return;
+    box.textContent = msg || "";
+    box.classList.toggle("show", !!msg);
+  }
+  function scopeLabel(scope){
+    return scope === "own" ? t("بتاعه بس", "His own only")
+      : scope === "dept" ? t("قسمه بس", "His department only")
+      : t("الكل", "Everyone's");
+  }
+  function renderAcctPermList(){
+    var wrap = document.getElementById("acctPermList");
+    if(!wrap || !acctDraft) return;
+    var allMode = acctDraft.permMode === "all";
+    document.querySelectorAll("#acctPermModeSeg .chip").forEach(function(b){
+      b.classList.toggle("sel",
+        b.getAttribute("data-perm-mode") === acctDraft.permMode);
+    });
+    wrap.innerHTML = SECTIONS.map(function(sec){
+      var p = acctDraft.perms[sec.key];
+      var on = sec.key === "accounts" ? !!p.see : (allMode || !!p.see);
+      var locked = allMode && sec.key !== "accounts";
+      var scopeSel = sec.data
+        ? '<select data-perm-scope="' + sec.key + '"'
+          + (locked || !on ? " disabled" : "")
+          + ' aria-label="' + esc(t("يشوف بتاع مين في ", "Whose data in ")
+              + t(sec.ar, sec.en)) + '">'
+          + ["own","dept","all"].map(function(sc){
+              return '<option value="' + sc + '"'
+                + ((allMode ? "all" : p.scope) === sc ? " selected" : "")
+                + '>' + esc(scopeLabel(sc)) + '</option>';
+            }).join("")
+          + '</select>'
+        : "";
+      return '<div class="perm-row' + (on ? "" : " off") + '">'
+        + '<button type="button" class="perm-dot' + (on ? " on" : "")
+        + '" data-perm-toggle="' + sec.key + '"'
+        + (locked ? " disabled" : "")
+        + ' aria-pressed="' + (on ? "true" : "false") + '"'
+        + ' aria-label="' + esc(t(sec.ar, sec.en)) + '"></button>'
+        + '<span class="pr-name"><svg class="ic"><use href="' + sec.icon
+        + '"/></svg>' + esc(t(sec.ar, sec.en)) + '</span>'
+        + scopeSel + '</div>';
+    }).join("");
+  }
+  function renderAcctDeptList(){
+    var wrap = document.getElementById("acctDeptList");
+    if(!wrap || !acctDraft) return;
+    document.querySelectorAll("#acctDeptModeSeg .chip").forEach(function(b){
+      b.classList.toggle("sel",
+        b.getAttribute("data-dept-mode") === acctDraft.deptMode);
+    });
+    var addRow = document.getElementById("acctDeptAddRow");
+    if(addRow) addRow.hidden = acctDraft.deptMode !== "custom";
+    if(acctDraft.deptMode !== "custom"){
+      wrap.innerHTML = '<div class="perm-row"><span class="perm-dot on"></span>'
+        + '<span class="pr-name"><svg class="ic"><use href="#i-layers"/></svg>'
+        + esc(t("كل الأقسام", "All departments")) + '</span></div>';
+      return;
+    }
+    var names = allDepartmentNames();
+    acctDraft.depts.forEach(function(d){
+      var n = normalizeDeptName(d);
+      if(n && !names.some(function(x){ return deptKey(x) === deptKey(n); }))
+        names.push(n);
+    });
+    if(!names.length){
+      wrap.innerHTML = '<div class="empty-note">'
+        + esc(t("لسه مفيش أقسام متسجلة — سجّل نموذج فحص واكتب فيه القسم، وهيظهر هنا لوحده. أو اكتب القسم تحت وضيفه.",
+                "No departments recorded yet — save an inspection form with a department written in it and it will appear here on its own. Or write the department below and add it."))
+        + '</div>';
+      return;
+    }
+    wrap.innerHTML = names.map(function(name){
+      var on = acctDraft.depts.some(function(d){
+        return deptKey(normalizeDeptName(d)) === deptKey(name);
+      });
+      return '<div class="perm-row' + (on ? "" : " off") + '">'
+        + '<button type="button" class="perm-dot' + (on ? " on" : "")
+        + '" data-dept-toggle="' + esc(name) + '"'
+        + ' aria-pressed="' + (on ? "true" : "false") + '"'
+        + ' aria-label="' + esc(term(name)) + '"></button>'
+        + '<span class="pr-name"><svg class="ic"><use href="#i-factory"/></svg>'
+        + esc(deptLabel(name)) + '</span></div>';
+    }).join("");
+  }
+  function permSummary(u){
+    if(u.appManager || u.manageApp)
+      return t("يدير التطبيق — يشوف كل حاجة", "Manages the app — sees everything");
+    if(u.qualityManager)
+      return t("كامل في شغل الجودة", "Full in quality work")
+        + (u.perms.accounts.see
+          ? t(" + صفحة الحسابات", " + Accounts page") : "");
+    if(u.permMode === "all")
+      return t("الكل — يشوف كل حاجة في التطبيق", "All — sees everything in the app")
+        + (u.perms.accounts.see
+          ? t(" + صفحة الحسابات", " + Accounts page") : "");
+    var names = SECTIONS.filter(function(sec){
+      return u.perms[sec.key].see;
+    }).map(function(sec){ return t(sec.ar, sec.en); });
+    return t("تحديد: ", "Custom: ")
+      + (names.length ? names.join(" · ") : t("مش شايف حاجة", "sees nothing"));
+  }
+  function deptSummary(u){
+    if(u.appManager || u.manageApp || u.qualityManager
+        || u.deptMode !== "custom")
+      return t("كل الأقسام", "All departments");
+    return u.depts.length
+      ? u.depts.map(function(d){ return deptLabel(d); }).join(" · ")
+      : t("مش مختار له قسم", "No department chosen");
+  }
+  function statusChipFor(u){
+    if(u.status === "invited")
+      return '<span class="acct-chip warn">' + esc(t("مستني التسجيل", "Waiting to register")) + '</span>';
+    return '<span class="acct-chip ok">' + esc(t("مسجل", "Registered")) + '</span>';
+  }
+  function acctCardHTML(u){
+    var isSelf = currentUser && u.email === currentUser.email;
+    var actions = '<button type="button" class="small-btn" data-acct-edit="'
+      + esc(u.email) + '"><svg class="ic"><use href="#i-pencil"/></svg>'
+      + esc(t("تعديل الصلاحيات", "Edit permissions")) + '</button>';
+    if(!isSelf){
+      actions += '<button type="button" class="acct-del" data-acct-delete="'
+        + esc(u.email) + '"><svg class="ic"><use href="#i-trash"/></svg>'
+        + esc(t("حذف", "Delete")) + '</button>';
+    }
+    return '<div class="acct-card">'
+      + '<div class="acct-head">'
+      + '<span class="acct-avatar"><svg class="ic"><use href="#i-user"/></svg></span>'
+      + '<span class="acct-body">'
+      + '<span class="acct-name">' + esc(u.name ? term(u.name)
+          : t("لسه ما سجلش اسمه", "Has not registered his name yet"))
+      + (isSelf ? ' <span class="acct-chip ok">' + esc(t("إنت", "You")) + '</span>' : '')
+      + '</span>'
+      + '<span class="acct-email" dir="ltr">' + esc(u.email) + '</span>'
+      + '</span></div>'
+      + '<div class="acct-chips">'
+      + '<span class="acct-chip"><svg class="ic"><use href="#i-tag"/></svg>'
+      + esc(term(u.title)) + '</span>'
+      + statusChipFor(u)
+      + (u.manageApp && !u.appManager
+          ? '<span class="acct-chip"><svg class="ic"><use href="#i-shield"/></svg>'
+            + esc(t("يدير التطبيق", "Manages the app")) + '</span>' : '')
+      + '</div>'
+      + '<div class="acct-meta"><b>' + esc(t("بيشوف:", "Sees:")) + '</b> '
+      + esc(permSummary(u))
+      + '<br><b>' + esc(t("الأقسام:", "Departments:")) + '</b> '
+      + esc(deptSummary(u)) + '</div>'
+      + '<div class="acct-actions">' + actions + '</div>'
+      + '</div>';
+  }
+  function renderAccounts(){
+    var list = document.getElementById("accountsList");
+    if(!list) return;
+    if(!canManageAccounts(currentUser)){
+      list.innerHTML = "";
+      return;
+    }
+    if(!acctDraft) acctDraft = newAcctDraft();
+    var emailEl = document.getElementById("acctEmail");
+    var titleEl = document.getElementById("acctTitle");
+    if(emailEl && document.activeElement !== emailEl)
+      emailEl.value = acctDraft.email;
+    if(titleEl && document.activeElement !== titleEl)
+      titleEl.value = acctDraft.title;
+    titleEl.placeholder = t("مفتش الجودة / مدير الإنتاج / رئيس قسم الصب…",
+      "Quality Inspector / Production Manager / Head of Casting…");
+    var newDeptEl = document.getElementById("acctNewDept");
+    if(newDeptEl) newDeptEl.placeholder = t(
+      "قسم لسه ما اتسجلش؟ اكتبه هنا",
+      "A department not recorded yet? Write it here");
+    document.getElementById("acctFormTitle").textContent = acctDraft.editingEmail
+      ? t("تعديل حساب ", "Editing the account of ") + acctDraft.editingEmail
+      : t("إضافة إيميل جديد", "Add a new email");
+    document.getElementById("acctSaveLabel").textContent = acctDraft.editingEmail
+      ? t("حفظ التعديل", "Save changes")
+      : t("إضافة الإيميل", "Add the email");
+    document.getElementById("acctCancelBtn").hidden = !acctDraft.editingEmail;
+    var manageBtn = document.getElementById("acctManageApp");
+    manageBtn.classList.toggle("sel", !!acctDraft.manageApp);
+    manageBtn.setAttribute("aria-pressed", acctDraft.manageApp ? "true" : "false");
+    document.getElementById("acctManageAppDot")
+      .classList.toggle("on", !!acctDraft.manageApp);
+    renderAcctPermList();
+    renderAcctDeptList();
+
+    var users = loadUsers();
+    var groups = [
+      {key:"app", icon:"#i-shield",
+       title:t("مدير التطبيق", "App Manager"),
+       users:users.filter(function(u){ return u.appManager || u.manageApp; })},
+      {key:"quality", icon:"#i-target",
+       title:t("مدير الجودة", "Quality Manager"),
+       users:users.filter(function(u){
+         return u.qualityManager && !u.appManager && !u.manageApp;
+       })},
+      {key:"users", icon:"#i-users",
+       title:t("المستخدمون والإدارات", "Users & Departments"),
+       users:users.filter(function(u){
+         return u.hash && !u.appManager && !u.manageApp && !u.qualityManager;
+       })},
+      {key:"invited", icon:"#i-mail",
+       title:t("إيميلات مستنية التسجيل", "Emails waiting to register"),
+       users:users.filter(function(u){ return !u.hash; })}
+    ];
+    list.innerHTML = groups.filter(function(g){ return g.users.length; })
+      .map(function(g){
+        return '<h2 class="acct-group-title"><svg class="ic"><use href="'
+          + g.icon + '"/></svg>' + esc(g.title)
+          + '<span class="ag-count">' + g.users.length + '</span></h2>'
+          + g.users.map(acctCardHTML).join("");
+      }).join("");
+  }
+  function loadAcctDraftFor(u){
+    acctDraft = newAcctDraft();
+    acctDraft.editingEmail = u.email;
+    acctDraft.email = u.email;
+    acctDraft.title = u.title;
+    acctDraft.manageApp = !!u.manageApp;
+    acctDraft.permMode = u.permMode;
+    acctDraft.perms = JSON.parse(JSON.stringify(u.perms));
+    acctDraft.deptMode = u.deptMode;
+    acctDraft.depts = u.depts.slice();
+    acctDraft.permsTouched = true;
+    acctDraft.deptsTouched = true;
+    acctError("");
+    renderAccounts();
+    var card = document.getElementById("acctFormCard");
+    if(card) card.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function saveAccountFromForm(){
+    if(!canManageAccounts(currentUser)){
+      toast(t("الحسابات لمدير التطبيق بس",
+              "Accounts are for the App Manager only"));
+      return;
+    }
+    var email = document.getElementById("acctEmail").value.trim().toLowerCase();
+    var title = document.getElementById("acctTitle").value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      acctError(t("اكتب إيميل صحيح الأول", "Write a valid email first"));
+      document.getElementById("acctEmail").focus();
+      return;
+    }
+    if(title.length < 2){
+      acctError(t("اكتب المسمى جنب الإيميل (زي مفتش الجودة أو مدير الإنتاج أو رئيس قسم الصب)",
+                  "Write the title beside the email (like Quality Inspector, Production Manager, or Head of Casting)"));
+      document.getElementById("acctTitle").focus();
+      return;
+    }
+    var users = loadUsers();
+    var existing = users.filter(function(u){ return u.email === email; })[0];
+    if(existing && acctDraft.editingEmail !== email){
+      loadAcctDraftFor(existing);
+      toast(t("الإيميل ده متسجل قبل كده، فتحته لك تعدّل صلاحياته",
+              "This email is already entered — opened it so you can edit its permissions"));
+      return;
+    }
+    var wasAppManager = existing && (existing.appManager || existing.manageApp)
+      && existing.hash;
+    var willBeAppManager = title.indexOf(APP_MANAGER_TITLE) !== -1
+      || acctDraft.manageApp;
+    if(wasAppManager && !willBeAppManager){
+      var others = users.filter(function(u){
+        return u.email !== email && u.hash
+          && (u.appManager || u.manageApp) && u.status === "active";
+      }).length;
+      if(!others){
+        acctError(t("ده مدير التطبيق الوحيد، ما ينفعش تشيل منه إدارة التطبيق غير لما تديها لحد تاني الأول",
+                    "This is the only App Manager — you cannot remove app management from him until you give it to someone else first"));
+        return;
+      }
+    }
+    var user = existing || {email:email, name:"", hash:"", salt:"",
+                            status:"invited", createdAt:Date.now()};
+    user.email = email;
+    user.title = title;
+    user.role = title;
+    user.appManager = title.indexOf(APP_MANAGER_TITLE) !== -1;
+    user.qualityManager = title.indexOf(MANAGER_ROLE) !== -1;
+    user.manageApp = !!acctDraft.manageApp;
+    user.permMode = acctDraft.permMode;
+    user.perms = JSON.parse(JSON.stringify(acctDraft.perms));
+    user.deptMode = acctDraft.deptMode;
+    user.depts = acctDraft.depts.slice();
+    user.enteredBy = currentUser.email;
+    if(!existing) users.push(user);
+    saveUsers(users);
+    var isSelf = currentUser && email === currentUser.email;
+    acctDraft = newAcctDraft();
+    acctError("");
+    if(isSelf){
+      currentUser = normalizeUser(JSON.parse(JSON.stringify(user)));
+    }
+    renderAccounts();
+    applyPermissionUI();
+    updateUserBar();
+    toast(existing
+      ? t("اتحفظ تعديل حساب ", "Saved the changes to ") + email + " ✓"
+      : t("اتضاف الإيميل ", "Added the email ") + email
+        + t(" بمسمى ", " with the title ") + term(title)
+        + t(" — صاحبه يعمل حسابه بنفس الإيميل ويدخل على طول ✓",
+            " — its owner creates his account with the same email and enters right away ✓"));
+  }
+  function deleteAccount(email){
+    if(!canManageAccounts(currentUser)){
+      toast(t("الحسابات لمدير التطبيق بس",
+              "Accounts are for the App Manager only"));
+      return;
+    }
+    if(currentUser && email === currentUser.email){
+      toast(t("ما ينفعش تمسح حسابك إنت", "You cannot delete your own account"));
+      return;
+    }
+    var users = loadUsers();
+    var target = users.filter(function(u){ return u.email === email; })[0];
+    if(!target) return;
+    if(target.hash && (target.appManager || target.manageApp)){
+      var others = users.filter(function(u){
+        return u.email !== email && u.hash
+          && (u.appManager || u.manageApp) && u.status === "active";
+      }).length;
+      if(!others){
+        toast(t("ده مدير التطبيق الوحيد، ادي إدارة التطبيق لحد تاني الأول وبعدين امسحه",
+                "This is the only App Manager — give app management to someone else first, then delete him"));
+        return;
+      }
+    }
+    confirmAction(
+      t("حذف حساب ", "Delete the account of ")
+        + (target.name ? term(target.name) + " · " : "") + email
+        + t("؟ مش هيقدر يدخل التطبيق تاني بنفس الإيميل غير لو دخلته من جديد.",
+            "? He will not be able to enter the app again with this email unless you enter it again."),
+      t("🗑️ احذف الحساب", "🗑️ Delete account"),
+      function(){
+        saveUsers(loadUsers().filter(function(u){
+          return u.email !== email;
+        }));
+        if(acctDraft && acctDraft.editingEmail === email)
+          acctDraft = newAcctDraft();
+        renderAccounts();
+        applyPermissionUI();
+        toast(t("اتحذف حساب ", "Deleted the account of ") + email + " ✓");
+      });
+  }
+  (function initAccountsPage(){
+    var page = document.getElementById("page-accounts");
+    if(!page) return;
+    if(!acctDraft) acctDraft = newAcctDraft();
+    page.addEventListener("input", function(ev){
+      if(ev.target.id === "acctEmail") acctDraft.email = ev.target.value;
+      if(ev.target.id === "acctTitle"){
+        acctDraft.title = ev.target.value;
+        var title = ev.target.value.trim();
+        if(!acctDraft.permsTouched)
+          acctDraft.perms = defaultPermsForTitle(title);
+        if(!acctDraft.deptsTouched && isDeptHeadTitle(title)){
+          var inferred = inferDeptFromTitle(title);
+          if(inferred){
+            acctDraft.deptMode = "custom";
+            acctDraft.depts = [inferred];
+          }
+        }
+        renderAcctPermList();
+        renderAcctDeptList();
+      }
+    });
+    page.addEventListener("change", function(ev){
+      var scopeKey = ev.target.getAttribute
+        && ev.target.getAttribute("data-perm-scope");
+      if(scopeKey){
+        acctDraft.perms[scopeKey].scope = ev.target.value;
+        acctDraft.permsTouched = true;
+      }
+    });
+    page.addEventListener("click", function(ev){
+      var el = ev.target.closest ? ev.target.closest("button") : null;
+      if(!el) return;
+      var permKey = el.getAttribute("data-perm-toggle");
+      var deptName = el.getAttribute("data-dept-toggle");
+      var permMode = el.getAttribute("data-perm-mode");
+      var deptMode = el.getAttribute("data-dept-mode");
+      if(permKey){
+        acctDraft.perms[permKey].see = !acctDraft.perms[permKey].see;
+        acctDraft.permsTouched = true;
+        renderAcctPermList();
+      } else if(deptName){
+        var key = deptKey(normalizeDeptName(deptName));
+        var has = acctDraft.depts.some(function(d){
+          return deptKey(normalizeDeptName(d)) === key;
+        });
+        acctDraft.depts = has
+          ? acctDraft.depts.filter(function(d){
+              return deptKey(normalizeDeptName(d)) !== key;
+            })
+          : acctDraft.depts.concat([normalizeDeptName(deptName)]);
+        acctDraft.deptsTouched = true;
+        renderAcctDeptList();
+      } else if(permMode){
+        acctDraft.permMode = permMode;
+        acctDraft.permsTouched = true;
+        renderAcctPermList();
+      } else if(deptMode){
+        acctDraft.deptMode = deptMode;
+        acctDraft.deptsTouched = true;
+        renderAcctDeptList();
+      } else if(el.id === "acctManageApp"){
+        acctDraft.manageApp = !acctDraft.manageApp;
+        renderAccounts();
+      } else if(el.id === "acctAddDeptBtn"){
+        var input = document.getElementById("acctNewDept");
+        var name = normalizeDeptName(input.value);
+        if(!name){
+          acctError(t("اكتب اسم القسم الأول", "Write the department name first"));
+          input.focus();
+          return;
+        }
+        if(!acctDraft.depts.some(function(d){
+          return deptKey(normalizeDeptName(d)) === deptKey(name);
+        })) acctDraft.depts.push(name);
+        acctDraft.deptsTouched = true;
+        input.value = "";
+        acctError("");
+        renderAcctDeptList();
+      } else if(el.id === "acctSaveBtn"){
+        saveAccountFromForm();
+      } else if(el.id === "acctCancelBtn"){
+        acctDraft = newAcctDraft();
+        acctError("");
+        renderAccounts();
+      } else if(el.getAttribute("data-acct-edit")){
+        var email = el.getAttribute("data-acct-edit");
+        var user = loadUsers().filter(function(u){
+          return u.email === email;
+        })[0];
+        if(user) loadAcctDraftFor(user);
+      } else if(el.getAttribute("data-acct-delete")){
+        deleteAccount(el.getAttribute("data-acct-delete"));
+      }
+    });
+  })();
+
+  /* ---------- تسجيل الدخول ----------
+     الدخول على طول: الإيميل اللي مدير التطبيق دخّله في
+     الحسابات بس هو اللي يقدر يعمل حساب، وصاحبه يكتب اسمه
+     وكلمة سره ويدخل على طول بمسماه وصلاحياته الجاهزين.
+     اللي مش متدخّل ما يقدرش يعمل حساب أصلاً. الاستثناء
+     الوحيد أول حساب خالص: يبقى مدير التطبيق ومدير الجودة
+     في نفس الوقت، وهو اللي يدخّل إيميلات باقي الناس.
+     Each account has a name, email, password, title and
+     permissions, plus a status: invited (email entered, not
+     registered yet) or active (registered and in). The
+     password itself is never stored — only a salted SHA-256
+     hash of it. The session stays signed in on this device
+     until تسجيل الخروج. Accounts live on this device for
+     now; the shared server database comes later. */
   var USERS_STORE = "smartqc-users-v1";
   var SESSION_STORE = "smartqc-session-v1";
   var MANAGER_ROLE = "مدير الجودة";
   var currentUser = null;
   var authMode = "login";
-  var authRole = "مفتش الجودة";
+  var authEntrance = "control";
 
   function userStatus(u){
-    return (u && (u.status === "pending" || u.status === "rejected"))
-      ? u.status : "approved";
+    return u && u.hash ? "active" : "invited";
   }
-  function isApprovedManager(u){
-    return !!u && u.role === MANAGER_ROLE && userStatus(u) === "approved";
-  }
-  function hasApprovedManager(users){
-    return users.some(isApprovedManager);
-  }
-
   function loadUsers(){
     try{
       var list = JSON.parse(storeGet(USERS_STORE) || "[]");
-      return Array.isArray(list) ? list.filter(function(u){
-        return u && typeof u === "object" && u.email && u.hash;
-      }) : [];
+      return normalizeUsers(Array.isArray(list) ? list : []);
     }catch(e){ return []; }
   }
   function saveUsers(list){
     /* Never refuse the account: storeSet keeps it in memory
        (and mirrors it to the phone app) even when this
        device blocks permanent storage. */
-    storeSet(USERS_STORE, JSON.stringify(list));
+    storeSet(USERS_STORE, JSON.stringify(normalizeUsers(list)));
     return true;
   }
   function randomSalt(){
@@ -8403,6 +9502,53 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     box.textContent = msg || "";
     box.classList.toggle("show", !!msg);
   }
+  function setAuthEntrance(entrance){
+    authEntrance = entrance === "users" ? "users" : "control";
+    document.querySelectorAll("[data-entrance]").forEach(function(b){
+      var on = b.getAttribute("data-entrance") === authEntrance;
+      b.classList.toggle("sel", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderAuthTexts();
+  }
+  function entranceForUser(u){
+    return (u && (u.appManager || u.manageApp || u.qualityManager))
+      ? "control" : "users";
+  }
+  /* حساب جديد: الاسم والإيميل وكلمة السر وتأكيدها بس — مفيش
+     خانة مسمى وظيفي. المسمى جاهز من اللي مدير التطبيق كتبه
+     جنب الإيميل في الحسابات، وبيبان كسطر تأكيد صغير تحت
+     الإيميل لما الإيميل يطابق، من غير ما يتعدل. أول حساب
+     بيبقى مدير التطبيق ومدير الجودة لوحده من غير اختيار. */
+  function updateAuthPreset(){
+    var el = document.getElementById("authPresetTitle");
+    var note = document.getElementById("authPresetNote");
+    if(!el || !note) return;
+    if(authMode !== "register"){ note.hidden = true; return; }
+    var users = loadUsers();
+    if(!hasAppManager(users)){
+      el.textContent = term(BOTH_MANAGER_TITLE)
+        + t(" — أول حساب، وانت اللي هتدخّل إيميلات باقي الناس من صفحة الحسابات",
+            " — the first account, and you will enter everyone else's emails from the Accounts page");
+      note.hidden = false;
+      return;
+    }
+    var email = document.getElementById("authEmail").value.trim().toLowerCase();
+    var invited = users.filter(function(u){ return u.email === email; })[0];
+    if(invited && !invited.hash){
+      el.textContent = t("مسماك الجاهز من الحسابات: ", "Your ready title from Accounts: ")
+        + term(invited.title);
+      note.hidden = false;
+    } else if(invited && invited.hash){
+      el.textContent = term(invited.title)
+        + t(" — الإيميل ده مسجل قبل كده، سجّل دخولك",
+            " — this email is already registered, log in");
+      note.hidden = false;
+    } else {
+      el.textContent = "";
+      note.hidden = true;
+    }
+  }
   function setAuthMode(mode){
     authMode = mode;
     var reg = mode === "register";
@@ -8411,7 +9557,6 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     document.getElementById("authTabLogin").setAttribute("aria-selected", reg ? "false" : "true");
     document.getElementById("authTabRegister").setAttribute("aria-selected", reg ? "true" : "false");
     document.getElementById("authNameField").hidden = !reg;
-    document.getElementById("authRoleField").hidden = !reg;
     document.getElementById("authConfirmField").hidden = !reg;
     document.getElementById("authPassword").setAttribute("autocomplete",
       reg ? "new-password" : "current-password");
@@ -8427,30 +9572,28 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     var pw = document.getElementById("authPassword");
     document.getElementById("authPassToggle").textContent =
       pw.type === "password" ? t("إظهار", "Show") : t("إخفاء", "Hide");
-    /* أول حساب خالص لازم يكون مدير الجودة (هو اللي هيعتمد
-       الباقي)، فاختيار الدور بيتقفل عليه. وبعد ما يبقى فيه
-       مدير معتمد، أي حساب جديد بيستنى إذنه مهما كان دوره. */
-    var firstManager = !hasApprovedManager(loadUsers());
-    if(firstManager) authRole = MANAGER_ROLE;
-    document.querySelectorAll("[data-auth-role]").forEach(function(b){
-      var isManager = b.getAttribute("data-auth-role") === MANAGER_ROLE;
-      b.disabled = firstManager && !isManager;
-      b.classList.toggle("sel",
-        b.getAttribute("data-auth-role") === authRole);
+    document.querySelectorAll("[data-entrance]").forEach(function(b){
+      var on = b.getAttribute("data-entrance") === authEntrance;
+      b.classList.toggle("sel", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    updateAuthPreset();
+    var bootstrap = !hasAppManager(loadUsers());
     var label = document.getElementById("authSubmitLabel");
     label.textContent = authMode !== "register"
-      ? t("دخول", "Log in")
-      : firstManager
-        ? t("إنشاء حساب مدير الجودة والدخول",
-            "Create the Quality Manager account & log in")
-        : t("إرسال طلب الحساب لمدير الجودة",
-            "Send the account request to the Quality Manager");
-    document.getElementById("authNote").textContent = firstManager
-      ? t("أول حساب لازم يكون مدير الجودة، وهو اللي هيعتمد أو يرفض كل حساب جديد بعده. الحسابات محفوظة على الجهاز ده حالياً.",
-          "The first account must be the Quality Manager — he is the one who approves or rejects every new account after that. Accounts are saved on this device for now.")
-      : t("أي حساب جديد ما يدخلش على طول: بيستنى اعتماد مدير الجودة، وهو وحده اللي يقبله أو يرفضه — المفتش والمشرف ما يقدروش يقبلوا حد. الحسابات محفوظة على الجهاز ده حالياً.",
-          "A new account does not get in right away: it waits for the Quality Manager's approval, and only he can accept or reject it — inspectors and supervisors cannot accept anyone. Accounts are saved on this device for now.");
+      ? (authEntrance === "control"
+          ? t("دخول لوحة التحكم", "Enter the control panel")
+          : t("دخول المستخدمين والإدارات", "Enter Users & Departments"))
+      : bootstrap
+        ? t("إنشاء حساب مدير التطبيق ومدير الجودة والدخول",
+            "Create the App & Quality Manager account & log in")
+        : t("إنشاء الحساب والدخول على طول",
+            "Create the account & enter right away");
+    document.getElementById("authNote").textContent = bootstrap
+      ? t("أول حساب يبقى مدير التطبيق ومدير الجودة في نفس الوقت، وهو اللي يدخّل إيميلات باقي الناس من صفحة الحسابات ويحدد مسمى وصلاحيات كل واحد. الحسابات محفوظة على الجهاز ده في نسخة المتصفح دي لحد خطوة السيرفر.",
+          "The first account becomes App Manager and Quality Manager at the same time, and he enters everyone else's emails from the Accounts page and sets each person's title and permissions. Accounts are saved on this device in this browser version until the server step.")
+      : t("لوحة التحكم لمدير التطبيق ومدير الجودة بس، والمستخدمون والإدارات لباقي الناس حتى أي مدير تاني. ومحدش يعمل حساب غير بالإيميل اللي مدير التطبيق دخّله في الحسابات، واللي يدخّله يسجل اسمه وكلمة سره ويدخل على طول.",
+          "The control panel is for the App Manager and Quality Manager only, and Users & Departments is for everyone else, including any other manager. Nobody creates an account except with an email the App Manager entered in Accounts, and whoever he entered registers his name and password and enters right away.");
     document.getElementById("authOverlay").setAttribute("aria-label",
       t("تسجيل الدخول", "Log in"));
   }
@@ -8460,143 +9603,28 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     if(currentUser){
       document.getElementById("userBarName").textContent = term(currentUser.name);
       document.getElementById("userBarRole").textContent =
-        term(currentUser.role);
+        term(currentUser.title || currentUser.role)
+        + (currentUser.appManager
+            && (currentUser.title || "").indexOf(APP_MANAGER_TITLE) === -1
+            ? " · " + term(APP_MANAGER_TITLE) : "")
+        + (currentUser.manageApp && !currentUser.appManager
+            ? " · " + t("يدير التطبيق", "Manages the app") : "");
     }
-    renderApprovals();
-  }
-  /* لوحة اعتماد الحسابات: بتظهر لمدير الجودة المعتمد بس.
-     المفتش والمشرف ما بيشوفوهاش أصلاً، وحتى لو حد لعب في
-     الصفحة، قرار الاعتماد نفسه بيتأكد إن اللي بيقرر مدير. */
-  function renderApprovals(){
-    var panel = document.getElementById("approvalPanel");
-    if(!panel) return;
-    if(!isApprovedManager(currentUser)){
-      panel.hidden = true;
-      panel.innerHTML = "";
-      return;
-    }
-    var users = loadUsers();
-    var pending = users.filter(function(u){
-      return userStatus(u) === "pending";
-    });
-    var approved = users.filter(function(u){
-      return userStatus(u) === "approved";
-    });
-    var rejected = users.filter(function(u){
-      return userStatus(u) === "rejected";
-    });
-    function when(u){
-      if(!u.createdAt) return "";
-      try{
-        return new Date(u.createdAt).toLocaleDateString(
-          lang === "en" ? "en-GB" : "ar-EG");
-      }catch(e){ return ""; }
-    }
-    function person(u, actions){
-      return '<div class="approval-item">'
-        + '<span class="ap-avatar"><svg class="ic"><use href="#i-user"/></svg></span>'
-        + '<span class="ap-body"><span class="ap-name">' + esc(term(u.name)) + '</span>'
-        + '<span class="ap-meta">' + esc(term(u.role)) + ' · '
-        + '<span dir="ltr">' + esc(u.email) + '</span>'
-        + (when(u) ? ' · ' + esc(t("طلب الحساب يوم ", "Requested on ") + when(u)) : '')
-        + '</span></span>' + actions + '</div>';
-    }
-    var html = '<div class="approval-card">'
-      + '<div class="approval-head"><svg class="ic"><use href="#i-shield"/></svg>'
-      + '<span class="ap-title">' + esc(t("طلبات اعتماد الحسابات", "Account approval requests")) + '</span>'
-      + '<span class="approval-count">' + pending.length + ' '
-      + esc(t("مستني الاعتماد", "waiting")) + '</span></div>'
-      + '<p class="approval-note">'
-      + esc(t("إنت بس كمدير جودة اللي تقدر تعتمد أو ترفض الحسابات الجديدة، ومحدش فيهم يقدر يدخل غير بعد اعتمادك.",
-              "Only you, as Quality Manager, can approve or reject new accounts, and none of them can log in before your approval."))
-      + '</p>';
-    if(!pending.length){
-      html += '<div class="empty-note">'
-        + esc(t("مفيش طلبات حسابات جديدة مستنية الاعتماد.",
-                "No new account requests are waiting for approval."))
-        + '</div>';
-    } else {
-      html += pending.map(function(u){
-        return person(u,
-          '<span class="approval-actions">'
-          + '<button type="button" class="approve-btn" data-approve-account="'
-          + esc(u.email) + '"><svg class="ic"><use href="#i-check"/></svg>'
-          + esc(t("اعتماد", "Approve")) + '</button>'
-          + '<button type="button" class="reject-btn" data-reject-account="'
-          + esc(u.email) + '"><svg class="ic"><use href="#i-x"/></svg>'
-          + esc(t("رفض", "Reject")) + '</button></span>');
-      }).join("");
-    }
-    if(approved.length){
-      html += '<div class="approval-sub">'
-        + esc(t("الحسابات المعتمدة", "Approved accounts")) + ' (' + approved.length + ')</div>'
-        + '<div class="approval-team">' + approved.map(function(u){
-            return '<span class="team-chip"><svg class="ic"><use href="#i-user"/></svg>'
-              + esc(term(u.name)) + ' · ' + esc(term(u.role)) + '</span>';
-          }).join("") + '</div>';
-    }
-    if(rejected.length){
-      html += '<div class="approval-sub">'
-        + esc(t("حسابات اترفضت", "Rejected accounts")) + '</div>'
-        + rejected.map(function(u){
-            return person(u,
-              '<span class="approval-actions">'
-              + '<button type="button" class="approve-btn" data-approve-account="'
-              + esc(u.email) + '"><svg class="ic"><use href="#i-check"/></svg>'
-              + esc(t("اعتماد", "Approve")) + '</button></span>');
-          }).join("");
-    }
-    panel.innerHTML = html + '</div>';
-    panel.hidden = false;
-    panel.querySelectorAll("[data-approve-account]").forEach(function(b){
-      b.addEventListener("click", function(){
-        decideAccount(b.getAttribute("data-approve-account"), "approved");
-      });
-    });
-    panel.querySelectorAll("[data-reject-account]").forEach(function(b){
-      b.addEventListener("click", function(){
-        decideAccount(b.getAttribute("data-reject-account"), "rejected");
-      });
-    });
-  }
-  function decideAccount(email, status){
-    if(!isApprovedManager(currentUser)){
-      toast(t("اعتماد الحسابات لمدير الجودة بس",
-              "Only the Quality Manager can approve accounts"));
-      renderApprovals();
-      return;
-    }
-    var users = loadUsers();
-    var target = users.filter(function(u){ return u.email === email; })[0];
-    if(!target) return;
-    target.status = status;
-    target.decidedBy = currentUser.email;
-    target.decidedAt = Date.now();
-    saveUsers(users);
-    renderApprovals();
-    toast(status === "approved"
-      ? t("تم اعتماد حساب ", "Approved the account of ") + term(target.name) + " ✓"
-      : t("تم رفض حساب ", "Rejected the account of ") + term(target.name));
   }
   function prefillNcrCreator(){
     if(!currentUser) return;
     var nameEl = document.getElementById("ncrCreatorName");
     var roleEl = document.getElementById("ncrCreator");
     if(nameEl && !nameEl.value.trim()){
-      if(roleEl && !roleEl.value) roleEl.value = currentUser.role;
+      if(roleEl && !roleEl.value
+          && ["مدير الجودة","مشرف الجودة","مفتش الجودة"]
+            .indexOf(currentUser.title) !== -1)
+        roleEl.value = currentUser.title;
       nameEl.value = currentUser.name;
       syncNcrWhoFromCreator();
     }
   }
   function enterApp(user, welcome){
-    if(userStatus(user) !== "approved"){
-      authInfo(userStatus(user) === "pending"
-        ? t("حسابك مستني اعتماد مدير الجودة، ومش هتقدر تدخل غير لما يعتمدك.",
-            "Your account is waiting for the Quality Manager's approval, and you cannot log in until he approves you.")
-        : t("مدير الجودة رفض حسابك، فمش هتقدر تدخل. كلّمه لو شايف إن ده غلط.",
-            "The Quality Manager rejected your account, so you cannot log in. Talk to him if you think this is a mistake."));
-      return;
-    }
     currentUser = user;
     storeSet(SESSION_STORE, user.email);
     document.getElementById("authOverlay").classList.remove("show");
@@ -8606,6 +9634,8 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     updateUserBar();
     prefillNcrCreator();
     renderInspect();
+    refreshAllDataViews();
+    showPage(firstAllowedPage());
     if(welcome)
       toast(storeDegraded
         ? t("أهلاً بيك يا ", "Welcome, ") + term(user.name)
@@ -8619,13 +9649,13 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
   document.getElementById("authTabRegister").addEventListener("click", function(){
     setAuthMode("register");
   });
-  document.querySelectorAll("[data-auth-role]").forEach(function(b){
+  document.querySelectorAll("[data-entrance]").forEach(function(b){
     b.addEventListener("click", function(){
-      authRole = b.getAttribute("data-auth-role");
-      document.querySelectorAll("[data-auth-role]").forEach(function(x){
-        x.classList.toggle("sel", x === b);
-      });
+      setAuthEntrance(b.getAttribute("data-entrance"));
     });
+  });
+  document.getElementById("authEmail").addEventListener("input", function(){
+    if(authMode === "register") updateAuthPreset();
   });
   document.getElementById("authPassToggle").addEventListener("click", function(){
     var pw = document.getElementById("authPassword");
@@ -8653,6 +9683,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     }
     var users = loadUsers();
     var existing = users.filter(function(u){ return u.email === email; })[0];
+
     if(authMode === "register"){
       var name = document.getElementById("authName").value.trim();
       if(name.length < 2){
@@ -8666,117 +9697,125 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
         document.getElementById("authConfirm").focus();
         return;
       }
-      if(existing){
-        /* حساب قديم (مفتش/مشرف) ولسه مفيش مدير جودة معتمد:
-           صاحب الحساب نفسه يقدر يبقى أول مدير بنفس إيميله
-           وكلمة سره، بدل ما يتقفل عليه عشان الإيميل مسجل. */
-        if(!hasApprovedManager(users) &&
-           userStatus(existing) === "approved"){
+      /* أول حساب: مدير التطبيق ومدير الجودة في نفس الوقت.
+         لو الإيميل كان مسجل قبل كده على الجهاز ومفيش مدير
+         تطبيق لسه، بيترقى بنفس كلمة سره بدل ما يقف مقفول. */
+      if(!hasAppManager(users)){
+        var makeBoss = function(user){
+          user.name = name;
+          user.title = BOTH_MANAGER_TITLE;
+          user.role = BOTH_MANAGER_TITLE;
+          user.appManager = true;
+          user.qualityManager = true;
+          user.permMode = "all";
+          user.deptMode = "all";
+          user.depts = [];
+          user.status = "active";
+          saveUsers(users);
+          setAuthEntrance("control");
+          enterApp(normalizeUser(user), true);
+        };
+        if(existing && existing.hash){
           hashPassword(password, existing.salt,
             String(existing.hash).charAt(0)).then(function(hash){
             if(hash !== existing.hash){
-              authError(t("الإيميل ده مسجل قبل كده، ولو عاوز تبقى مدير الجودة بنفس الحساب اكتب كلمة سر حسابك القديم صح",
-                          "This email is already registered — to become the Quality Manager with the same account, write your old account password correctly"));
+              authError(t("الإيميل ده مسجل قبل كده على الجهاز، اكتب كلمة سرك الصح عشان حسابك يبقى مدير التطبيق ومدير الجودة",
+                          "This email is already registered on this device — write your correct password so your account becomes App Manager and Quality Manager"));
               document.getElementById("authPassword").focus();
               return;
             }
-            existing.role = MANAGER_ROLE;
-            existing.status = "approved";
-            existing.decidedBy = email;
-            existing.decidedAt = Date.now();
-            if(!saveUsers(users)){
-              authError(t("الحساب ما اتحفظش على الجهاز — مساحة الحفظ مقفولة أو ممتلئة، فعّل الحفظ في المتصفح وجرّب تاني",
-                          "The account could not be saved on this device — storage is blocked or full; enable storage in the browser and try again"));
-              return;
-            }
-            authRole = "مفتش الجودة";
-            enterApp(existing, true);
-            toast(t("بقيت مدير الجودة بنفس حسابك ✓",
-                    "You are now the Quality Manager with the same account ✓"));
+            makeBoss(existing);
           });
           return;
         }
-        setAuthMode("login");
-        document.getElementById("authEmail").value = email;
-        if(userStatus(existing) === "pending"){
-          authInfo(t("طلب حسابك اتبعت قبل كده ولسه مستني اعتماد مدير الجودة، ومش هتقدر تدخل غير لما يعتمدك.",
-                     "Your account request was already sent and is still waiting for the Quality Manager's approval; you cannot log in until he approves you."));
-        } else if(userStatus(existing) === "rejected"){
-          authError(t("مدير الجودة رفض الحساب ده قبل كده، فمش هيتفتح تاني بنفس البريد. كلّمه لو شايف إن ده غلط.",
-                      "The Quality Manager already rejected this account, so it will not reopen with the same email. Talk to him if you think this is a mistake."));
-        } else {
-          authError(t("البريد ده مسجل قبل كده، سجّل دخولك بكلمة سرك",
-                      "This email is already registered — log in with your password"));
-        }
+        var bossSalt = randomSalt();
+        hashPassword(password, bossSalt).then(function(hash){
+          var boss = existing || {email:email, createdAt:Date.now()};
+          boss.salt = bossSalt;
+          boss.hash = hash;
+          if(!existing) users.push(boss);
+          makeBoss(boss);
+        });
         return;
       }
-      var firstManager = !hasApprovedManager(users);
+      /* بعد كده: الإيميل اللي مدير التطبيق دخّله بس هو اللي
+         يعمل حساب، ومسماه جاهز من صفحة الحسابات. */
+      if(!existing){
+        authError(t("الإيميل ده مش متسجل في الحسابات — مدير التطبيق لازم يدخّله الأول من صفحة الحسابات ويكتب مسماك جنبه، وبعدها تعمل حسابك بنفس الإيميل",
+                    "This email is not entered in Accounts — the App Manager must enter it first from the Accounts page and write your title beside it, then you create your account with the same email"));
+        document.getElementById("authEmail").focus();
+        return;
+      }
+      if(existing.hash){
+        setAuthMode("login");
+        setAuthEntrance(entranceForUser(existing));
+        document.getElementById("authEmail").value = email;
+        authError(t("البريد ده مسجل قبل كده، سجّل دخولك بكلمة سرك",
+                    "This email is already registered — log in with your password"));
+        return;
+      }
       var salt = randomSalt();
       hashPassword(password, salt).then(function(hash){
-        var user = {name:name, email:email,
-                    role:firstManager ? MANAGER_ROLE : authRole,
-                    status:firstManager ? "approved" : "pending",
-                    salt:salt, hash:hash, createdAt:Date.now()};
-        if(firstManager){
-          user.decidedBy = email;
-          user.decidedAt = user.createdAt;
-        }
-        users.push(user);
-        if(!saveUsers(users)){
-          authError(t("الحساب ما اتحفظش على الجهاز — مساحة الحفظ مقفولة أو ممتلئة، فعّل الحفظ في المتصفح وجرّب تاني",
-                      "The account could not be saved on this device — storage is blocked or full; enable storage in the browser and try again"));
-          return;
-        }
-        if(firstManager){
-          authRole = "مفتش الجودة";
-          enterApp(user, true);
-          return;
-        }
-        /* الحساب اتعمل بس ما يدخلش: بيقف على إذن مدير الجودة */
-        document.getElementById("authPassword").value = "";
-        document.getElementById("authConfirm").value = "";
-        setAuthMode("login");
-        document.getElementById("authEmail").value = email;
-        authInfo(t("تم إرسال طلب حسابك ✓ حسابك مستني اعتماد مدير الجودة، ومش هتقدر تدخل غير لما يعتمدك. بعد ما يقبلك سجّل دخولك ببريدك وكلمة سرك.",
-                   "Your account request was sent ✓ Your account is waiting for the Quality Manager's approval, and you cannot log in until he approves you. Once he accepts you, log in with your email and password."));
+        existing.name = name;
+        existing.salt = salt;
+        existing.hash = hash;
+        existing.status = "active";
+        existing.registeredAt = Date.now();
+        saveUsers(users);
+        setAuthEntrance(entranceForUser(existing));
+        enterApp(normalizeUser(existing), true);
       });
-    } else {
-      if(!existing){
-        authError(t("البريد ده مش مسجل، اعمل حساب جديد من فوق",
-                    "This email is not registered — create a new account above"));
+      return;
+    }
+
+    /* تسجيل الدخول من الدخلة الصح */
+    if(!existing){
+      authError(t("البريد ده مش مسجل في الحسابات — مدير التطبيق لازم يدخّله الأول من صفحة الحسابات",
+                  "This email is not entered in Accounts — the App Manager must enter it first from the Accounts page"));
+      return;
+    }
+    if(!existing.hash){
+      setAuthMode("register");
+      document.getElementById("authEmail").value = email;
+      updateAuthPreset();
+      authInfo(t("إيميلك متسجل في الحسابات بمسمى ", "Your email is entered in Accounts with the title ")
+        + term(existing.title)
+        + t("، بس لسه ما عملتش حسابك — اكتب اسمك وكلمة سرك هنا الأول.",
+            ", but you have not created your account yet — write your name and password here first."));
+      return;
+    }
+    hashPassword(password, existing.salt,
+      String(existing.hash).charAt(0)).then(function(hash){
+      if(hash !== existing.hash){
+        authError(t("كلمة السر غلط، جرّب تاني",
+                    "Wrong password, try again"));
+        document.getElementById("authPassword").focus();
         return;
       }
-      hashPassword(password, existing.salt,
-        String(existing.hash).charAt(0)).then(function(hash){
-        if(hash !== existing.hash){
-          authError(t("كلمة السر غلط، جرّب تاني",
-                      "Wrong password, try again"));
-          document.getElementById("authPassword").focus();
-          return;
-        }
-        if(userStatus(existing) === "pending"){
-          authError("");
-          authInfo(t("حسابك لسه مستني اعتماد مدير الجودة، ومش هتقدر تدخل غير لما يعتمدك.",
-                     "Your account is still waiting for the Quality Manager's approval, and you cannot log in until he approves you."));
-          return;
-        }
-        if(userStatus(existing) === "rejected"){
-          authInfo("");
-          authError(t("مدير الجودة رفض حسابك، فمش هتقدر تدخل. كلّمه لو شايف إن ده غلط.",
-                      "The Quality Manager rejected your account, so you cannot log in. Talk to him if you think this is a mistake."));
-          return;
-        }
-        enterApp(existing, true);
-      });
-    }
+      var rightEntrance = entranceForUser(existing);
+      if(authEntrance !== rightEntrance){
+        authInfo("");
+        authError(rightEntrance === "control"
+          ? t("حسابك مدير تطبيق / مدير جودة، دخوله من لوحة التحكم مش من المستخدمون والإدارات",
+              "Your account is App Manager / Quality Manager — it enters from the control panel, not Users & Departments")
+          : t("الدخلة دي (لوحة التحكم) لمدير التطبيق ومدير الجودة بس — حسابك يدخل من المستخدمون والإدارات",
+              "This entrance (the control panel) is for the App Manager and Quality Manager only — your account enters from Users & Departments"));
+        setAuthEntrance(rightEntrance);
+        return;
+      }
+      enterApp(existing, true);
+    });
   });
   document.getElementById("logoutBtn").addEventListener("click", function(){
     var email = currentUser ? currentUser.email : "";
+    var entrance = entranceForUser(currentUser);
     currentUser = null;
     storeRemove(SESSION_STORE);
     updateUserBar();
+    applyPermissionUI();
     renderInspect();
     setAuthMode("login");
+    setAuthEntrance(entrance);
     document.getElementById("authEmail").value = email;
     document.getElementById("authPassword").value = "";
     document.getElementById("authOverlay").classList.add("show");
@@ -8784,26 +9823,22 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
   });
   (function initAuth(){
     var users = loadUsers();
-    var sessionEmail = "";
-    sessionEmail = storeGet(SESSION_STORE) || "";
+    var sessionEmail = storeGet(SESSION_STORE) || "";
     var user = users.filter(function(u){ return u.email === sessionEmail; })[0];
-    if(user && userStatus(user) === "approved"){
+    if(user && user.hash){
       currentUser = user;
       document.getElementById("authOverlay").classList.remove("show");
       updateUserBar();
       prefillNcrCreator();
+      applyPermissionUI();
     } else {
       if(user) storeRemove(SESSION_STORE);
-      /* أول مرة خالص ومفيش حسابات: افتح على إنشاء حساب */
-      setAuthMode(users.length ? "login" : "register");
+      /* مفيش مدير تطبيق لسه: افتح على إنشاء أول حساب */
+      setAuthMode(hasAppManager(users) ? "login" : "register");
+      setAuthEntrance(user ? entranceForUser(user) : "control");
       document.getElementById("authOverlay").classList.add("show");
-      if(user){
+      if(user && user.hash){
         document.getElementById("authEmail").value = user.email;
-        authInfo(userStatus(user) === "pending"
-          ? t("حسابك مستني اعتماد مدير الجودة، ومش هتقدر تدخل غير لما يعتمدك.",
-              "Your account is waiting for the Quality Manager's approval, and you cannot log in until he approves you.")
-          : t("مدير الجودة رفض حسابك، فمش هتقدر تدخل. كلّمه لو شايف إن ده غلط.",
-              "The Quality Manager rejected your account, so you cannot log in. Talk to him if you think this is a mistake."));
       }
     }
     renderAuthTexts();
@@ -8828,7 +9863,7 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     "ncrPreventive","ncrCreator","ncrCreatorName","ncrDeptHead",
     "ncrDeptSupervisor","ncrDate","retItem","retSerial","retUnit",
     "retWorkQty","retQty","retReason","retTransferStore",
-    "compCustomer","compProduct","compType","compDesc","compDate",
+    "compCustomer","compProduct","compType","compDesc","compDate","compDept",
     "auditDept","auditAuditor","auditDate","calTool","calNumber",
     "calLast","calNext","chatInput"];
   /* Date boxes that start on today: an untouched today is stored
@@ -9092,8 +10127,10 @@ html[data-theme="dark"] .entry-head .e-icon{background:var(--green-bg) !importan
     renderReports();
     renderNcrRecords();
     renderNcrPhotos();
+    if(canManageAccounts(currentUser)) renderAccounts();
+    applyPermissionUI();
     syncStaticValues();
-    showPage("home");
+    showPage(firstAllowedPage());
   }
 })();
 </script>
