@@ -107,7 +107,8 @@ main{padding:13px 14px 118px}
 .field-card .chev{color:var(--teal-700);width:22px;height:22px}
 select{cursor:pointer}
 
-.counters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:12px}
+.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:11px;margin-bottom:12px}
+.ov-bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13.5px;font-weight:700}.ov-bar .ov-name{flex:0 0 34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ov-bar .ov-track{flex:1;height:14px;background:var(--line,#e5eaf0);border-radius:7px;overflow:hidden}.ov-bar .ov-fill{height:100%;background:#2f6fb2;border-radius:7px}.ov-card{background:var(--card,#fff);border:1px solid var(--line,#e5eaf0);border-radius:16px;padding:12px;margin-bottom:12px}.ov-card h3{margin:0 0 8px;font-size:15px}
 .counter{border-radius:16px;padding:13px 6px 10px;text-align:center;box-shadow:var(--shadow)}
 .counter svg{width:30px;height:30px}
 .counter .c-label{font-size:15.5px;font-weight:800;line-height:1.25}
@@ -2237,6 +2238,8 @@ window.__splashFailsafe = setTimeout(function(){
         </div>
         <div class="sc-note" id="anComplianceNote"></div>
       </div>
+      <div class="counters"><div class="counter neutral"><svg class="ic"><use href="#i-file-alert"/></svg><div class="c-label" data-ar="NCR مفتوحة" data-en="Open NCR">NCR مفتوحة</div><div class="c-num" id="anOpenNcr">0</div></div></div>
+      <div id="analysisOverview"></div>
       <h2 class="section-title"><svg class="ic"><use href="#i-chart"/></svg><span data-ar="كل قسم وتحليل عيوبه تحته" data-en="Each department with its defect charts under it">كل قسم وتحليل عيوبه تحته</span></h2>
       <div id="analysisCharts"></div>
       <div id="customAnalysisWrap"></div>
@@ -6980,6 +6983,33 @@ window.__splashFailsafe = setTimeout(function(){
     document.getElementById("anComplianceNote").textContent = o.inspected > 0
       ? o.accepted + " " + t("مقبول من", "accepted of") + " " + o.inspected + " " + t("مفحوص", "inspected")
       : t("لسه مفيش فحص في الفترة دي", "No inspections in this period yet");
+    var openNcrs = visibleList("analysis", ncrEntries || []).filter(function(e){
+      return !analysisDeptFilter || deptKey(e.dept) === analysisDeptFilter;
+    });
+    document.getElementById("anOpenNcr").textContent = openNcrs.length;
+    (function(){
+      function bars(pairs){
+        if(!pairs.length) return '<p class="empty-note">'+esc(t("لسه مفيش بيانات","No data yet"))+'</p>';
+        var max = Math.max.apply(null, pairs.map(function(p){return p[1];}).concat([1]));
+        return pairs.map(function(p){
+          return '<div class="ov-bar"><span class="ov-name">'+esc(term(p[0]))+'</span><span class="ov-track"><span class="ov-fill" style="display:block;width:'+Math.round(p[1]/max*100)+'%"></span></span><b>'+p[1]+'</b></div>';
+        }).join("");
+      }
+      var byDept={}, byDefect={};
+      inPeriod.forEach(function(r){
+        byDept[r.dept||"—"]=(byDept[r.dept||"—"]||0)+totalsOf([r]).rejected;
+        (r.defects||[]).forEach(function(d){ if(d.name) byDefect[d.name]=(byDefect[d.name]||0)+countOf(d.affected); });
+      });
+      function sorted(o){ return Object.keys(o).map(function(k){return [k,o[k]];}).sort(function(a,b){return b[1]-a[1];}); }
+      var trend = buckets.map(function(b){
+        var sum=0; deptRecords.forEach(function(r){ if(inBucket(r,b)) sum+=totalsOf([r]).rejected; });
+        return [b.label,sum];
+      });
+      document.getElementById("analysisOverview").innerHTML =
+        '<div class="ov-card"><h3>'+esc(t("المرفوض حسب القسم","Rejected by department"))+'</h3>'+bars(sorted(byDept))+'</div>'
+        + '<div class="ov-card"><h3>'+esc(t("اتجاه المرفوض في الفترة","Rejected trend in period"))+'</h3>'+bars(trend)+'</div>'
+        + '<div class="ov-card"><h3>'+esc(t("أعلى العيوب تكراراً","Top defects"))+'</h3>'+bars(sorted(byDefect).slice(0,5))+'</div>';
+    })();
 
     /* group the inspection records by department, defects under each */
     var groups = {}, groupOrder = [];
